@@ -1,14 +1,16 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import { BOOK_HREF, BOOK_TITLE, BOOK_TOPICS, SPINE } from "@/data/book";
-import { carIllustrationHtml, peopleDiagramHtml } from "@/lib/diagrams.mjs";
+import { peopleDiagramHtml } from "@/lib/diagrams.mjs";
+import { publicUrl } from "@/lib/public-url";
+import ShareSelection from "@/components/book/ShareSelection.astro";
 import { SITE_URL } from "@/lib/constants";
 import { canonicalUrl } from "@/lib/meta";
 
 const path = BOOK_HREF;
-const title = `${BOOK_TITLE} — Lorenzo de Leo`;
+const title = `${BOOK_TITLE}, a living book — Lorenzo de Leo`;
 const description =
-  "A book about a kind of company that has only recently become possible: one where people and AI agents work together as a single system. Written in public.";
+  "A living book about a kind of company that has only recently become possible: one where people and AI agents work together as a single system. Written in public.";
 const canonical = canonicalUrl(path);
 const previewBase = import.meta.env.BASE_URL.replace(/\/$/, "");
 const shareUrl = `${SITE_URL}${previewBase}${path}`;
@@ -29,12 +31,12 @@ const jsonLd = {
     <div class="topic-layout">
       <article>
         <p class="topic-kicker">
-          <span>Book · written in public</span>
+          <span>Living book · written in public</span>
         </p>
         <div class="topic-prose">
           <h1>{BOOK_TITLE}</h1>
           <p>
-            This is a book about a kind of company that has only recently become possible: one where people and AI
+            This is a living book about a kind of company that has only recently become possible: one where people and AI
             agents work together as a single system, each with a part of its own to play. What that company looks like
             from the inside is still an open question, at least for me, and this book is my attempt to work it out in
             public, drawing on my own experience and on what others are building and writing.
@@ -118,12 +120,13 @@ const jsonLd = {
             the Technology topic compares the two. Each topic in this book takes one part of this picture and looks at
             it closely, and the Definition topic explains the working definition behind it.
           </p>
-          <h2>Written in public</h2>
+          <h2 id="written-in-public">Written in public</h2>
           <p>
-            This book is being written in public, one topic at a time, and that has a consequence worth stating at the
-            start: some of my views will change as I learn, and that's okay. When one does, I won't quietly rewrite the
-            page. Each topic carries a version number and a changelog, and every change is recorded there with its
-            date, so you can see what I thought before and why it moved.
+            This living book is being written in public, one topic at a time. I call it a living book because each
+            topic carries a version number and a changelog, and it keeps changing as I learn. That has a consequence
+            worth stating at the start: some of my views will change as I learn, and that's okay. When one does, I
+            won't quietly rewrite the page. Every change is recorded there with its date, so you can see what I thought
+            before and why it moved.
           </p>
           <p>
             I don't think of that as changing my mind so much as keeping up. The ground is moving: new tools and models
@@ -137,7 +140,17 @@ const jsonLd = {
             fitted as you go, so part of learning to drive is learning how the car behaves as it changes. Writing about
             AI-native companies feels like that to me, so I write from the driver's seat and say so.
           </p>
-          <Fragment set:html={carIllustrationHtml()} />
+          <figure class="book-illustration">
+            <img
+              src={publicUrl("/images/book/car-still-being-built.webp")}
+              width="1280"
+              height="560"
+              alt="A hand-drawn car driving forward while its rear half is still a sketch and parts fly in to be attached"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption class="diagram-caption">Learning to drive a car that is still being built.</figcaption>
+          </figure>
           <p>
             For the same reason, I would not want to write a book about AI-native companies, print it and treat it as
             if it will last. I doubt a text on this subject would stay accurate for a year, and that includes this one.
@@ -161,7 +174,7 @@ const jsonLd = {
             different ways until a community wrote a definition down and kept maintaining it in the open. This book is
             one person keeping a set of pages, not a foundation, but the practice is the same.
           </p>
-          <h2>The six topics</h2>
+          <h2 id="the-six-topics">The six topics</h2>
           <p>
             The book is organized in six topics, and it is still early. Definition is ready to read now. Technology
             and Organization each have their first section live, and the rest of those two topics is still being
@@ -238,20 +251,6 @@ const jsonLd = {
       const text = link.getAttribute("data-share-text") || document.title;
       link.href = intent(link.getAttribute("data-share"), text, pageUrl());
     }
-    const car = document.querySelector(".book-illustration");
-    if (car && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const revealCar = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            car.classList.add("is-in");
-            revealCar.disconnect();
-          }
-        }
-      }, { threshold: 0.4 });
-      revealCar.observe(car);
-    } else if (car) {
-      car.classList.add("is-in");
-    }
     const copy = document.querySelector("[data-copy]");
     if (copy) {
       copy.addEventListener("click", async () => {
@@ -267,4 +266,5 @@ const jsonLd = {
       });
     }
   </script>
+  <ShareSelection />
 </SiteLayout>

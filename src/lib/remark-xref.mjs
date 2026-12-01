@@ -87,8 +87,6 @@ export function rehypeTableWrap() {
   return (tree) => wrap(tree);
 }
 
-const BANDS = ["AI-using", "AI-enabled", "AI-native in parts", "AI-native"];
-
 function element(tag, properties, children) {
   return { type: "element", tagName: tag, properties, children };
 }
@@ -139,35 +137,11 @@ function keyPointsBox(points) {
   ]);
 }
 
-function scoreControl(index) {
-  const name = `q${index}`;
-  return element("fieldset", { className: ["q-score"] }, [
-    element("legend", {}, [plain(`Score for question ${index}, from 0 to 2`)]),
-    ...[0, 1, 2].map((value) =>
-      element("label", {}, [
-        element("input", { type: "radio", name, value: String(value) }, []),
-        element("span", {}, [plain(String(value))]),
-      ])
-    ),
-  ]);
-}
-
-function scoreResult() {
-  return element("div", { className: ["score-result"], ariaLive: "polite" }, [
-    element("p", { className: ["score-result-text"] }, [plain("Score each question from 0 to 2.")]),
-    element(
-      "ol",
-      { className: ["score-bands"] },
-      BANDS.map((name) => element("li", {}, [plain(name)]))
-    ),
-  ]);
-}
-
 function sectionClass(id) {
   const classes = ["topic-section"];
   if (id === "the-map") classes.push("topic-map");
   if (id === "how-the-words-relate") classes.push("topic-compare");
-  if (String(id).startsWith("the-test")) classes.push("topic-card", "topic-test");
+  if (String(id).startsWith("seven-questions")) classes.push("topic-card");
   return classes;
 }
 
@@ -249,6 +223,12 @@ const CTA = {
     x: "@LorenzodeLeo_ here's an AI-native company for your book: [name], because [what makes it AI-native].",
     linkedin: "Lorenzo de Leo, here's an AI-native company for your book: [name], because [what makes it AI-native].",
   },
+  questions: {
+    id: "invite-questions",
+    text: "If you have a better question for this list, or one of these misled you, send it my way. I'd like to hear it.",
+    x: "@LorenzodeLeo_ a better question for your AI-native list: …",
+    linkedin: "Lorenzo de Leo, a better question for your AI-native list: …",
+  },
 };
 
 function pageUrl(file, hash) {
@@ -306,7 +286,7 @@ function replaceEmbeds(node, file) {
   node.children = node.children.flatMap((child) => {
     if (child.type === "element" && child.tagName === "p") {
       const text = nodeText(child).trim();
-      const cta = text.match(/^\[\[cta:(hear|cases)\]\]$/);
+      const cta = text.match(/^\[\[cta:(hear|cases|questions)\]\]$/);
       if (cta) return [ctaBox(cta[1], file)];
       const diagram = text.match(/^\[\[diagram:(system|timeline|words|waves)(?:\|([\s\S]+))?\]\]$/);
       if (diagram) return [{ type: "raw", value: diagramHtml(diagram[1], diagram[2]) }];
@@ -380,15 +360,6 @@ function annotate(node) {
     }
     if (child.type === "element" && child.tagName === "blockquote" && nodeText(child).includes("whose construction assumes")) {
       addClass(child, "definition-callout");
-    }
-    if (child.type === "element" && classList(child).includes("topic-test")) {
-      const list = child.children?.find((item) => item.type === "element" && item.tagName === "ol");
-      const items = list?.children?.filter((item) => item.type === "element" && item.tagName === "li") ?? [];
-      if (items.length === 7 && list) {
-        items.forEach((item, index) => item.children.push(scoreControl(index + 1)));
-        const at = child.children.indexOf(list);
-        child.children.splice(at + 1, 0, scoreResult());
-      }
     }
     annotate(child);
   }

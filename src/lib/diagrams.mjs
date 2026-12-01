@@ -436,54 +436,6 @@ export function peopleDiagramHtml() {
 </figure>`;
 }
 
-export function carIllustrationHtml() {
-  const id = "illustration-car";
-  const description =
-    "A car drives along a road. Its front half is fully drawn, and its rear half is still a dashed blueprint, with a door and a wheel arriving on dotted paths to be fitted while it moves. A single driver in ember looks ahead.";
-  const body = `<g class="car-road">
-      <path d="M40 268 H430" fill="none" stroke="${muted}" stroke-width="2" stroke-dasharray="10 12" stroke-linecap="round"/>
-      <path d="M700 268 H930" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M470 248 h-28 M482 258 h-22 M494 278 h-18" fill="none" stroke="${muted}" stroke-width="1.5" stroke-linecap="round"/>
-    </g>
-    <path class="car-path" d="M120 90 C 220 70, 300 120, 470 168" fill="none" stroke="${muted}" stroke-width="1.2" stroke-dasharray="2 5"/>
-    <path class="car-path" d="M150 70 C 250 40, 340 90, 560 214" fill="none" stroke="${muted}" stroke-width="1.2" stroke-dasharray="2 5"/>
-    <g class="car-part car-door">
-      <rect x="96" y="62" width="46" height="34" rx="4" fill="${card}" stroke="${ink}" stroke-width="1.8"/>
-      <circle cx="132" cy="79" r="2" fill="${ink}"/>
-    </g>
-    <g class="car-part car-wheel">
-      <circle cx="150" cy="78" r="16" fill="${card}" stroke="${ink}" stroke-width="1.8"/>
-      <circle cx="150" cy="78" r="5" fill="none" stroke="${ink}" stroke-width="1.4"/>
-    </g>
-    <path d="M188 96 l10 6 -8 2" fill="none" stroke="${muted}" stroke-width="1.5" stroke-linejoin="round"/>
-    <g class="car-body">
-      <path d="M470 214 H610 l46-42 h70 l28 42 H760 v36 H470 z" fill="none" stroke="${muted}" stroke-width="1.6" stroke-dasharray="6 5"/>
-      <path d="M610 214 l46-42 h70 l28 42" fill="${card}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M656 176 v38 h78 l-18-38 z" fill="none" stroke="${ink}" stroke-width="1.6"/>
-      <path d="M760 214 h40 v36 h-40" fill="${card}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>
-      <line x1="500" y1="196" x2="560" y2="196" stroke="${muted}" stroke-width="1" stroke-dasharray="3 3"/>
-      <line x1="500" y1="188" x2="500" y2="204" stroke="${muted}" stroke-width="1"/>
-      <line x1="560" y1="188" x2="560" y2="204" stroke="${muted}" stroke-width="1"/>
-      <circle cx="520" cy="250" r="24" fill="none" stroke="${muted}" stroke-width="1.6" stroke-dasharray="4 4"/>
-      <circle cx="700" cy="250" r="24" fill="${card}" stroke="${ink}" stroke-width="2"/>
-      <circle cx="700" cy="250" r="8" fill="none" stroke="${ink}" stroke-width="1.6"/>
-    </g>
-    <g fill="${ember}">
-      <circle cx="690" cy="188" r="7"/>
-      <path d="M678 210 q12-10 24 0 v8 h-24 z"/>
-      <path d="M676 198 h18" stroke="${ember}" stroke-width="2" stroke-linecap="round"/>
-    </g>`;
-  const wide = svg("diagram-wide", "0 0 960 360", `${id}-title`, `${id}-desc`, body);
-  const stack = svg("diagram-stack", "160 40 640 280", `${id}-title`, `${id}-desc`, body);
-  return `<figure class="diagram book-illustration" id="${id}">
-  <p class="diagram-title" id="${id}-title">A car that is still being built</p>
-  <p class="diagram-desc" id="${id}-desc">${description}</p>
-  ${wide}
-  ${stack}
-  <p class="diagram-caption">Learning to drive a car that is still being built.</p>
-</figure>`;
-}
-
 export function diagramHtml(name, caption) {
   const figure = FIGURES[name];
   if (!figure) return "";

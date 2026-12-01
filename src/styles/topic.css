@@ -194,8 +194,7 @@ body.is-reading .enya-header {
 .key-points,
 .spine-callout,
 .definition-callout,
-.topic-card,
-.score-result {
+.topic-card {
   background: var(--read-card);
   border: 1px solid var(--read-line);
   border-radius: 14px;
@@ -332,93 +331,6 @@ body.is-reading .enya-header {
   font-family: var(--font-serif);
   font-size: 0.95rem;
   font-weight: 700;
-}
-
-.q-score {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  align-items: center;
-  margin: 0.85rem 0 0.15rem;
-  padding: 0;
-  border: 0;
-}
-
-.q-score legend {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
-
-.q-score label {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  border: 1px solid var(--read-line);
-  border-radius: 999px;
-  color: var(--read-ink);
-  font-weight: 700;
-}
-
-.q-score input {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-}
-
-.q-score label:has(input:checked) {
-  background: var(--read-ink);
-  color: var(--read-bg);
-  border-color: var(--read-ink);
-}
-
-.q-score label:has(input:focus-visible) {
-  outline: 2px solid var(--read-accent);
-  outline-offset: 2px;
-}
-
-.score-result {
-  margin: 1.4rem 0 0.4rem;
-  padding: 1rem 1.1rem;
-}
-
-.score-result-text {
-  margin: 0;
-  font-weight: 700;
-}
-
-.topic-prose .score-bands {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0.75rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.topic-prose .score-bands li,
-.topic-prose .score-bands li + li {
-  margin: 0;
-}
-
-.score-bands li {
-  margin: 0;
-  padding: 0.35rem 0.6rem;
-  border-radius: 999px;
-  color: var(--read-muted);
-  font-size: 0.85rem;
-}
-
-.score-bands li.is-on {
-  background: var(--read-accent-soft);
-  color: var(--read-accent);
-  font-weight: 750;
 }
 
 .read-progress {
@@ -1018,16 +930,18 @@ body.is-reading .enya-header {
   font-size: 0.82rem;
 }
 
-.book-illustration .car-part {
-  transition: transform 1.2s ease;
+.book-illustration {
+  margin: 1.85rem 0 2.15rem;
 }
 
-.book-illustration:not(.is-in) .car-door {
-  transform: translate(-48px, -28px);
-}
-
-.book-illustration:not(.is-in) .car-wheel {
-  transform: translate(-36px, -36px);
+.book-illustration img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
 }
 
 @keyframes people-loop-flow {
@@ -1062,10 +976,6 @@ body.is-reading .enya-header {
     animation: none;
   }
 
-  .book-illustration .car-part {
-    transform: none;
-    transition: none;
-  }
 }
 
 .topic-prose p.more-note {
