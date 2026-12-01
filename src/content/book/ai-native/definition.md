@@ -10,12 +10,11 @@ datePublished: "2026-11-13"
 dateModified: "2026-12-01"
 version: "v0.5"
 keyPoints:
-  - "The phrase \"AI-native\" is doing several jobs at once, so this chapter opens with a map instead of a verdict."
-  - "Using AI from the first day names a start date, not a design."
-  - "Each source lights up a different side of AI-native, and this chapter builds on all of them."
-  - "Cloud-native settled a similar argument by writing the definition down. This chapter does the same, with a version number and a changelog."
-  - "The last time building got cheaper, the change reached one layer of the company. This time I think it can reach the whole company, which is why the definition is about how a company is built."
-  - "You cannot tell how AI-native a company is from its website. Seven questions about how it is built can guide a conversation, but I do not score them, because without KPIs a score would only be a guess."
+  - "Everyone says \"AI-native\" and means something different: a market, a growth pattern, an operating model, a network, a start date. This chapter maps them before choosing one."
+  - "\"AI from day one\" is a start date, not a design. The better question is what a company built differently because AI was there."
+  - "My working definition: a company built as a system of people and agents, with shared memory, loops that close fast and explicit points where a person decides. It is a degree, not a badge."
+  - "Cheaper building changed one layer of the company last time, the online store. This time it can reach all of it, so I think how a company is built will matter more than which tools it uses."
+  - "You can't read it from a website. Seven questions about how a company is built can start the conversation. I don't score them, because without KPIs a score would be a guess."
 changelog:
   - version: "v0.5"
     date: "2026-12-01"
@@ -31,7 +30,7 @@ changelog:
     note: "Reframed the source map as research, moved the spine to the book page, and described ENYA as one person working with agents."
   - version: "v0.1"
     date: "2026-11-13"
-    note: "Draft. First version of the Definition topic: map of definitions, examples, working definition (replaces the July 2026 wording) and the AI-native test."
+    note: "Draft. First version of the Definition topic: map of definitions, examples, working definition and the AI-native test. This is where it started: my July 2026 essay, \"What's an AI-native startup?\", whose wording this working definition replaces."
 ---
 
 # What is an AI-native company?
@@ -299,5 +298,5 @@ The label will fade. What will be left is the design question: how do people and
 - Klarna, via CNBC, May 2025. https://www.cnbc.com/2025/05/14/klarna-ceo-says-ai-helped-company-shrink-workforce-by-40percent.html
 - Klarna spokesperson clarification, via Silicon Republic. https://www.siliconrepublic.com/machines/klarna-ai-hiring-humans-forrester
 
-**Earlier writing**
+**Where this started**
 - Lorenzo de Leo, "What's an AI-native startup?", July 3, 2026. https://lorenzodeleo.substack.com/p/whats-an-ai-native-startup

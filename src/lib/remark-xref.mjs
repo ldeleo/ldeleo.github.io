@@ -288,7 +288,7 @@ function replaceEmbeds(node, file) {
       const text = nodeText(child).trim();
       const cta = text.match(/^\[\[cta:(hear|cases|questions)\]\]$/);
       if (cta) return [ctaBox(cta[1], file)];
-      const diagram = text.match(/^\[\[diagram:(system|timeline|words|waves)(?:\|([\s\S]+))?\]\]$/);
+      const diagram = text.match(/^\[\[diagram:(system|timeline)(?:\|([\s\S]+))?\]\]$/);
       if (diagram) return [{ type: "raw", value: diagramHtml(diagram[1], diagram[2]) }];
       const more = text.match(/^\[\[more:([^|\]]+)\|(.+)\]\]$/);
       if (more) return [moreNote(more[1].trim(), more[2].trim())];

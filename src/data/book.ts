@@ -1,5 +1,4 @@
 import {
-  ARTICLE_AI_NATIVE_URL,
   ARTICLE_JUDGMENT_URL,
   ARTICLE_LATAM_URL,
 } from "@/lib/constants";
@@ -28,7 +27,6 @@ export const BOOK_TOPICS: BookTopic[] = [
     title: "Definition",
     line: 'What people mean when they say "AI-native", the definition this book uses, and seven questions that guide a conversation about how far along a company is.',
     href: "/ai-native/definition",
-    source: { title: "What's an AI-native startup?", href: ARTICLE_AI_NATIVE_URL },
   },
   {
     title: "Technology",

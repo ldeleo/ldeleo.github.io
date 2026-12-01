@@ -883,53 +883,6 @@ body.is-reading .enya-header {
   line-height: 1.5;
 }
 
-.diagram-people .people-flow {
-  animation: people-loop-flow 24s linear infinite;
-}
-
-.diagram-people .node-sub {
-  transition: fill 180ms ease;
-}
-
-.diagram-people .diagram-node:hover .node-sub,
-.diagram-people .diagram-node:focus-visible .node-sub {
-  fill: var(--read-ink);
-}
-
-.diagram-people .diagram-node:focus-visible rect {
-  stroke-width: 3;
-}
-
-.diagram-forms {
-  display: block;
-  margin-top: 0.85rem;
-}
-
-.diagram-forms p {
-  margin: 0 0 0.45rem;
-  color: var(--read-muted);
-  font-size: 0.82rem;
-  font-weight: 650;
-  letter-spacing: 0.04em;
-}
-
-.diagram-forms ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.diagram-forms li {
-  padding: 0.28rem 0.55rem;
-  border: 1px dashed var(--read-line);
-  border-radius: 999px;
-  color: var(--read-ink);
-  font-size: 0.82rem;
-}
-
 .book-illustration {
   margin: 1.85rem 0 2.15rem;
 }
@@ -942,12 +895,6 @@ body.is-reading .enya-header {
   border: 0;
   box-shadow: none;
   background: transparent;
-}
-
-@keyframes people-loop-flow {
-  to {
-    stroke-dashoffset: -180;
-  }
 }
 
 @media (max-width: 640px) {
@@ -969,13 +916,6 @@ body.is-reading .enya-header {
   .diagram-people svg.diagram-stack {
     display: none;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .diagram-people .people-flow {
-    animation: none;
-  }
-
 }
 
 .topic-prose p.more-note {

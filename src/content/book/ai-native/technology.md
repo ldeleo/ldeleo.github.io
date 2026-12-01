@@ -22,9 +22,7 @@ changelog:
 
 # Technology
 
-This chapter is about how the system knows and acts: where a company's memory lives, who among its people and its agents can read that memory and write to it, and how the agents connect to the work. This first section is ready to read. It is about what shared memory can look like. The rest of the chapter is still being written.
-
-<p class="more-note"><span class="soon" title="Coming soon">Coming soon</span> The rest of this chapter</p>
+This chapter is about how the system knows and acts: where a company's memory lives, who among its people and its agents can read that memory and write to it, and how the agents connect to the work. This first section is about what shared memory can look like. More sections are on the way.
 
 ## A second brain is one way to build the system, not the only way
 
