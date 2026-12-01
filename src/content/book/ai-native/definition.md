@@ -7,8 +7,8 @@ lang: "en"
 description: "What is an AI-native company? A map of how the phrase is used, what each source emphasizes, a working definition, and seven questions that show how far along a company is."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-13"
-dateModified: "2026-11-16"
-version: "v0.3"
+dateModified: "2026-12-01"
+version: "v0.4"
 keyPoints:
   - "The phrase is doing several jobs at once, so this chapter opens with a map instead of a verdict."
   - "Using AI from the first day names a start date, not a design."
@@ -16,6 +16,9 @@ keyPoints:
   - "Cloud-native settled a similar argument by writing the definition down, and this wave reaches more of the company than the last time building got cheaper."
   - "You cannot tell how AI-native a company is from its website, but seven questions about how it is built can."
 changelog:
+  - version: "v0.4"
+    date: "2026-12-01"
+    note: "The definition used to say shared memory without saying what it could look like; now it says it can be a full second brain or the memory of one team agent, because I saw a team run as a system of people and agents without a second brain."
   - version: "v0.3"
     date: "2026-11-16"
     note: "Rewrote the prose for readability; no change to the definition, the map or the test."
@@ -164,7 +167,7 @@ So here's my working definition, as of November 2026:
 
 > **An AI-native company is one whose construction assumes a system of people and agents: shared memory, loops that close fast, and explicit points where human judgment decides.**
 
-[[diagram:system]]
+[[diagram:system|People and agents share one memory: a place both can read and write, whether that is a full second brain or the working memory of one agent the team talks to. The work moves in loops that close quickly, and the marked points are where a person decides.]]
 
 Two cautions come with this definition. The first is that being AI-native is not a moat in itself. It is the speed at which a company can build one, and the advantage it gives over incumbents is real but temporary, because incumbents can rebuild too. The second is that it isn't a yes-or-no label. Companies sit at different points along the way, and the direction a company is moving in matters as much as where it stands today.
 

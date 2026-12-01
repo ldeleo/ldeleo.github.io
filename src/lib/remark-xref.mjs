@@ -5,6 +5,12 @@
 import { diagramHtml } from "./diagrams.mjs";
 
 const XREF = /\[→\s*([^:\]]+?):\s*([^\]]+?)\]/g;
+const TOPIC_REF = /\[(Definition|Technology|Organization|Judgment|Building|Investing)\](?!\()/g;
+const TOPIC_HREF = {
+  Definition: "/ai-native/definition",
+  Technology: "/ai-native/technology",
+  Organization: "/ai-native/organization",
+};
 
 function escapeHtml(value) {
   return value
@@ -14,34 +20,55 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
+function topicRefHtml(topic) {
+  const href = TOPIC_HREF[topic];
+  if (href) return `<a href="${href}">${escapeHtml(topic)}</a>`;
+  return `${escapeHtml(topic)}<span class="soon" title="Coming soon">Coming soon</span>`;
+}
+
 function splitText(value) {
+  XREF.lastIndex = 0;
+  TOPIC_REF.lastIndex = 0;
+  const marks = [];
+  for (const match of value.matchAll(XREF)) {
+    marks.push({ index: match.index ?? 0, length: match[0].length, kind: "xref", match });
+  }
+  for (const match of value.matchAll(TOPIC_REF)) {
+    marks.push({ index: match.index ?? 0, length: match[0].length, kind: "topic", match });
+  }
+  marks.sort((a, b) => a.index - b.index);
   const parts = [];
   let last = 0;
-  for (const match of value.matchAll(XREF)) {
-    const index = match.index ?? 0;
-    if (index > last) parts.push({ type: "text", value: value.slice(last, index) });
-    const topic = match[1].trim();
-    const section = match[2].trim();
-    parts.push({
-      type: "html",
-      value:
-        `<span class="xref" title="Coming soon" data-topic="${escapeHtml(topic)}" data-section="${escapeHtml(section)}">` +
-        `<span class="xref-topic">${escapeHtml(topic)}</span>` +
-        `<span class="xref-section">${escapeHtml(section)}</span>` +
-        `<span class="soon">Coming soon</span>` +
-        `</span>`,
-    });
-    last = index + match[0].length;
+  for (const mark of marks) {
+    if (mark.index < last) continue;
+    if (mark.index > last) parts.push({ type: "text", value: value.slice(last, mark.index) });
+    if (mark.kind === "xref") {
+      const topic = mark.match[1].trim();
+      const section = mark.match[2].trim();
+      parts.push({
+        type: "html",
+        value:
+          `<span class="xref" title="Coming soon" data-topic="${escapeHtml(topic)}" data-section="${escapeHtml(section)}">` +
+          `<span class="xref-topic">${escapeHtml(topic)}</span>` +
+          `<span class="xref-section">${escapeHtml(section)}</span>` +
+          `<span class="soon">Coming soon</span>` +
+          `</span>`,
+      });
+    } else {
+      parts.push({ type: "html", value: topicRefHtml(mark.match[1]) });
+    }
+    last = mark.index + mark.length;
   }
   if (last < value.length) parts.push({ type: "text", value: value.slice(last) });
-  return parts;
+  return parts.length ? parts : [{ type: "text", value }];
 }
 
 function walk(node) {
   if (!node?.children) return;
   const next = [];
   for (const child of node.children) {
-    if (child.type === "text" && child.value.includes("[→")) {
+    if (child.type === "text" && (child.value.includes("[→") || TOPIC_REF.test(child.value))) {
+      TOPIC_REF.lastIndex = 0;
       const parts = splitText(child.value);
       next.push(...(parts.length ? parts : [child]));
     } else {
@@ -281,8 +308,8 @@ function replaceEmbeds(node, file) {
       const text = nodeText(child).trim();
       const cta = text.match(/^\[\[cta:(hear|cases)\]\]$/);
       if (cta) return [ctaBox(cta[1], file)];
-      const diagram = text.match(/^\[\[diagram:(system|timeline|words|waves)\]\]$/);
-      if (diagram) return [{ type: "raw", value: diagramHtml(diagram[1]) }];
+      const diagram = text.match(/^\[\[diagram:(system|timeline|words|waves)(?:\|([\s\S]+))?\]\]$/);
+      if (diagram) return [{ type: "raw", value: diagramHtml(diagram[1], diagram[2]) }];
       const more = text.match(/^\[\[more:([^|\]]+)\|(.+)\]\]$/);
       if (more) return [moreNote(more[1].trim(), more[2].trim())];
     }

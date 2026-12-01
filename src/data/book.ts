@@ -32,7 +32,8 @@ export const BOOK_TOPICS: BookTopic[] = [
   },
   {
     title: "Technology",
-    line: "Anyone can download the same tools, but nobody can download a company's context. This topic is about where a company's memory lives, and who, among its people and its agents, can read it and add to it.",
+    line: "Anyone can download the same tools, but nobody can download a company's context. This topic is about where a company's memory lives, and who, among its people and its agents, can read it and add to it. The first section is ready to read.",
+    href: "/ai-native/technology",
   },
   {
     title: "Judgment",
@@ -44,7 +45,8 @@ export const BOOK_TOPICS: BookTopic[] = [
   },
   {
     title: "Organization",
-    line: "What a company looks like when it is designed around people and agents together, instead of copying the old org chart and adding AI to each box.",
+    line: "What a company looks like when it is designed around people and agents together, instead of copying the old org chart and adding AI to each box. The first section is ready to read.",
+    href: "/ai-native/organization",
   },
   {
     title: "Building",

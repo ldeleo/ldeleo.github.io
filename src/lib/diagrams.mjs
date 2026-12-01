@@ -254,11 +254,11 @@ const FIGURES = {
   },
 };
 
-export function diagramHtml(name) {
+export function diagramHtml(name, caption) {
   const figure = FIGURES[name];
   if (!figure) return "";
   const id = `diagram-${name}`;
   const wide = figure.wide(`${id}-title`, `${id}-desc`);
   const stack = figure.stack(`${id}-title`, `${id}-desc`);
-  return frame(id, figure.title, figure.description, figure.caption, wide, stack);
+  return frame(id, figure.title, figure.description, caption || figure.caption, wide, stack);
 }
