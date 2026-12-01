@@ -254,6 +254,236 @@ const FIGURES = {
   },
 };
 
+const ember = "var(--read-accent)";
+const emberSoft = "var(--read-accent-soft)";
+const muted = "var(--read-muted)";
+const card = "var(--read-card)";
+
+function polar(cx, cy, radius, deg) {
+  const rad = (deg * Math.PI) / 180;
+  return [cx + radius * Math.cos(rad), cy + radius * Math.sin(rad)];
+}
+
+function arrowBit(cx, cy, radius, deg, marker) {
+  const [x, y] = polar(cx, cy, radius, deg);
+  const rad = (deg * Math.PI) / 180;
+  const tx = -Math.sin(rad);
+  const ty = Math.cos(rad);
+  const x1 = x - tx * 11;
+  const y1 = y - ty * 11;
+  const x2 = x + tx * 2;
+  const y2 = y + ty * 2;
+  return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${muted}" stroke-width="2" marker-end="url(#${marker})"/>`;
+}
+
+function spark(x, y) {
+  return `<path d="M${x} ${y - 7} L${x} ${y + 7} M${x - 7} ${y} L${x + 7} ${y} M${x - 5} ${y - 5} L${x + 5} ${y + 5} M${x - 5} ${y + 5} L${x + 5} ${y - 5}" fill="none" stroke="${ink}" stroke-width="1.4" stroke-linecap="round"/>`;
+}
+
+function personGlyph(x, y) {
+  return `<circle cx="${x}" cy="${y - 5}" r="4.2" fill="none" stroke="${ember}" stroke-width="1.5"/>
+    <path d="M${x - 8} ${y + 8} q8-7 16 0" fill="none" stroke="${ember}" stroke-width="1.5" stroke-linecap="round"/>`;
+}
+
+function peopleWide(labelId, captionId) {
+  const cx = 480;
+  const cy = 310;
+  const marker = "people-arrow-wide";
+  return svg(
+    "diagram-wide",
+    "0 0 960 720",
+    labelId,
+    captionId,
+    `<defs>
+      <marker id="${marker}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 1 L9 5 L0 9 z" fill="${muted}"/>
+      </marker>
+      <path id="people-arc-top" d="M238 170 A279 279 0 0 1 722 170"/>
+      <path id="people-arc-bottom" d="M342 548 A275 275 0 0 0 618 548"/>
+    </defs>
+    <path d="M${cx} ${cy - 300} A300 300 0 1 1 ${cx - 0.1} ${cy - 300} Z M${cx} ${cy - 258} A258 258 0 1 0 ${cx + 0.1} ${cy - 258} Z" fill="color-mix(in srgb, var(--read-ink) 6%, transparent)" fill-rule="evenodd"/>
+    <circle cx="${cx}" cy="${cy}" r="300" fill="none" stroke="${muted}" stroke-width="1.5" stroke-dasharray="5 6"/>
+    <circle cx="${cx}" cy="${cy}" r="258" fill="none" stroke="${muted}" stroke-width="1.5" stroke-dasharray="5 6"/>
+    <text fill="${muted}" font-family="${sans}" font-size="13" letter-spacing="2.4">
+      <textPath href="#people-arc-top" startOffset="50%" text-anchor="middle">SHARED CONTEXT</textPath>
+    </text>
+    <circle class="people-loop" cx="${cx}" cy="${cy}" r="188" fill="none" stroke="${muted}" stroke-width="2"/>
+    <circle class="people-flow" cx="${cx}" cy="${cy}" r="188" fill="none" stroke="${ember}" stroke-width="2" stroke-dasharray="7 16" stroke-linecap="round"/>
+    ${arrowBit(cx, cy, 188, -45, marker)}
+    ${arrowBit(cx, cy, 188, 45, marker)}
+    ${arrowBit(cx, cy, 188, 135, marker)}
+    ${arrowBit(cx, cy, 188, 225, marker)}
+    <line x1="${cx}" y1="${cy - 94}" x2="${cx}" y2="168" stroke="${ember}" stroke-width="2" stroke-dasharray="5 5"/>
+    <line x1="${cx + 94}" y1="${cy}" x2="568" y2="${cy}" stroke="${ember}" stroke-width="2"/>
+    <line x1="${cx}" y1="${cy + 94}" x2="${cx}" y2="461" stroke="${ember}" stroke-width="2" stroke-dasharray="5 5"/>
+    <line x1="${cx - 94}" y1="${cy}" x2="392" y2="${cy}" stroke="${ember}" stroke-width="2"/>
+    <g class="diagram-node" tabindex="0">
+      <rect x="380" y="85" width="200" height="74" rx="14" fill="${card}" stroke="${ink}" stroke-width="2"/>
+      ${spark(408, 122)}
+      <text class="node-title" x="424" y="116" fill="${ink}" font-family="${sans}" font-size="17" font-weight="650">Agents prepare</text>
+      <text class="node-sub" x="424" y="138" fill="${muted}" font-family="${sans}" font-size="13">gather, draft, propose</text>
+    </g>
+    <g class="diagram-node" tabindex="0">
+      <rect x="568" y="273" width="200" height="74" rx="14" fill="${emberSoft}" stroke="${ember}" stroke-width="2"/>
+      ${personGlyph(596, 310)}
+      <text class="node-title" x="612" y="300" fill="${ink}" font-family="${sans}" font-size="15" font-weight="650">A person decides</text>
+      <text class="node-sub" x="612" y="318" fill="${muted}" font-family="${sans}" font-size="12">approves, changes</text>
+      <text class="node-sub" x="612" y="334" fill="${muted}" font-family="${sans}" font-size="12">or stops</text>
+    </g>
+    <g class="diagram-node" tabindex="0">
+      <rect x="380" y="461" width="200" height="74" rx="14" fill="${card}" stroke="${ink}" stroke-width="2"/>
+      ${spark(408, 498)}
+      <text class="node-title" x="424" y="492" fill="${ink}" font-family="${sans}" font-size="17" font-weight="650">Agents carry it out</text>
+      <text class="node-sub" x="424" y="514" fill="${muted}" font-family="${sans}" font-size="13">send, update, build</text>
+    </g>
+    <g class="diagram-node" tabindex="0">
+      <rect x="192" y="273" width="200" height="74" rx="14" fill="${emberSoft}" stroke="${ember}" stroke-width="2"/>
+      ${personGlyph(220, 310)}
+      <text class="node-title" x="246" y="300" fill="${ink}" font-family="${sans}" font-size="15" font-weight="650">A person reviews</text>
+      <text class="node-sub" x="238" y="318" fill="${muted}" font-family="${sans}" font-size="12">checks the result</text>
+      <text class="node-sub" x="238" y="334" fill="${muted}" font-family="${sans}" font-size="12">against the criteria</text>
+    </g>
+    <circle cx="${cx}" cy="${cy}" r="94" fill="${emberSoft}" stroke="${ember}" stroke-width="3"/>
+    <text x="${cx}" y="286" text-anchor="middle" fill="${ink}" font-family="${sans}" font-size="24" font-weight="700">People</text>
+    <text x="${cx}" y="310" text-anchor="middle" fill="${ink}" font-family="${sans}" font-size="17">the criteria</text>
+    <text x="${cx}" y="332" text-anchor="middle" fill="${muted}" font-family="${sans}" font-size="13">what is true</text>
+    <text x="${cx}" y="350" text-anchor="middle" fill="${muted}" font-family="${sans}" font-size="13">what is worth doing</text>
+    <text x="${cx}" y="368" text-anchor="middle" fill="${muted}" font-family="${sans}" font-size="13">what good looks like</text>
+    <text x="508" y="202" fill="${ember}" font-family="${serif}" font-size="12" font-style="italic">criteria, written down</text>
+    <text x="210" y="200" fill="${muted}" font-family="${serif}" font-size="12" font-style="italic">the result starts the next round</text>
+    <g font-family="${sans}" font-size="13" fill="${ink}">
+      <rect x="36" y="668" width="14" height="14" rx="3" fill="${emberSoft}" stroke="${ember}"/>
+      <text x="56" y="680">People</text>
+      <rect x="124" y="668" width="14" height="14" rx="3" fill="${card}" stroke="${ink}"/>
+      <text x="144" y="680">Agents</text>
+      <line x1="220" y1="675" x2="246" y2="675" stroke="${muted}" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="252" y="680">Shared context</text>
+    </g>`
+  );
+}
+
+function peopleStack(labelId, captionId) {
+  const cx = 260;
+  const cy = 268;
+  const marker = "people-arrow-stack";
+  return svg(
+    "diagram-stack",
+    "0 0 520 640",
+    labelId,
+    captionId,
+    `<defs>
+      <marker id="${marker}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 1 L9 5 L0 9 z" fill="${muted}"/>
+      </marker>
+    </defs>
+    <path d="M${cx} ${cy - 215} A215 215 0 1 1 ${cx - 0.1} ${cy - 215} Z M${cx} ${cy - 185} A185 185 0 1 0 ${cx + 0.1} ${cy - 185} Z" fill="color-mix(in srgb, var(--read-ink) 6%, transparent)" fill-rule="evenodd"/>
+    <circle cx="${cx}" cy="${cy}" r="215" fill="none" stroke="${muted}" stroke-width="1.5" stroke-dasharray="5 6"/>
+    <circle cx="${cx}" cy="${cy}" r="185" fill="none" stroke="${muted}" stroke-width="1.5" stroke-dasharray="5 6"/>
+    <text x="${cx}" y="36" text-anchor="middle" fill="${muted}" font-family="${sans}" font-size="14" letter-spacing="1.6">SHARED CONTEXT</text>
+    <circle class="people-loop" cx="${cx}" cy="${cy}" r="140" fill="none" stroke="${muted}" stroke-width="2"/>
+    <circle class="people-flow" cx="${cx}" cy="${cy}" r="140" fill="none" stroke="${ember}" stroke-width="2" stroke-dasharray="6 14" stroke-linecap="round"/>
+    ${arrowBit(cx, cy, 140, -45, marker)}
+    ${arrowBit(cx, cy, 140, 45, marker)}
+    ${arrowBit(cx, cy, 140, 135, marker)}
+    ${arrowBit(cx, cy, 140, 225, marker)}
+    <line x1="${cx}" y1="${cy - 64}" x2="${cx}" y2="161" stroke="${ember}" stroke-width="2" stroke-dasharray="4 4"/>
+    <line x1="${cx + 64}" y1="${cy}" x2="350" y2="${cy}" stroke="${ember}" stroke-width="2"/>
+    <line x1="${cx}" y1="${cy + 64}" x2="${cx}" y2="407" stroke="${ember}" stroke-width="2" stroke-dasharray="4 4"/>
+    <line x1="${cx - 64}" y1="${cy}" x2="170" y2="${cy}" stroke="${ember}" stroke-width="2"/>
+    <g class="diagram-node" tabindex="0">
+      <rect x="170" y="95" width="180" height="66" rx="14" fill="${card}" stroke="${ink}" stroke-width="2"/>
+      <text class="node-title" x="${cx}" y="134" text-anchor="middle" fill="${ink}" font-family="${sans}" font-size="17" font-weight="650">Agents prepare</text>
+    </g>
+    <g class="diagram-node" tabindex="0">
+      <rect x="350" y="235" width="160" height="66" rx="14" fill="${emberSoft}" stroke="${ember}" stroke-width="2"/>
+      <text class="node-title" x="430" y="274" text-anchor="middle" fill="${ink}" font-family="${sans}" font-size="16" font-weight="650">A person decides</text>
+    </g>
+    <g class="diagram-node" tabindex="0">
+      <rect x="170" y="407" width="180" height="66" rx="14" fill="${card}" stroke="${ink}" stroke-width="2"/>
+      <text class="node-title" x="${cx}" y="446" text-anchor="middle" fill="${ink}" font-family="${sans}" font-size="16" font-weight="650">Agents carry it out</text>
+    </g>
+    <g class="diagram-node" tabindex="0">
+      <rect x="10" y="235" width="160" height="66" rx="14" fill="${emberSoft}" stroke="${ember}" stroke-width="2"/>
+      <text class="node-title" x="90" y="274" text-anchor="middle" fill="${ink}" font-family="${sans}" font-size="16" font-weight="650">A person reviews</text>
+    </g>
+    <circle cx="${cx}" cy="${cy}" r="64" fill="${emberSoft}" stroke="${ember}" stroke-width="3"/>
+    <text x="${cx}" y="262" text-anchor="middle" fill="${ink}" font-family="${sans}" font-size="20" font-weight="700">People</text>
+    <text x="${cx}" y="286" text-anchor="middle" fill="${ink}" font-family="${sans}" font-size="15">the criteria</text>`
+  );
+}
+
+export function peopleDiagramHtml() {
+  const id = "diagram-people";
+  const title = "One system, built around people";
+  const description =
+    "A circle labeled People: the criteria sits at the center. Around it, one loop runs clockwise through four steps of equal size: agents prepare, a person decides, agents carry it out, a person reviews. The result starts the next round. A band around the loop marks shared context, which can take different forms, such as a second brain or the working memory of one agent.";
+  const caption =
+    "People sit in the middle and supply the criteria. People and agents take turns around one loop, each with a role of its own. The shared context around the loop can take different forms.";
+  return `<figure class="diagram diagram-people" id="${id}">
+  <p class="diagram-title" id="${id}-title">${title}</p>
+  <p class="diagram-desc" id="${id}-desc">${description}</p>
+  ${peopleWide(`${id}-title`, `${id}-desc`)}
+  ${peopleStack(`${id}-title`, `${id}-desc`)}
+  <div class="diagram-forms">
+    <p>Shared context can be:</p>
+    <ul>
+      <li>a second brain</li>
+      <li>one agent's memory</li>
+      <li>shared notes</li>
+    </ul>
+  </div>
+  <p class="diagram-caption">${caption}</p>
+</figure>`;
+}
+
+export function carIllustrationHtml() {
+  const id = "illustration-car";
+  const description =
+    "A car drives along a road. Its front half is fully drawn, and its rear half is still a dashed blueprint, with a door and a wheel arriving on dotted paths to be fitted while it moves. A single driver in ember looks ahead.";
+  const body = `<g class="car-road">
+      <path d="M40 268 H430" fill="none" stroke="${muted}" stroke-width="2" stroke-dasharray="10 12" stroke-linecap="round"/>
+      <path d="M700 268 H930" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M470 248 h-28 M482 258 h-22 M494 278 h-18" fill="none" stroke="${muted}" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <path class="car-path" d="M120 90 C 220 70, 300 120, 470 168" fill="none" stroke="${muted}" stroke-width="1.2" stroke-dasharray="2 5"/>
+    <path class="car-path" d="M150 70 C 250 40, 340 90, 560 214" fill="none" stroke="${muted}" stroke-width="1.2" stroke-dasharray="2 5"/>
+    <g class="car-part car-door">
+      <rect x="96" y="62" width="46" height="34" rx="4" fill="${card}" stroke="${ink}" stroke-width="1.8"/>
+      <circle cx="132" cy="79" r="2" fill="${ink}"/>
+    </g>
+    <g class="car-part car-wheel">
+      <circle cx="150" cy="78" r="16" fill="${card}" stroke="${ink}" stroke-width="1.8"/>
+      <circle cx="150" cy="78" r="5" fill="none" stroke="${ink}" stroke-width="1.4"/>
+    </g>
+    <path d="M188 96 l10 6 -8 2" fill="none" stroke="${muted}" stroke-width="1.5" stroke-linejoin="round"/>
+    <g class="car-body">
+      <path d="M470 214 H610 l46-42 h70 l28 42 H760 v36 H470 z" fill="none" stroke="${muted}" stroke-width="1.6" stroke-dasharray="6 5"/>
+      <path d="M610 214 l46-42 h70 l28 42" fill="${card}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M656 176 v38 h78 l-18-38 z" fill="none" stroke="${ink}" stroke-width="1.6"/>
+      <path d="M760 214 h40 v36 h-40" fill="${card}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="500" y1="196" x2="560" y2="196" stroke="${muted}" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="500" y1="188" x2="500" y2="204" stroke="${muted}" stroke-width="1"/>
+      <line x1="560" y1="188" x2="560" y2="204" stroke="${muted}" stroke-width="1"/>
+      <circle cx="520" cy="250" r="24" fill="none" stroke="${muted}" stroke-width="1.6" stroke-dasharray="4 4"/>
+      <circle cx="700" cy="250" r="24" fill="${card}" stroke="${ink}" stroke-width="2"/>
+      <circle cx="700" cy="250" r="8" fill="none" stroke="${ink}" stroke-width="1.6"/>
+    </g>
+    <g fill="${ember}">
+      <circle cx="690" cy="188" r="7"/>
+      <path d="M678 210 q12-10 24 0 v8 h-24 z"/>
+      <path d="M676 198 h18" stroke="${ember}" stroke-width="2" stroke-linecap="round"/>
+    </g>`;
+  const wide = svg("diagram-wide", "0 0 960 360", `${id}-title`, `${id}-desc`, body);
+  const stack = svg("diagram-stack", "160 40 640 280", `${id}-title`, `${id}-desc`, body);
+  return `<figure class="diagram book-illustration" id="${id}">
+  <p class="diagram-title" id="${id}-title">A car that is still being built</p>
+  <p class="diagram-desc" id="${id}-desc">${description}</p>
+  ${wide}
+  ${stack}
+  <p class="diagram-caption">Learning to drive a car that is still being built.</p>
+</figure>`;
+}
+
 export function diagramHtml(name, caption) {
   const figure = FIGURES[name];
   if (!figure) return "";

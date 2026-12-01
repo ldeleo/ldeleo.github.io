@@ -1,14 +1,14 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import { BOOK_HREF, BOOK_TITLE, BOOK_TOPICS, SPINE } from "@/data/book";
-import { diagramHtml } from "@/lib/diagrams.mjs";
+import { carIllustrationHtml, peopleDiagramHtml } from "@/lib/diagrams.mjs";
 import { SITE_URL } from "@/lib/constants";
 import { canonicalUrl } from "@/lib/meta";
 
 const path = BOOK_HREF;
 const title = `${BOOK_TITLE} — Lorenzo de Leo`;
 const description =
-  "A book about how companies are built now that people and AI agents can work together as a single system. Written in public, one topic at a time.";
+  "A book about a kind of company that has only recently become possible: one where people and AI agents work together as a single system. Written in public.";
 const canonical = canonicalUrl(path);
 const previewBase = import.meta.env.BASE_URL.replace(/\/$/, "");
 const shareUrl = `${SITE_URL}${previewBase}${path}`;
@@ -34,47 +34,141 @@ const jsonLd = {
         <div class="topic-prose">
           <h1>{BOOK_TITLE}</h1>
           <p>
-            This is a book about how companies are built now that people and AI agents can work together as a single
-            system.
+            This is a book about a kind of company that has only recently become possible: one where people and AI
+            agents work together as a single system, each with a part of its own to play. What that company looks like
+            from the inside is still an open question, at least for me, and this book is my attempt to work it out in
+            public, drawing on my own experience and on what others are building and writing.
           </p>
           <p>
-            Much of what gets written about AI in business is about tools: which ones to buy, which tasks they take
-            over, and which companies have "added AI" and which haven't. That work is useful, and I draw on a lot of
-            it, but it is not what this book is about. The question I care about is how a company is put together.
-            Where does its memory live, so that people and agents work from the same knowledge? How does the work move
-            in loops that close quickly, so that what the company learns this week changes what it does next week? And
-            where, inside all of that, does a person still make the call?
+            Much of what I get to read about AI in business is about tools: which ones to buy, which tasks they take
+            over, and which companies have "added AI". That work is useful, and I draw on some of it, but it is not
+            what this book is about. The question I care about is how a company is put together.
+          </p>
+          <p>
+            Tools matter, because they are what makes this kind of company possible. They are not enough, because a
+            tool tells you what can be done without telling you how the work is organized around it. History has a
+            comparison. When factories first adopted electric motors, many of them swapped the steam engine for a motor
+            and kept the old layout of shafts and belts. The economic historian Paul David argued that the large gains
+            arrived only after factories were redesigned around what electricity made possible, about four decades
+            after the first power stations opened (<a href="http://dklevine.com/archive/refs4115.pdf" target="_blank" rel="noopener noreferrer">David, 1990<span class="new-tab"> (opens in a new tab)</span></a>). My question sits one level above the tools for that reason: I suspect the design of the company is where much of the difference gets made.
+          </p>
+          <p>
+            That design raises three questions about the company, and the book returns to them throughout. Where does
+            its memory live, so that people and agents work from the same knowledge? How does the work move in loops
+            that close quickly, so that what the company learns this week changes what it does next week? And where,
+            inside all of that, does a person still make the call?
           </p>
           <p>Everything in the book starts from one sentence:</p>
           <p class="spine-callout" id="spine">{SPINE}</p>
-          <Fragment set:html={diagramHtml("system")} />
           <p>
-            The diagram is that sentence drawn out. On one side are the people and on the other the agents, and
-            between them sits a single memory that both can read and write. The work moves around the loop: something
-            happens, the company learns from it, and what it learns changes the next round of work. The marked points
-            are the moments where a person, not a model, makes the decision. Each topic in this book takes one part of
-            this picture and looks at it closely, and the Definition topic explains the full working definition behind
-            it.
+            That sentence is a claim of mine, and it is easier to understand next to the alternatives. I find it useful
+            to think of three kinds of company. They are simplifications, and real companies sit somewhere between
+            them.
+          </p>
+          <p>
+            The first is the traditional company, where people do all the work. Take something ordinary, like the
+            monthly update a startup sends its investors. Someone collects the numbers from a few places, writes the
+            update, checks it and sends it. What the company knows lives in people's heads and in scattered files, and
+            some of it leaves when they do.
+          </p>
+          <p>
+            The second is the AI-enabled company (some say AI-enhanced), where people use AI as a tool. The same
+            person asks an assistant to draft the update, and it takes a fraction of
+            the time. That is a real improvement, and I think it is where many of the startups I meet are today. But
+            the structure has not changed: the person still collects the numbers, remembers the context and sends the
+            result, and the assistant often starts each task knowing only what it was just told.
+          </p>
+          <p>
+            The third is the hybrid company, which is what this book calls AI-native. People and agents work as one
+            system. Agents draw on the company's shared knowledge as the month closes, so the draft arrives with the
+            numbers, the context and the open questions already in place. A person decides what the update should say
+            and what it should leave out, agents send it, and a person reviews how it landed. What the company learned
+            goes back into its shared knowledge, so next month starts from a better place. The person's job is no
+            longer the old one done faster: it has become setting the criteria and making the calls.
+          </p>
+          <p>
+            That difference is why the sentence ends the way it does. A company that only adds tools mostly gets faster
+            at what it already does. A company built as one system can also learn from its own work, and I think that
+            learning compounds, so I expect the advantage to go to whoever starts building it first. I hold that as a
+            view to test, not as a law, and the Definition topic gives seven questions for seeing where a company
+            stands today.
+          </p>
+          <p>
+            To draw that system, I start from a belief of mine: I don't think AI will replace people; I think it will
+            enhance them. So the diagram below puts people in the middle, because they supply the criteria that
+            everything else is judged against. Around them, people and agents share one loop, each with a role of its
+            own and both working from the same context.
+          </p>
+          <Fragment set:html={peopleDiagramHtml()} />
+          <p>
+            Read from the center outward, the diagram has three parts. In the middle are the criteria, which are what
+            people bring: what is true, what is worth doing and what good work looks like. The loop is how the work
+            moves: agents prepare, a person decides, agents carry it out, a person reviews, and the result becomes the
+            starting point of the next round.
+          </p>
+          <p>
+            People and agents sit at the same distance from the center because neither is an accessory of the other.
+            They do different jobs inside the same system, and both read and write the same knowledge. People appear
+            twice, once as the criteria in the middle and once at the two points on the loop where a person decides or
+            reviews.
+          </p>
+          <p>
+            The outer band is that shared knowledge, and the diagram does not prescribe what it looks like. It can be a
+            full second brain, as it is in my own setup, or the working memory of a single agent that a team talks to;
+            the Technology topic compares the two. Each topic in this book takes one part of this picture and looks at
+            it closely, and the Definition topic explains the working definition behind it.
           </p>
           <h2>Written in public</h2>
           <p>
             This book is being written in public, one topic at a time, and that has a consequence worth stating at the
-            start: some of my views will change as I learn. When one does, I won't quietly rewrite the page. Each topic
-            carries a version number and a changelog, and every change is recorded there with its date, so you can see
-            what I thought before and why I changed my mind.
+            start: some of my views will change as I learn, and that's okay. When one does, I won't quietly rewrite the
+            page. Each topic carries a version number and a changelog, and every change is recorded there with its
+            date, so you can see what I thought before and why it moved.
           </p>
           <p>
-            It is the same habit that helped settle an earlier argument. "Cloud-native" also meant whatever a vendor
-            needed it to mean, until a community wrote a definition down and kept maintaining it in the open. This book
-            is one person keeping a set of pages rather than a foundation, but the practice is the same.
+            I don't think of that as changing my mind so much as keeping up. The ground is moving: new tools and models
+            keep unlocking things that were not possible a few months earlier, and each one can change what a company
+            should do next. In that situation, staying open and attentive seems more useful to me than defending an
+            opinion I formed earlier.
+          </p>
+          <p>
+            The picture I keep coming back to is learning to drive a car that is already on the road while it is still
+            being built around you. You cannot pull over and wait for the finished model, and the wheels are being
+            fitted as you go, so part of learning to drive is learning how the car behaves as it changes. Writing about
+            AI-native companies feels like that to me, so I write from the driver's seat and say so.
+          </p>
+          <Fragment set:html={carIllustrationHtml()} />
+          <p>
+            For the same reason, I would not want to write a book about AI-native companies, print it and treat it as
+            if it will last. I doubt a text on this subject would stay accurate for a year, and that includes this one.
+            A web book that keeps its dates and its changes in view suits the subject better.
+          </p>
+          <p>
+            I am also doing this in the open on purpose. I want to show that it is okay to evolve, and to do it where
+            others can watch. You do not have to agree with me, and that is fine too. I think the value of this book
+            lies at least as much in the effort of writing and reading it, testing each idea against a company you
+            know, as in whatever truth it contains.
+          </p>
+          <p>
+            The same applies to AI more generally, and it is how I would suggest approaching it. You cannot wait for
+            the perfect tool to be built and shipped to you, so that all that is left is to download it and use it. The
+            value comes from getting your hands dirty: trying something, redoing it, learning what worked and
+            unlearning what did not. If you take that habit away from these pages, I will be happy even if you leave
+            with different conclusions from mine.
+          </p>
+          <p>
+            There is a precedent I find encouraging. As I understand the history, "cloud-native" was used in many
+            different ways until a community wrote a definition down and kept maintaining it in the open. This book is
+            one person keeping a set of pages, not a foundation, but the practice is the same.
           </p>
           <h2>The six topics</h2>
           <p>
-            The book is organized in six topics. Definition is ready to read now. Technology and Organization each
-            have a first section live, and the rest of those chapters is still being written. Judgment, Building and
-            Investing will appear here when they are published. Where I have written about a topic before, you'll find
-            a link to that earlier piece under it.
+            The book is organized in six topics, and it is still early. Definition is ready to read now. Technology
+            and Organization each have their first section live, and the rest of those two topics is still being
+            written. Judgment, Building and Investing will appear here when they are published. Where I have written
+            about a topic before, you'll find a link to that earlier piece under it.
           </p>
+          <!-- REVIEW BEFORE LAUNCH: this paragraph describes the preview as of Dec 1, 2026 (Definition complete; first sections of Technology and Organization). Lorenzo expects more sections, perhaps a couple per topic, by launch. Re-check which topics and sections are live, the "coming soon" labels and the card descriptions, and update this paragraph before the book goes public. -->
           <ol class="book-topics">
             {
               BOOK_TOPICS.map((topic, index) => (
@@ -143,6 +237,20 @@ const jsonLd = {
     for (const link of document.querySelectorAll("[data-share]")) {
       const text = link.getAttribute("data-share-text") || document.title;
       link.href = intent(link.getAttribute("data-share"), text, pageUrl());
+    }
+    const car = document.querySelector(".book-illustration");
+    if (car && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const revealCar = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            car.classList.add("is-in");
+            revealCar.disconnect();
+          }
+        }
+      }, { threshold: 0.4 });
+      revealCar.observe(car);
+    } else if (car) {
+      car.classList.add("is-in");
     }
     const copy = document.querySelector("[data-copy]");
     if (copy) {
