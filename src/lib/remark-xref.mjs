@@ -10,6 +10,7 @@ const TOPIC_HREF = {
   Definition: "/ai-native/definition",
   Technology: "/ai-native/technology",
   Organization: "/ai-native/organization",
+  Judgment: "/ai-native/judgment",
 };
 
 function escapeHtml(value) {

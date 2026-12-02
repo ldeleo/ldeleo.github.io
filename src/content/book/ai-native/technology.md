@@ -54,13 +54,25 @@ I'm a mathematician, not an engineer. I came to this when the tools had become f
 
 Then flow tools such as n8n began to let a single step be an agent, a block that decides for itself which way to go. That taught me what an agent is better than any article had. It has three parts: a brain, which is the language model; a memory; and tools such as email or chat, which are its arms. Everything I've done since is a variation on those three. The second brain in this chapter is the memory: a place outside any one agent.
 
-<!-- ILLUSTRATION B: the little figure with a gear brain, a notebook on its belly (rust) and long arms with tools. Three words at most. -->
+<figure class="book-illustration">
+  <picture>
+    <source srcset="/images/book/technology/agent-anatomy.webp" type="image/webp" />
+    <img src="/images/book/technology/agent-anatomy.jpg" width="1280" height="720" alt="A small round robot in a hat, with a glass head where a brain sits. A hatch in its belly is open on a cabinet of files, outlined in rust. One hand holds out an envelope toward the hatch and the other holds a telephone handset." loading="lazy" decoding="async" />
+  </picture>
+  <figcaption class="diagram-caption">The three parts of an agent: the brain in its head, the memory in its belly, and the tools in its hands.</figcaption>
+</figure>
 
 The next jump came when agent platforms, Clawdbot (now [OpenClaw](https://openclaw.ai/)) among the first, stopped treating the agent as one block inside a flow and made it the whole thing. There is no flow. The agent builds one when it needs it. You install the platform on a computer, virtual or physical, and the agent can do whatever that computer can do. I bought a Mac mini to run it, as a lot of people did that season.
 
 I was designing my fund at the time, so I did what came naturally to someone who had run a company: I built a team. There was a marketing agent, a finance agent, a legal one, a researcher and a developer, each with a name. Then the problems showed up. Every agent kept its own memory, so teaching one taught the others nothing. I once spent half a morning telling one agent the story of my life, then went to the agent that writes my articles, and it asked me who I was. The usual fix is to let the agents talk to each other, and I tried it. It copied the org chart, marketing sending its budget to finance and finance clearing it with compliance, and it copied the broken telephone too. Information arrived late, summarized, sometimes wrong, exactly as it does between human departments.
 
-<!-- ILLUSTRATION C: four figures each hugging a notebook, tangled paper-cup telephone strings between them (left); the same four around one big open notebook, rust (right). -->
+<figure class="book-illustration">
+  <picture>
+    <source srcset="/images/book/technology/broken-telephone.webp" type="image/webp" />
+    <img src="/images/book/technology/broken-telephone.jpg" width="1280" height="720" alt="Four small robots in a row hold tin-can telephones to their ears, joined by strings, below an org chart of empty boxes. Above them, a drawing is passed along: a house, then a barn, then a barn turning into a horse, then a horse. The last robot is smiling." loading="lazy" decoding="async" />
+  </picture>
+  <figcaption class="diagram-caption">Agents passing messages along the org chart did what people do. Each hand-off lost a little, until the house had become a horse.</figcaption>
+</figure>
 
 So, still on that first platform, I started building a second brain: one memory that every agent reads and writes, instead of a memory per agent. It didn't work very well yet, and the agents weren't good enough for me to point at a practical result. But I could see where it was going. What I liked most was that the agents improved the memory as they worked, and each improvement made the next one easier. The value compounded, even when the agents themselves were mediocre.
 

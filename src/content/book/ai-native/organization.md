@@ -4,18 +4,22 @@ book: "The AI-Native Company"
 topic: "Organization"
 slug: "ai-native/organization"
 lang: "en"
-description: "How people and agents divide the work, starting with the question of how to measure what that work is worth. The first section of the Organization chapter."
+description: "How a company is structured when people and agents work at the same level, starting with the question of how to measure what that work is worth. The first section of the Organization chapter."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-16"
 dateModified: "2026-12-02"
-version: "v0.3"
+version: "v0.4"
 keyPoints:
+  - "Most org charts I see were drawn for people, with AI added inside each box. I would design for people and agents together, at the same level, with a person who answers for each result, and build agents around a goal or a task rather than a job title."
   - "If AI does more and more of the work inside a company, the obvious next question is how to measure what that work is worth, especially per person. I don't have a good answer yet, and from what I can find, nobody has a settled one."
   - "Each obvious measure captures something real but fails in a way you can see: tokens spent, adoption, output volume, cost per task, quality, rate of improvement and revenue per employee."
   - "The part that resists measurement is the human part. Once agents do more of the execution, a person's value moves toward deciding what should exist and catching what the agents miss, and good judgment mostly shows up as mistakes that never happened."
   - "I propose a rough first measure. It works at the level of a workflow rather than a person, and it sits next to two simple records of human judgment. It has real flaws, which I list."
   - "Even a sensible formula may be too inaccurate or too expensive to apply, so I don't think there is one universal measure. The practical place to start is the functions where work is already measured, and I'd like readers to argue with all of it."
 changelog:
+  - version: "v0.4"
+    date: "2026-12-02"
+    note: "Added an introduction on what changes in the structure when people and agents work at the same level: designing for both, not adding an agent to each box of the old org chart. Linked Judgment for the shift from execution to criteria and supervision. Added a drawing to \"Tokens spent.\" Cross-linked \"What I'd ask a founder\" with the seven questions in Definition."
   - version: "v0.3"
     date: "2026-12-02"
     note: "Line fixes. The workflow return sits in its own block, the invitation is a share box, and the upcoming section is about the memory of every relationship."
@@ -30,6 +34,16 @@ changelog:
 # Organization
 
 This chapter is about how people and agents divide the work: the roles, the size of the company, the people it hires and the rhythm of the days. In [Definition](/ai-native/definition) I set out what I mean by an AI-native company: people and agents working as one system. Here I look at what that system looks like from the inside of the company.
+
+Most of the org charts I see in startups were drawn for people. Each box is a role, each line says who reports to whom, and AI shows up as a tool inside the boxes. As agents take on a larger share of the execution, I think that drawing describes less and less of how the work actually moves.
+
+What I would try instead is to treat people and agents as parts of the same system, at the same level. I don't mean that an agent has the same authority as a person. A person still decides, and a person still answers for the result. I mean that an agent is not a tool sitting in someone's drawer, and a person is not a leftover waiting to be automated away. Both do work in the company. Both can be wrong. I think the company has to be designed for that pair, not for people first and AI second.
+
+The way I first approached it, and the way I still see it done, is to leave the old recipe alone and drop a new ingredient into it. You take the org chart you already have and put an agent in each box: a CFO agent, a CMO agent, a support agent where the support team used to sit. That copied the old structure, including the parts that were already awkward. I would rather build an agent around a goal or a task, such as handling invoices and payments, than around a human job title. It is less exciting, but in my experience it is easier to build, and easier to check whether the agent is doing that job, sometimes even with a number. A new ingredient usually changes the recipe. That is the design question of this chapter, and I will come back to it in "Don't clone the org chart," in the list below.
+
+How many agents to have is a smaller question than it looks. In my own setup I have gone from many to one and back to a few. Technically, one agent that can call on others is often enough. I still keep more than one, mostly because it helps me keep kinds of work apart in my own head. That is a need for order, a psychological one, more than a technical one, and I don't pretend otherwise.
+
+The shift underneath the structure, from doing the work to setting criteria and supervising it, is the subject of [Judgment]. Here I stay with the structure. What I say about it comes from the startups I meet and from my own setup, so I offer it as observation rather than a model.
 
 This first section is ready to read now. It takes up a question I have not been able to settle: if agents do more and more of the work, how do you measure what that work is worth, especially per person?
 
@@ -82,6 +96,14 @@ Taken together, the two stories make the same point from opposite sides. Some em
 
 The lesson isn't that Huang was wrong. A floor on spending makes sense in the same way that giving every designer a software license makes sense. But nobody ever judged a chip designer by how many hours the design software was open. Tokens measure the input, just as headcount and hours always did.
 
+<figure class="book-illustration">
+  <picture>
+    <source srcset="/images/book/organization/tokens-gas-bill.webp" type="image/webp" />
+    <img src="/images/book/organization/tokens-gas-bill.jpg" width="1280" height="720" alt="A proud baker in a chef's hat raises a rolling pin beside a gas range with an enormous rust-coloured flame roaring above it. On the wall, the gas meter's needle is pushed to the end of its dial. On the open oven tray sits one tiny bread roll." loading="lazy" decoding="async" />
+  </picture>
+  <figcaption class="diagram-caption">A token count is like a gas bill. It shows how much went in, not how many rolls came out.</figcaption>
+</figure>
+
 ### Adoption
 
 The second rung asks a softer question: are people using AI as part of how they work? Shopify made this famous in April 2025, when Tobi Lütke told employees that "reflexive AI usage is now a baseline expectation" and added AI questions to performance and peer reviews ([Inc., April 2025](https://www.inc.com/ben-sherry/shopify-ceo-to-employees-use-ai-now/91173063)).
@@ -130,7 +152,7 @@ Climbing the ladder, I notice a pattern. The lower rungs are easy to measure and
 
 The gap between individuals and companies shows up in survey data too. In McKinsey's 2026 State of AI survey, 80% of respondents said AI had improved their own productivity, but only 37% said it had any effect on their company's operating profit, about the same share as a year earlier ([McKinsey, August 25, 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)). People feel faster, and the company doesn't see it in its results. Economists have seen this before. In 1987 Robert Solow wrote that "you can see the computer age everywhere but in the productivity statistics," and the gains from computers took years of reorganization to show up ([Federal Reserve, Vice Chair Jefferson, November 13, 2026](https://www.federalreserve.gov/newsevents/speech/jefferson20261113a.htm)).
 
-I think the deeper reason the ladder stops short is the one I keep returning to in this book. When agents do more of the execution, a person's value moves to two other places. The first is deciding what should exist: what to build, what is worth doing and what criteria the work has to meet. I wrote about criteria at more length in ["When building gets cheap, judgment is the company"](https://lorenzodeleo.substack.com/p/when-building-gets-cheap-judgment), because once cost stops filtering the options, criteria have to do that job. The second is catching what the agents miss. Sequoia's Julien Bek drew the same line from a different direction: "Writing code is mostly intelligence. Knowing what to build next is judgement" ([Sequoia, March 2026](https://sequoiacap.com/article/services-the-new-software)). The question of who decides, by what criteria and who answers for the result belongs in [Judgment], which I haven't published yet.
+I think the deeper reason the ladder stops short is the one I keep returning to in this book. When agents do more of the execution, a person's value moves to two other places. The first is deciding what should exist: what to build, what is worth doing and what criteria the work has to meet. I wrote about criteria at more length in ["When building gets cheap, judgment is the company"](https://lorenzodeleo.substack.com/p/when-building-gets-cheap-judgment), because once cost stops filtering the options, criteria have to do that job. The second is catching what the agents miss. Sequoia's Julien Bek drew the same line from a different direction: "Writing code is mostly intelligence. Knowing what to build next is judgement" ([Sequoia, March 2026](https://sequoiacap.com/article/services-the-new-software)). The question of who decides, by what criteria and who answers for the result belongs in [Judgment].
 
 Both kinds of human value are hard to see in the numbers, for the same reason. A good decision often shows up as work that was never done, such as the feature nobody built or the project that was stopped early. A good catch shows up as a failure that never reached a customer. Most measures count things that happened, and judgment mostly shows up in things that didn't.
 
@@ -190,9 +212,13 @@ Putting the two kinds of function side by side suggests a practical order. A com
 
 ## What I'd ask a founder
 
+These questions are not a second version of the [seven in Definition](/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer). Those ask how the company is built. These ask whether the company can see what the work of people and agents is worth.
+
 The measurement problem looks different from an investor's point of view. A company's numbers rarely show how its work is done, so I find it more useful to ask a few questions. Most of the startups I meet are not AI-native yet, and the answers make that clear quickly, which is useful in itself.
 
 The first question I ask is what the company spends on AI per person each month, and what that spending produced last quarter. Most founders can answer the first half. Far fewer can answer the second, and how they handle that gap tells me a lot. The second question is which workflow they have rebuilt around agents from start to finish, and what a finished outcome in that workflow costs now compared with before. The third is how they know the agents' work is right: who checks it, and how many mistakes got through last month. The fourth is what a top performer at the company looks like today that they would not have looked like two years ago.
+
+The third question is about whether you can see quality as a number. Who signs for the result is a different question. It is the fourth of the [seven in Definition](/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer), and I come back to it in [Judgment].
 
 I'll come back to those questions in [Investing], later in the book.
 

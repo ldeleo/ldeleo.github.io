@@ -35,7 +35,8 @@ export const BOOK_TOPICS: BookTopic[] = [
   },
   {
     title: "Judgment",
-    line: "When an agent does the work, who signs for the result? And what does a company deliberately choose not to automate?",
+    line: 'When an agent does the work, who signs for the result? And what does a company deliberately choose not to automate? The first section, "From execution to criteria", looks at how people\'s work moves from execution to criteria and supervision, and is ready to read.',
+    href: "/ai-native/judgment",
     source: {
       title: "When building gets cheap, judgment is the company",
       href: ARTICLE_JUDGMENT_URL,
