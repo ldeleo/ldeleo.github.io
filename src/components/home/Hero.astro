@@ -1,5 +1,5 @@
 ---
-import { CTA_HREF, CTA_FULL } from "@/lib/constants";
+import { CTA_BOOK, CTA_BOOK_HREF, CTA_HREF, CTA_FULL } from "@/lib/constants";
 import { publicUrl } from "@/lib/public-url";
 import Photo from "@/components/media/Photo.astro";
 ---
@@ -34,8 +34,9 @@ import Photo from "@/components/media/Photo.astro";
       Adding AI to your company is an upgrade.
       <span class="hero-break">Being AI‑native is a redesign.</span>
     </h1>
-    <p class="room-hero__line">An investor who builds AI-native companies, and speaks about the redesign.</p>
+    <p class="room-hero__line">I'm an investor. I write The AI-Native Company and speak about the redesign.</p>
     <p class="room-hero__invite">
+      <a href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
       <a href={CTA_HREF}>{CTA_FULL}</a>
     </p>
   </div>

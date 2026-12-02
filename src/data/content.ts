@@ -21,7 +21,7 @@ export const BELIEFS: Belief[] = [
     id: "what-it-is",
     index: "01",
     title: "What it is",
-    body: "First came the AI that answers: you ask, it replies. Then the AI that helps: you connect your email and calendar, and it does the task. AI‑native is the next step. AI moves from the product into the production layer of the company: how it builds, sells, supports customers, and learns. A chatbot in the product, a copilot for sales, an assistant that writes the emails. That is the old structure with a new tool.",
+    body: "First came the AI that answers: you ask, it replies. Then the AI that helps: you connect your email and calendar, and it does the task. AI‑native is the next step. The company is built as one hybrid system, where humans and agents work at the same level, and humans own the judgment. AI moves from the product into how the company builds, sells, supports customers, and learns. A chatbot in the product, a copilot for sales, an assistant that writes the emails: that is the old structure with a new tool.",
   },
   {
     id: "the-mistake",
@@ -33,13 +33,13 @@ export const BELIEFS: Belief[] = [
     id: "why-it-matters",
     index: "03",
     title: "Why it matters",
-    body: "Much of what we call management — the meetings, the handoffs, the controls — exists to stop the broken telephone. An insight from a customer passes along a chain of people, and what ships isn't what the market asked for. When one system carries that insight from the conversation to the product, most of that risk goes away. The number to watch isn't headcount. It's what each person achieves with AI. When agents execute, a person's value moves to deciding what should exist and catching what the agents miss. AI amplifies what each person brings. It doesn't fill the gaps a team has. It also removes the buffer: you now move faster in the right direction, and just as fast in the wrong one.",
+    body: "Much of what gets called management, the meetings, the handoffs, the controls, exists to stop the broken telephone. An insight from a customer passes along a chain of people, and what ships isn't what the market asked for. When a hybrid system carries that insight from the conversation to the product, most of that risk goes away. The number to watch isn't headcount. It's what each person achieves with AI. When agents execute, a person's value moves to deciding what should exist and catching what the agents miss. AI amplifies what each person brings. It doesn't fill the gaps a team has. It also removes the buffer: you now move faster in the right direction, and just as fast in the wrong one.",
   },
   {
     id: "why-now",
     index: "04",
     title: "Why now",
-    body: "Earlier waves made one function cheap at a time: servers, payments, prototyping, content. AI presses on many at once: building, validating, selling, supporting, operating, and learning. When a product goes from two months to two hours, the scarce thing is no longer building. It's judgment about what's worth building. That is why we'll see fewer people per company, and many more companies. Starting a company today and leaving AI out of the operating model is no longer a neutral decision. It means accepting a disadvantage from the first day.",
+    body: "Earlier waves made one function cheap at a time: servers, payments, prototyping, content. AI presses on many at once: building, validating, selling, supporting, operating, and learning. When a product goes from two months to two hours, the scarce thing is no longer building. It's judgment about what's worth building. That's why I think we'll see fewer people per company, and many more companies. Starting a company today and leaving AI out of the operating model is no longer a neutral decision. It means accepting a disadvantage from the first day.",
   },
 ];
 
@@ -82,7 +82,7 @@ export const TALKS: Talk[] = [
     format: "Workshop",
     title: "AI-Native Startups: From AI That Answers to AI That Works",
     audience: "founders, operators, and investors",
-    idea: "I open the hood on ENYA Ventures and show, on my own work, AI doing the job: research, meeting prep, and the relationship memory behind the fund. What works, what doesn't yet, and what it takes to set something like it up. No technical background needed.",
+    idea: "I open the hood on ENYA Ventures and show, on my own work, how agents already do the work. They prep me for a meeting, research a company, and keep the memory of the relationship. What works, what doesn't yet, and what it takes to set something like it up. No technical background needed.",
     takeaways: [
       "How to build a shared memory that every agent works from, so the knowledge becomes the asset rather than any single tool.",
       "Why to design agents by objective rather than by job title, and when one agent is better than many.",
@@ -95,7 +95,7 @@ export const TALKS: Talk[] = [
     format: "Fireside or panel",
     title: "Fertile ground: AI‑native companies from Latin America",
     audience: "investors, LPs, corporate venture, and ecosystem builders",
-    idea: "AI‑native company-building rewards what constrained markets have always trained founders to do: learn fast, spend little, and don't mistake motion for progress. This conversation is about why that makes Latin America fertile ground, and what kinds of companies it makes possible when building gets cheap.",
+    idea: "AI‑native company-building rewards what constrained markets train founders to do: learn fast, spend little, and don't mistake motion for progress. This conversation is about why that makes Latin America fertile ground, and what kinds of companies it makes possible when building gets cheap.",
     takeaways: [
       "Why constrained markets may favor AI‑native founders more than capital-rich ones do.",
       "Where defensibility moves once software is cheap to build: workflows, distribution, operational data, and trust in regulated processes.",

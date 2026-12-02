@@ -2,11 +2,13 @@
 type Props = {
   /** Pull the sentence out of the flow between denser sections. */
   tone?: "plain" | "quiet";
+  /** A longer measure, for the two-sentence spine. */
+  wide?: boolean;
 };
 
-const { tone = "plain" } = Astro.props;
+const { tone = "plain", wide = false } = Astro.props;
 ---
 
-<section class:list={["room-band", tone === "quiet" && "is-quiet"]}>
+<section class:list={["room-band", tone === "quiet" && "is-quiet", wide && "is-wide"]}>
   <p><slot /></p>
 </section>

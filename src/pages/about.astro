@@ -6,7 +6,7 @@ import Rule from "@/components/primitives/Rule.astro";
 import Invite from "@/components/home/Invite.astro";
 import Photo from "@/components/media/Photo.astro";
 import { BIO_NOTE } from "@/data/praise";
-import { ENYA_URL, PAGE_DESCRIPTIONS, PAGE_TITLES } from "@/lib/constants";
+import { CTA_BOOK_HREF, ENYA_URL, PAGE_DESCRIPTIONS, PAGE_TITLES } from "@/lib/constants";
 
 const chapters = [
   {
@@ -19,7 +19,7 @@ const chapters = [
   },
   {
     title: "Company building",
-    body: "At Rokk3r those years were innovation projects across the US and Latin America, startups he co-founded, and 10xU, the education platform for founders and executives.",
+    body: "At Rokk3r those years were more than 100 innovation projects across the US and Latin America, more than 50 startups he helped co-found, and 10xU, the education platform for founders and executives.",
   },
   {
     title: "Emerging tech",
@@ -27,7 +27,7 @@ const chapters = [
   },
   {
     title: "Now",
-    body: "He mentors at Techstars and the Founder Institute. Based in Miami.",
+    body: "He has designed and led accelerator programs across Latin America and the US. He mentors at Techstars and the Founder Institute. He is writing The AI-Native Company in public. Based in Miami.",
   },
 ];
 ---
@@ -60,11 +60,12 @@ const chapters = [
           </h1>
         </div>
         <p class="lede mt-8" data-reveal style="--reveal-i: 1;">
-          Lorenzo de Leo is Managing Director of
+          Lorenzo de Leo started in pure mathematics, with a PhD from Universidad Complutense de Madrid, then spent nine years at Rokk3r, the Miami venture builder, where he created 10xU, its education platform for founders, and later designed and led accelerator programs across Latin America and the US.
+          He is Managing Director of
           <a href={ENYA_URL} target="_blank" rel="noopener noreferrer" class="enya-mark">ENYA Ventures</a>,
-          an AI-native pre-seed fund for Spanish-speaking Latin America.
-          He started in pure mathematics, with a PhD from Universidad Complutense de Madrid, then spent a decade at Rokk3r, the Miami venture builder, where he created 10xU, its education platform for founders.
-          He is building ENYA to run on AI agents: research, meeting prep, and relationship memory already do.
+          a pre-seed fund for Spanish-speaking Latin America he is building.
+          He runs it as its only human. AI agents make that possible.
+          He is writing <a href={CTA_BOOK_HREF} class="enya-mark">The AI-Native Company</a>, a living book, in public.
           He speaks in English, Spanish, and Italian.
         </p>
 

@@ -73,6 +73,10 @@
 
 .room-hero__invite {
   margin: 1.85rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.75rem;
+  align-items: center;
 }
 
 .room-hero__invite a {
@@ -140,7 +144,7 @@
   color: var(--color-muted);
 }
 
-.room-who__copy a {
+.room-who__copy p + p a.enya-mark[href*="enya"] {
   margin-left: 0.35rem;
 }
 
@@ -153,6 +157,10 @@
 
 .room-band.is-quiet {
   background: transparent;
+}
+
+.room-band.is-wide p {
+  max-width: 22em;
 }
 
 .room-band p {

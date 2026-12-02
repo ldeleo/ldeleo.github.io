@@ -8,7 +8,7 @@ export const SITE_URL = "https://lorenzodeleo.com";
 export const BRAND_NAME_FULL = "Lorenzo de Leo";
 export const BRAND_NAME_SHORT = "Lorenzo de Leo";
 export const FOOTER_TAGLINE =
-  "Managing Director of ENYA Ventures, an AI-native pre-seed fund for Latin America. I speak and write about the redesign that takes.";
+  "Managing Director of ENYA Ventures, a pre-seed fund I'm building for Latin America. I write The AI-Native Company and speak about the redesign.";
 
 /** Speaking inquiries. Shown on the booking block; the form also delivers here. */
 export const SPEAKING_EMAIL = "lorenzodeleo.usa@gmail.com";
@@ -28,6 +28,8 @@ export const ARTICLE_LATAM_URL =
 export const CTA_PRIMARY = "Invite Lorenzo";
 export const CTA_FULL = "Invite Lorenzo to speak";
 export const CTA_HREF = "/contact";
+export const CTA_BOOK = "Read the book";
+export const CTA_BOOK_HREF = "/ai-native";
 
 /**
  * Web3Forms access key — public-safe token that routes the booking form to
@@ -37,7 +39,7 @@ export const WEB3FORMS_ACCESS_KEY = "778c9787-a8c2-422f-8cb9-0ae21af4d276";
 
 export const NAV_LINKS = [
   { href: "/speaking", label: "Speaking" },
-  { href: "/ai-native", label: "Writing" },
+  { href: "/ai-native", label: "The Book" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -53,16 +55,16 @@ export const PAGE_TITLES = {
 } as const;
 
 export const PAGE_DESCRIPTIONS = {
-  home: "Adding AI to a company is an upgrade. Being AI‑native is a redesign. Lorenzo de Leo is an investor who builds AI-native companies and speaks about the redesign.",
+  home: "Adding AI to a company is an upgrade. Being AI‑native is a redesign. Lorenzo de Leo is an investor who writes The AI-Native Company and speaks about the redesign.",
   speaking:
     "One idea, three formats. Talks and keynotes in person or virtual. Workshops in person. For leadership teams, family businesses, founders, and investors. English, Spanish, or Italian.",
   writing:
-    "The AI-Native Company, written in public. People and agents as one system, and the advantage to whoever builds that system first.",
+    "The AI-Native Company, a living book written in public. AI-native means one hybrid system where humans and agents work at the same level and humans own the judgment. My bet is that the advantage goes to whoever builds it first.",
   about:
-    "Lorenzo de Leo is Managing Director of ENYA Ventures, an AI-native pre-seed fund for Latin America he is building. Mathematics, a decade of company building, and a fund shaped around the thesis.",
-  book: "The AI-Native Company, written in public. Definition is the first chapter.",
+    "Lorenzo de Leo is Managing Director of ENYA Ventures, a pre-seed fund for Latin America he is building. He writes The AI-Native Company, a living book, and speaks about the redesign.",
+  book: "The AI-Native Company, a living book written in public. Definition is the first chapter.",
   contact:
-    "Invite Lorenzo de Leo to speak. Share the date, the audience, and the outcome you want the room to leave with. Speaker kit available on request.",
+    "Invite Lorenzo de Leo to speak. Share the date, the audience, and the outcome you want the room to leave with. The same form reaches him about anything else. Speaker kit available on request.",
   espaciotecMetricas:
     "Qué métricas mirar según el tipo de negocio y la etapa de tu startup. Referencia de la Masterclass 4 de EspacioTec 2026: 15 tipos de negocio, tres etapas, y qué te dice cada señal.",
 } as const;
