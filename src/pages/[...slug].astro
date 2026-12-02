@@ -81,7 +81,7 @@ const jsonLd = {
           {
             headings.map((heading) => (
               <li>
-                <a href={`#${heading.id}`}>{keepCompound(heading.text)}</a>
+                <a class={heading.level > 2 ? `toc-h${heading.level}` : undefined} href={`#${heading.id}`}>{keepCompound(heading.text)}</a>
               </li>
             ))
           }
@@ -107,7 +107,7 @@ const jsonLd = {
             {
               headings.map((heading) => (
                 <li>
-                  <a href={`#${heading.id}`}>{keepCompound(heading.text)}</a>
+                  <a class={heading.level > 2 ? `toc-h${heading.level}` : undefined} href={`#${heading.id}`}>{keepCompound(heading.text)}</a>
                 </li>
               ))
             }
@@ -121,8 +121,10 @@ const jsonLd = {
             prev.soon ? (
               <span class="pager-soon" title="Coming soon">
                 <span class="pager-kicker">Previous</span>
-                {prev.title}
-                <span class="soon">Coming soon</span>
+                <span class="pager-line">
+                  {prev.title}
+                  <span class="soon">Coming soon</span>
+                </span>
               </span>
             ) : (
               <a href={prev.href}>
@@ -136,8 +138,10 @@ const jsonLd = {
               next.soon ? (
                 <span class="pager-soon pager-next" title="Coming soon">
                   <span class="pager-kicker">Next</span>
-                  {next.title}
-                  <span class="soon">Coming soon</span>
+                  <span class="pager-line">
+                    {next.title}
+                    <span class="soon">Coming soon</span>
+                  </span>
                 </span>
               ) : (
                 <a class="pager-next" href={next.href}>

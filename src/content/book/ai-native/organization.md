@@ -7,7 +7,7 @@ lang: "en"
 description: "How people and agents divide the work, starting with the question of how to measure what that work is worth. The first section of the Organization chapter."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-16"
-dateModified: "2026-12-01"
+dateModified: "2026-12-02"
 version: "v0.3"
 keyPoints:
   - "If AI does more and more of the work inside a company, the obvious next question is how to measure what that work is worth, especially per person. I don't have a good answer yet, and from what I can find, nobody has a settled one."
@@ -17,14 +17,15 @@ keyPoints:
   - "Even a sensible formula may be too inaccurate or too expensive to apply, so I don't think there is one universal measure. The practical place to start is the functions where work is already measured, and I'd like readers to argue with all of it."
 changelog:
   - version: "v0.3"
+    date: "2026-12-02"
+    note: "Line fixes. The workflow return sits in its own block, the invitation is a share box, and the upcoming section is about the memory of every relationship."
+  - version: "v0.3"
     date: "2026-12-01"
     note: "Moved into the Organization chapter as its first section."
   - version: "v0.2"
     date: "2026-11-16"
     note: "Draft of \"I haven't found the KPI,\" written as a standalone essay."
 ---
-
-<!-- DRAFT v0.3 · Dec 1, 2026 · For Lorenzo's review · First section of the Organization chapter. PENDING LORENZO'S OK: (1) the Salim/Rokk3r line, (2) the investor-point-of-view line in "What I'd ask a founder". -->
 
 # Organization
 
@@ -45,11 +46,11 @@ The other sections of this chapter are still coming:
 - AI can remove the apprenticeship before the profession
 - The first 20% is the AI-era interview
 - Coase, revisited: why the AI-native firm is smaller
-- AI as the CRM for every relationship
+- AI as the memory of every relationship
 
 ## The question, as I heard it
 
-The question came back to me while I was listening to a podcast. On episode #308 of *Moonshots*, released on November 4, 2026, the hosts were talking about benchmarks: standardized tests that show whether an AI system is getting better at something people care about. Peter Diamandis suggested that a company could build a benchmark of its own, for the efficiency of its employees or for how fast its product improves. Salim Ismail, whom I first met during my years at Rokk3r <!-- PENDING LORENZO'S OK -->, answered that he and his team were already trying to track one: "economic value produced per unit of human involvement" ([Moonshots #308, around 37:05](https://www.youtube.com/watch?v=x09f_BuJsoY)).
+The question came back to me while I was listening to a podcast. On episode #308 of *Moonshots*, released on November 4, 2026, the hosts were talking about benchmarks: standardized tests that show whether an AI system is getting better at something people care about. Peter Diamandis suggested that a company could build a benchmark of its own, for the efficiency of its employees or for how fast its product improves. Salim Ismail, whom I first met during my years at Rokk3r, answered that he and his team were already trying to track one: "economic value produced per unit of human involvement" ([Moonshots #308, around 37:05](https://www.youtube.com/watch?v=x09f_BuJsoY)).
 
 Dave Blundin picked the thread up a few seconds later and named the harder half of the problem. "The flip side of that is your token utilization," he said. "Like how efficient are your people in using AI? And that's a hairy one, but it's incredibly urgent. And even a coarse metric there would be extremely valuable to the world right now" ([around 37:40](https://www.youtube.com/watch?v=x09f_BuJsoY)). A token, for readers who haven't met the word, is the unit AI models are billed in, roughly a piece of a word. Counting tokens tells you how much AI a person used.
 
@@ -153,7 +154,7 @@ Dave Blundin said even a coarse metric would be valuable, and I agree with him. 
 
 The measure works at the level of a single workflow, such as closing the month's books, answering support tickets or shipping a product feature, rather than at the level of a person. For each workflow, over a set period, I would divide the value of the outcomes it delivered by everything it took to deliver them:
 
-> **Workflow return = value of accepted outcomes ÷ (all human hours × their loaded cost + actual AI spend)**
+<p class="formula">Workflow return = value of accepted outcomes ÷ (all human hours × their loaded cost + actual AI spend)</p>
 
 Each part needs a definition. "Value of accepted outcomes" means value measured where the customer or the business feels it: revenue earned, cost avoided or risk removed, minus anything that had to be redone or that failed after delivery. "All human hours" includes every hour of review, correction and supervision, not just the hours spent doing the work. "Loaded cost" means what an hour of a person's time really costs the company, including benefits and overhead, not just salary. "Actual AI spend" means what the company really paid for tokens and tools, not a list price. The number I would watch is not the ratio in any one month but whether it improves from one period to the next, which brings Salim's rate of improvement into the measure.
 
@@ -175,7 +176,7 @@ Then there is the cost of measuring. Getting accurate results would mean time tr
 
 Finally, measuring changes the work. People who know their hours are being counted start to manage the count, which is Goodhart's law again. They may stop logging supervision because it makes the ratio look worse, or they may log it generously because it makes their role look essential. The two opposite games I described earlier, inflating usage and depressing results, would simply move to the new number. Any metric has to be designed with the assumption that people will respond to it.
 
-None of these problems makes the measure pointless, but it does change what I think the goal should be. The goal shouldn't be one precise number for the whole company. It should be a measure that is good enough to show direction, cheap enough to keep running and hard enough to game that people don't bother.
+None of these problems makes the measure pointless, but it does change what I think the goal should be. <mark class="book-mark">The goal shouldn't be one precise number for the whole company. It should be a measure that is good enough to show direction, cheap enough to keep running and hard enough to game that people don't bother.</mark>
 
 ## Start where the work is already measured
 
@@ -189,8 +190,6 @@ Putting the two kinds of function side by side suggests a practical order. A com
 
 ## What I'd ask a founder
 
-<!-- PENDING LORENZO'S OK: investor-point-of-view framing -->
-
 The measurement problem looks different from an investor's point of view. A company's numbers rarely show how its work is done, so I find it more useful to ask a few questions. Most of the startups I meet are not AI-native yet, and the answers make that clear quickly, which is useful in itself.
 
 The first question I ask is what the company spends on AI per person each month, and what that spending produced last quarter. Most founders can answer the first half. Far fewer can answer the second, and how they handle that gap tells me a lot. The second question is which workflow they have rebuilt around agents from start to finish, and what a finished outcome in that workflow costs now compared with before. The third is how they know the agents' work is right: who checks it, and how many mistakes got through last month. The fourth is what a top performer at the company looks like today that they would not have looked like two years ago.
@@ -199,6 +198,10 @@ I'll come back to those questions in [Investing], later in the book.
 
 ## What's next
 
-I am writing this book in public, and this section is a good example of why. I have laid out the measures I tried, why each one breaks, a first version of my own and the practical reasons it may not survive contact with a real company. I expect all of it to change. If you run a team that has found a better way to measure what people and agents produce together, or if you think my workflow return is wrong or impractical in a way I haven't seen, I want to hear it. When a reader changes my mind, I'll update this page, record the change and the date in the changelog, and credit the reader with their permission.
+I am writing this book in public, and this section is a good example of why. I have laid out the measures I tried, why each one breaks, a first version of my own and the practical reasons it may not survive contact with a real company. I expect all of it to change.
+
+[[cta:measure]]
+
+When a reader changes my mind, I'll update this page, record the change and the date in the changelog, and credit the reader with their permission.
 
 The rest of this chapter is still ahead: how the work is divided, how large the company is, who gets hired and how the days run. I'll publish those sections here as they are ready.

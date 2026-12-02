@@ -16,14 +16,14 @@ export function keepCompound(text: string): string {
   return text.replace(/AI-([Nn]ative)/g, "AI\u2011$1");
 }
 
-export function topicHeadings(markdown: string): { text: string; id: string }[] {
+export function topicHeadings(markdown: string): { text: string; id: string; level: number }[] {
   const seen = new Map<string, number>();
-  const headings: { text: string; id: string }[] = [];
+  const headings: { text: string; id: string; level: number }[] = [];
   for (const line of markdown.split("\n")) {
-    const match = /^##\s+(.+?)\s*$/.exec(line);
+    const match = /^(#{2,4})\s+(.+?)\s*$/.exec(line);
     if (!match) continue;
-    const text = match[1].replace(/\\/g, "");
-    headings.push({ text, id: headingSlug(text, seen) });
+    const text = match[2].replace(/\\/g, "");
+    headings.push({ text, id: headingSlug(text, seen), level: match[1].length });
   }
   return headings;
 }

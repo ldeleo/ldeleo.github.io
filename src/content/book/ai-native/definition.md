@@ -18,6 +18,9 @@ keyPoints:
 changelog:
   - version: "v0.6"
     date: "2026-12-02"
+    note: "Line fixes. One caution remains beside the definition, and the Technology chapter is linked where it is named."
+  - version: "v0.6"
+    date: "2026-12-02"
     note: "I changed the working definition. Until December 1 it required shared memory, which I had come to treat as a second brain. After seeing a team run as a system of people and agents around one team agent, with no second brain, I decided a second brain is one way to hold the context, not a requirement. The sentence now names the system of people and agents, the loops and the points where a person decides. The diagram and the timeline were updated to match, and a few lines that still treated shared memory as a required piece were brought into line."
   - version: "v0.5"
     date: "2026-12-01"
@@ -170,11 +173,11 @@ So here's my working definition, as of December 2026:
 
 > **An AI-native company is one whose construction assumes a system of people and agents, with loops that close fast and explicit points where human judgment decides.**
 
-**A note on that definition.** Until December 1, that sentence also included shared memory as a required piece, which I had come to treat as a second brain. I left the old wording up while I was still unsure, rather than rewrite it quietly. On November 30 I saw a team run as a system of people and agents around one team agent, with no second brain. On December 1 I decided that a second brain is one way to hold the context, the way I use, not a requirement. Shared context still matters, and it can be a second brain or the working memory of one agent a team talks to. The [Technology] chapter compares the two.
+**A note on that definition.** Until December 1, that sentence also included shared memory as a required piece, which I had come to treat as a second brain. I left the old wording up while I was still unsure, rather than rewrite it quietly. On November 30 I saw a team run as a system of people and agents around one team agent, with no second brain. On December 1 I decided that <mark class="book-mark">a second brain is one way to hold the context, the way I use, not a requirement.</mark> Shared context still matters, and it can be a second brain or the working memory of one agent a team talks to. The [Technology] chapter compares the two.
 
 [[diagram:system|The core is people and agents working as one system. The context they work from can be a second brain, or one agent a team talks to.]]
 
-Two cautions come with this definition. The first is that I don't think being AI-native is a moat in itself. I see it as the speed at which a company can build one, and I expect the advantage it gives over incumbents to be real but temporary, because incumbents can rebuild too. The second is that it isn't a yes-or-no label. Companies sit at different points along the way, and the direction a company is moving in matters as much as where it stands today.
+One caution comes with this definition: <mark class="book-mark">it isn't a yes-or-no label.</mark> Companies sit at different points along the way, and the direction a company is moving in matters as much as where it stands today.
 
 [[more:Investing|The moat is not "I use AI"]]
 
@@ -235,7 +238,7 @@ Then:
 
 **Why there is no score.** An earlier version of this page gave each question zero, one or two points, added them up into a percentage and read the total in four bands. I took that out, for two reasons. The first is that I don't use a score myself. When I talk with founders, I read the answers together, as a conversation, and the number would have been decoration. The second is that a score would look more precise than it is. Nobody has applied these questions to enough companies to know what a one or a two means, and there is no scientific way to assign the number, so whoever filled it in would be making a subjective call and then reading it as a measurement. Today it would be closer to a horoscope than to a data-driven test. I would rather use the questions as guidance than present them as a tool.
 
-I am thinking about a quantified questionnaire, but it isn't there yet. The problem sits underneath: the lack of KPIs. A company can only answer a question like question three with a number if it measures that loop, and from what I see, very few companies do. With no KPIs there is no data-driven questionnaire, only opinions with numbers attached. That is the problem I take up in [I haven't found the KPI](/ai-native/organization), the first section of the Organization chapter, which looks at how to measure what the work of agents is worth, and why each obvious measure falls short. If that gets solved, a scored version may become possible. Until then, I would rather tell you that than pretend.
+I am thinking about a quantified questionnaire, but it isn't there yet. The problem sits underneath: the lack of KPIs. A company can only answer a question like question three with a number if it measures that loop, and from what I see, very few companies do. With no KPIs there is no data-driven questionnaire, only opinions with numbers attached. That is the problem I take up in [I haven't found the KPI](/ai-native/organization), the first section of the [Organization](/ai-native/organization) chapter, which looks at how to measure what the work of agents is worth, and why each obvious measure falls short. If that gets solved, a scored version may become possible. Until then, I would rather tell you that than pretend.
 
 [[cta:questions]]
 
@@ -245,7 +248,7 @@ Two limits are worth stating. The questions don't tell you whether a company is 
 
 ENYA is the fund I am building, and I hold it to the same questions because it is the setup I can see from the inside. It is one example. It is not the best way, and it is not the only one. Advisors and collaborators are part of the work around the fund, and they sit outside this setup. They have no access to the memory, and no access to the agents.
 
-I am the only human inside it. There is one shared memory of people, conversations, decisions and content, and both a small set of agents and I read from it and write to it. Each agent has a job: research, publishing, relationships. Nothing enters the memory without a validation step, and nothing goes out under my name until I have approved that specific piece. Against the questions, the memory and the judgment map are where I want them. The learning loop runs in days to weeks, not continuously, so it is still slower than I would like. How the system is put together belongs in Technology.
+I am the only human inside it. There is one shared memory of people, conversations, decisions and content, and both a small set of agents and I read from it and write to it. Each agent has a job: research, publishing, relationships. Nothing enters the memory without a validation step, and nothing goes out under my name until I have approved that specific piece. Against the questions, the memory and the judgment map are where I want them. The learning loop runs in days to weeks, not continuously, so it is still slower than I would like. How the system is put together belongs in [Technology].
 
 [[more:Technology|The tool downloads. The context doesn't.]]
 

@@ -18,6 +18,9 @@ keyPoints:
 changelog:
   - version: "v0.3"
     date: "2026-12-02"
+    note: "Line fixes. The kitchen analogy sits with the raw archive, the layers are headings, and the try-one list starts from the goal."
+  - version: "v0.3"
+    date: "2026-12-02"
     note: "The real story of how the setup evolved, from one platform to another without starting over. The layers explained first, then a closer look: the goal, meeting notes, links between files, labels, what stays local, and work versus personal."
   - version: "v0.2"
     date: "2026-12-02"
@@ -53,7 +56,7 @@ Then flow tools such as n8n began to let a single step be an agent, a block that
 
 <!-- ILLUSTRATION B: the little figure with a gear brain, a notebook on its belly (rust) and long arms with tools. Three words at most. -->
 
-The next jump came when agent platforms, Clawdbot (now OpenClaw) among the first, stopped treating the agent as one block inside a flow and made it the whole thing. There is no flow. The agent builds one when it needs it. You install the platform on a computer, virtual or physical, and the agent can do whatever that computer can do. I bought a Mac mini to run it, as a lot of people did that season.
+The next jump came when agent platforms, Clawdbot (now [OpenClaw](https://openclaw.ai/)) among the first, stopped treating the agent as one block inside a flow and made it the whole thing. There is no flow. The agent builds one when it needs it. You install the platform on a computer, virtual or physical, and the agent can do whatever that computer can do. I bought a Mac mini to run it, as a lot of people did that season.
 
 I was designing my fund at the time, so I did what came naturally to someone who had run a company: I built a team. There was a marketing agent, a finance agent, a legal one, a researcher and a developer, each with a name. Then the problems showed up. Every agent kept its own memory, so teaching one taught the others nothing. I once spent half a morning telling one agent the story of my life, then went to the agent that writes my articles, and it asked me who I was. The usual fix is to let the agents talk to each other, and I tried it. It copied the org chart, marketing sending its budget to finance and finance clearing it with compliance, and it copied the broken telephone too. Information arrived late, summarized, sometimes wrong, exactly as it does between human departments.
 
@@ -61,11 +64,11 @@ I was designing my fund at the time, so I did what came naturally to someone who
 
 So, still on that first platform, I started building a second brain: one memory that every agent reads and writes, instead of a memory per agent. It didn't work very well yet, and the agents weren't good enough for me to point at a practical result. But I could see where it was going. What I liked most was that the agents improved the memory as they worked, and each improvement made the next one easier. The value compounded, even when the agents themselves were mediocre.
 
-The platform was another story. It broke all the time, and I was spending more hours building and maintaining agents, changing their diapers almost daily, than the agents were saving me. So I moved to Hermes, an open-source platform that was more stable. This is the moment I saw the real value of the second brain. I installed Hermes on the same machine, moved the brain out of the old platform's memory into a neutral folder on my hard drive, and pointed Hermes at that folder. It took a lot of wiring, and the brain was far less plug and play than it is today, but nothing I had built was lost. The second brain was portable, and I no longer depended on any one platform.
+The platform was another story. It broke all the time, and I was spending more hours building and maintaining agents, changing their diapers almost daily, than the agents were saving me. So I moved to [Hermes](https://hermes-agent.nousresearch.com/), an open-source platform that was more stable. This is the moment I saw the real value of the second brain. I installed Hermes on the same machine, moved the brain out of the old platform's memory into a neutral folder on my hard drive, and pointed Hermes at that folder. It took a lot of wiring, and the brain was far less plug and play than it is today, but nothing I had built was lost. The second brain was portable, and I no longer depended on any one platform.
 
-Around then an engineer friend, who knows AI much better than he knows company design, asked why I needed so many agents. One agent could be the marketing expert and the finance expert at once. A few weeks later I found Claude Code, designed as a one-agent band, and it felt like a validation of his point. It was powerful, and connecting it to the second brain was easy, so the brain kept compounding instead of starting over. Claude Code became my chief of staff, the agent I used for most of my daily work. I didn't retire Hermes: the Mac mini was already paid for, and keeping it alive cost a few tokens a month. Claude Code needed my computer on and worked best on tasks I was actively doing, so the split was almost natural: Claude Code for hands-on work, Hermes for tasks that ran on their own. In practice most of my work went through the one main agent, which is close to what my friend had said.
+Around then an engineer friend, who knows AI much better than he knows company design, asked why I needed so many agents. One agent could be the marketing expert and the finance expert at once. A few weeks later I found [Claude Code](https://claude.com/product/claude-code), designed as a one-agent band, and it felt like a validation of his point. It was powerful, and connecting it to the second brain was easy, so the brain kept compounding instead of starting over. Claude Code became my chief of staff, the agent I used for most of my daily work. I didn't retire Hermes: the Mac mini was already paid for, and keeping it alive cost a few tokens a month. Claude Code needed my computer on and worked best on tasks I was actively doing, so the split was almost natural: Claude Code for hands-on work, Hermes for tasks that ran on their own. In practice most of my work went through the one main agent, which is close to what my friend had said.
 
-The real stress test came later. When Grok Bot came out, I felt the FOMO everyone on X seemed to feel, so even though I was happy with my setup I tried it. I connected it on a live voice call while standing in line at a pharmacy. I said: I have a second brain, can you find it? It found it, found the protocol that explains how a new agent should use the system, and started using it, with almost nothing from me. An agent that had never worked with my second brain understood it at once. That was when I stopped thinking of the files as the whole thing. The protocol is what made the brain usable by a stranger.
+The real stress test came later. When [Grok Bot](https://grok.com/product/bot) came out, I felt the FOMO everyone on X seemed to feel, so even though I was happy with my setup I tried it. I connected it on a live voice call while standing in line at a pharmacy. I said: I have a second brain, can you find it? It found it, found the protocol that explains how a new agent should use the system, and started using it, with almost nothing from me. An agent that had never worked with my second brain understood it at once. That was when I stopped thinking of the files as the whole thing. The protocol is what made the brain usable by a new agent, one that had never seen it before.
 
 ### The layers
 
@@ -73,7 +76,9 @@ My second brain has four layers. I'll describe them plainly first and come back 
 
 <!-- Townhouse steps: insert the matching figure immediately after each layer it shows. Prefix src/srcset with the site publicUrl/BASE_URL helper so paths work under /preview. -->
 
-**Sources.** A set of scripts copies what I receive, every few minutes, into one place: WhatsApp and Telegram messages, email, my calendar, call transcripts, and my own conversations with my agents. That last one matters. My opinions and corrections are a source like any other.
+#### Sources
+
+A set of scripts copies what I receive, every few minutes, into one place: WhatsApp and Telegram messages, email, my calendar, call transcripts, and my own conversations with my agents. That last one matters. My opinions and corrections are a source like any other.
 
 <figure class="book-illustration">
   <picture>
@@ -83,7 +88,19 @@ My second brain has four layers. I'll describe them plainly first and come back 
   <figcaption class="diagram-caption">Sources. What reaches me gets copied in, from every channel.</figcaption>
 </figure>
 
-**Raw archive.** Everything lands here exactly as it arrived, appended and never edited. Nothing is summarized, and each item can be traced to where it came from.
+#### Raw archive
+
+Everything lands here exactly as it arrived, appended and never edited. Nothing is summarized, and each item can be traced to where it came from. <mark class="book-mark">Copying it all into one place does not make the data better. It is the same data. It simply makes it ready to use.</mark>
+
+If you have ever prepared a recipe the way cooks do on television, with everything chopped and waiting in little bowls, it's the same idea. Flour in the pantry, milk in the fridge and eggs at the shop is a kitchen that technically has the ingredients. Chopped and in bowls is a kitchen where you can cook. Agents find connections far better, in my experience, when the material is already prepared that way.
+
+<figure class="book-illustration">
+  <picture>
+    <source srcset="/images/book/technology/kitchen-mise-en-place.webp" type="image/webp" />
+    <img src="/images/book/technology/kitchen-mise-en-place.jpg" width="1280" height="720" alt="On the left, a cook looks confused, with flour in a pantry, milk in an open fridge and eggs in a shop window on an Italian street. On the right, the same cook smiles at a counter where those ingredients are already chopped and waiting in bowls, with a moka pot on the stove." loading="lazy" decoding="async" />
+  </picture>
+  <figcaption class="diagram-caption">The same ingredients, first scattered across the pantry, the fridge and the shop, then chopped and waiting in bowls. The data is not better. It is ready to use.</figcaption>
+</figure>
 
 <figure class="book-illustration">
   <picture>
@@ -93,15 +110,9 @@ My second brain has four layers. I'll describe them plainly first and come back 
   <figcaption class="diagram-caption">Raw archive. Everything is kept exactly as it arrived.</figcaption>
 </figure>
 
-**Dossiers and events.** This is where the material becomes useful. There is one file for each person, organization and project, and a dated log of events in which every line records one thing that happened and where it came from. If you have ever prepared a recipe the way cooks do on television, with everything chopped and waiting in little bowls, it's the same idea. Flour in the pantry, milk in the fridge and eggs at the shop is a kitchen that technically has the ingredients. Chopped and in bowls is a kitchen where you can cook. Agents find connections far better, in my experience, when the material is already prepared that way.
+#### Dossiers and events
 
-<figure class="book-illustration">
-  <picture>
-    <source srcset="/images/book/technology/kitchen-mise-en-place.webp" type="image/webp" />
-    <img src="/images/book/technology/kitchen-mise-en-place.jpg" width="1280" height="720" alt="On the left, a cook looks confused, with flour in a pantry, milk in an open fridge and eggs in a shop window on an Italian street. On the right, the same cook smiles at a counter where those ingredients are already chopped and waiting in bowls, with a moka pot on the stove." loading="lazy" decoding="async" />
-  </picture>
-  <figcaption class="diagram-caption">Ingredients scattered across the pantry, the fridge and the shop, then chopped and waiting in bowls. The second is a kitchen where you can cook.</figcaption>
-</figure>
+This is where the material becomes useful. There is one file for each person, organization and project, and a dated log of events in which every line records one thing that happened and where it came from.
 
 <figure class="book-illustration">
   <picture>
@@ -111,7 +122,9 @@ My second brain has four layers. I'll describe them plainly first and come back 
   <figcaption class="diagram-caption">Dossiers and events. The keeper sorts it into one file per person, organization and project.</figcaption>
 </figure>
 
-**Views.** Dashboards, lists, a map of relationships and the like. They are built from the dossiers and events, and I can delete any of them and rebuild it. Nothing writes back from a view.
+#### Views
+
+Dashboards, lists, a map of relationships and the like. They are built from the dossiers and events, and I can delete any of them and rebuild it. Nothing writes back from a view.
 
 <figure class="book-illustration">
   <picture>
@@ -123,7 +136,9 @@ My second brain has four layers. I'll describe them plainly first and come back 
 
 The design goal is that each layer talks to the next through a clear hand-off, so I can replace one, for example by moving the archive to another disk or changing a capture script, without rebuilding the others. In practice the layers are less sealed than that sounds. Agents go back to the raw archive whenever they need someone's exact words, and the views read the dossiers and the events together. What holds is the part that matters to me: I can change one piece without starting over.
 
-**The protocol.** On top of the four layers sits the protocol, and it matters as much as the files.
+#### The protocol
+
+On top of the four layers sits the protocol, and it matters as much as the files.
 
 <figure class="book-illustration">
   <picture>
@@ -143,7 +158,9 @@ It does two jobs. It describes how the system is designed: what each layer is, w
 - **Nothing leaves without me.** Agents draft in my name, and nothing goes out until I've approved that specific piece.
 - **Two records are the same person only when they share an email, a phone number or a profile handle.** A matching name alone sends the case to review instead of merging it.
 
-**The keeper.** Only one agent writes the dossiers, and it's called Steffi Graphy. Her job is to turn raw items into events, to match names to the right people, to propose next steps and to keep the files clean. Other agents add events and read, but they don't edit the dossiers. That isn't how I built it at first. In the first version, several agents wrote into the files directly, each labelling its own writes. In November I rebuilt the brain with a single writer. A second agent checks her work every day, because agents are poor at judging their own output, and because the risk of a shared memory is noise: if several agents write freely, the memory fills with it, and then you stop using it.
+#### The keeper
+
+Only one agent writes the dossiers, and it's called Steffi Graphy. Her job is to turn raw items into events, to match names to the right people, to propose next steps and to keep the files clean. Other agents add events and read, but they don't edit the dossiers. That isn't how I built it at first. In the first version, several agents wrote into the files directly, each labelling its own writes. In November I rebuilt the brain with a single writer. A second agent checks her work every day, because agents are poor at judging their own output, and because the risk of a shared memory is noise: if several agents write freely, the memory fills with it, and then you stop using it.
 
 ### A closer look
 
@@ -152,6 +169,8 @@ The layers are the skeleton. The details below are the ones I'm asked about most
 #### Start from the goal, not the tool
 
 I did not design the files by listing fields. I started from my goal, which is building ENYA, the venture fund I'm putting together, and asked what I wanted to be able to ask. For example: which investor would make a good co-investor for a given startup? The agent and I worked backward to what a file needed to hold to answer that. The goal set the criteria, and the criteria shaped the second brain. I think that order matters more than any tool choice.
+
+#### It doesn't need to be perfect
 
 It was incomplete at first, and it still is. When I told an agent I was spending a week in Guatemala and asked whom I should meet, it had no idea who I knew there, because I had never asked the files to record where people are. I added a location field, had an agent go back through the history to fill it in, and changed the protocol at the same time so every agent knew. That is the part I like about this kind of system. It doesn't need to be perfect on day one. Because the files are plain text, adding something later is usually simple, even retroactively. The important thing is to start.
 
@@ -177,9 +196,11 @@ I do it the other way around. The raw transcript comes into the brain, and the a
 
 #### Links between files
 
+<!-- PLACEHOLDER: redacted Obsidian graph screenshot (no names, no file titles visible). Show Lorenzo a crop before anything ships. -->
+
 The files are linked. A person's dossier records whom they know and in what role, each event records who was involved, and an index rebuilt from those links connects everything. That network of links, some people call it a graph, is why agents started telling me things I hadn't asked about.
 
-A real example. In September a stranger messaged me on LinkedIn. My whole prompt to the agent was "create a dossier." When it finished, with no request from me, it added something like this: this person keeps appearing among the people reacting to a company's posts, and was at a conference the same week as a dinner you attended; they're connected to someone you know well; do you want me to draft a message? It found a link in my network that I had missed, and it asked before acting. That small moment used almost every layer: the archive, the dossier, the links and the rule of checking first.
+A real example. In September a stranger messaged me on LinkedIn. My whole prompt to the agent was "create a dossier," meaning: research this person and add them to the brain. When it finished, with no request from me, it added something like this: this person keeps appearing among the people reacting to a company's posts, and was at a conference the same week as a dinner you attended; they're connected to someone you know well; do you want me to draft a message? It found a link in my network that I had missed, and it asked before acting. That small moment used almost every layer: the archive, the dossier, the links and the rule of checking first.
 
 #### No labels
 
@@ -197,7 +218,7 @@ I see two benefits, and they are about my own work, not a general law.
 
 The first is that agents don't need to talk to each other. Because they all read and write the same memory, I explain something once, such as how I want an email to sound or what I look for in a startup, and any agent can find it, including ones I never told. When one agent learns something while researching, the others can read it. Nobody relays summaries, which is where information gets lost, and the value compounds.
 
-The second is that the system is mine. The agents are close to commodities, and I mean close. The move from one platform to another, and the new agent that found the brain from a pharmacy queue, are what convinced me: my main asset is the second brain, not the agents that use it. A later test confirmed the same thing. I connected another newer agent, Dot, only to try it. It found the brain without help and, because the protocol is written down, understood how to use it. It is also proactive: it scans the brain every day and brings up insights I hadn't asked for. For my use cases I didn't see a big enough benefit over the agent I already use, so I'm not using it now. Each platform is still good at different things, one easier to talk to by voice, another better for building, and a new agent needs a little coaching on tone. So I keep a few and let the value pile up in one place.
+The second is that the system is mine. The agents are close to commodities, and I mean close. The move from one platform to another, and the new agent that found the brain from a pharmacy queue, are what convinced me: <mark class="book-mark">my main asset is the second brain, not the agents that use it.</mark> A later test confirmed the same thing. I connected another newer agent, Dot, only to try it. It found the brain without help and, because the protocol is written down, understood how to use it. It is also proactive: it scans the brain every day and brings up insights I hadn't asked for. For my use cases I didn't see a big enough benefit over the agent I already use, so I'm not using it now. Each platform is still good at different things, one easier to talk to by voice, another better for building, and a new agent needs a little coaching on tone. So I keep a few and let the value pile up in one place.
 
 <!-- ILLUSTRATION D (optional): the door again, one agent leaving with a suitcase, another entering with a plate of pasta; the plaque stays. -->
 
@@ -239,14 +260,14 @@ Advisors and collaborators stay outside this system, with no access.
 
 I'm not going to hand you steps, because your system should come from your own needs. These are ideas that came out of building mine and out of the workshops I've given. I'd treat them as starting points.
 
-1. **Start this week, with one folder.** A folder you own, a private repository or a cloud drive, where your agent keeps its notes instead of keeping them inside an app. Pick one agent and use it every day.
-2. **Write the rules first, and keep them short.** A "read me first" file: who you are, what you're working toward, what's off limits, how to read and write the folder. Point every agent at it. Because files alone turn into a dump, this file is half the system.
-3. **Let the agent interview you before it builds anything.** Ask it to question you about your goals, what you keep re-explaining every week, which inboxes matter first, and what it should never do without asking. It builds a better first version after that.
-4. **Begin with the people you meet today, not your whole contact list.** Make one dossier, check that it works, then add more. A contact list of ten thousand people doesn't call for ten thousand dossiers. Avoid big migrations until you know the system.
-5. **Start from the goal, then the questions.** The goal sets the criteria, and the criteria tell you what the files need to hold. The right fields depend on what you want the system to answer, and they will keep changing. When the files change, change the rules too. Anything that doesn't serve the goal can stay outside.
+1. **Start from the goal, then the questions.** The goal sets the criteria, and the criteria tell you what the files need to hold. The right fields depend on what you want the system to answer, and they will keep changing. When the files change, change the rules too. Anything that doesn't serve the goal can stay outside.
+2. **Start this week, with one folder.** A folder you own, a private repository or a cloud drive, where your agent keeps its notes instead of keeping them inside an app. Pick one agent and use it every day.
+3. **Write the rules first, and keep them short.** A "read me first" file: who you are, what you're working toward, what's off limits, how to read and write the folder. Point every agent at it. Because files alone turn into a dump, this file is half the system.
+4. **Let the agent interview you before it builds anything.** Ask it to question you about your goals, what you keep re-explaining every week, which inboxes matter first, and what it should never do without asking. It builds a better first version after that.
+5. **Begin with the people you meet today, not your whole contact list.** Make one dossier, check that it works, then add more. A contact list of ten thousand people doesn't call for ten thousand dossiers. Avoid big migrations until you know the system.
 6. **Give every step a "done when."** In my tests, an agent handed a multi-step plan sometimes stopped after the first step. A simple check for each step, and your confirmation before the next, fixes it. The pace of syncing and the sources you connect are your call: some people need email every two minutes, and others are fine with twice a day.
 
-A last idea, from the end of my Mexico City workshop. Don't expect the value on the first day. For me it showed up after months of feeding the system and correcting it, and it takes some effort to get your hands dirty. I've also found it useful to ask what "this worked" would mean after 30 days, in one concrete sentence, before starting.
+A last idea. Don't expect the value on the first day. For me it showed up after months of feeding the system and correcting it, and it takes some effort to get your hands dirty. I've also found it useful to ask what "this worked" would mean after 30 days, in one concrete sentence, before starting.
 
 [[cta:starter]]
 
@@ -258,13 +279,13 @@ A conversation changed my mind, or at least widened it. On November 30 I asked a
 
 <!-- ILLUSTRATION E: one agent at a desk next to a shared mailbox and chat bubbles; behind a curtain three pairs of feet; the curtain edge is rust. -->
 
-They told me why it looks like this. They first tried separate agents that each remembered their own conversations, and that broke when someone needed to know what all of them had been doing. A common memory that every agent reads and writes would have fixed it, but it cost more effort and computing than they wanted for day-to-day operations. So they put one agent in front and let it route the work. I recognized the problem. It was the one I ran into with my team of named agents, and my answer and theirs went in opposite directions.
+They told me why it looks like this. They first tried separate agents that each remembered their own conversations, and that broke when someone needed to know what all of them had been doing. A common memory that every agent reads and writes would have fixed it, but it cost more effort and computing than they wanted for day-to-day operations. So they put one agent in front and let it route the work. I recognized the problem. It was the one I ran into with my team of named agents, <mark class="book-mark">and my answer and theirs went in opposite directions.</mark>
 
 I asked myself whether this counts as AI-native, and by the definition in this book it does. People and agents work as one system. I think the agent changes what people spend their day on, who sees which request and what a good outcome looks like, which are the same shifts a second brain produces. What I got wrong was the container. Memory still matters, and the question I ask in the test still holds: where does the company's memory live, and who can read and write it? Their answer is that it lives in one agent and in the channels that agent sits in. Mine is that it lives in a repository many agents connect to. Both are answers.
 
 ### Two setups with different jobs
 
-The two are built for different purposes, so ranking them misses the point. One difference matters more than it looks: I work alone. A second brain with one human is much simpler than one shared by several people, because the questions of who may read and write what barely come up. With more than one person involved, I think the single team agent is the easier path, and that is a fair point against my own setup. How a second brain could work in a team or a larger organization is a question for the [Organization] chapter.
+The two are built for different purposes, so ranking them misses the point. One difference matters more than it looks: I work alone. A second brain with one human is much simpler than one shared by several people, because the questions of who may read and write what barely come up. <mark class="book-mark">With more than one person involved, I think the single team agent is the easier path,</mark> and that is a fair point against my own setup. How a second brain could work in a team or a larger organization is a question for the [Organization] chapter.
 
 The single team agent takes routine work off a small team's hands and runs it through one place. It is quick to set up, and its limits are easy to see: it knows what it has been sent and nothing else. I think that makes permissions and confidentiality simpler, because the way to limit what it knows is to limit what you send it, and there is one thing to watch. The costs sit on the other side. Its context is whatever has come through the door, its history lives inside one agent and depends on it, and several agents struggle to share what they have learned, as this team found.
 

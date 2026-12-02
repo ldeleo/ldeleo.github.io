@@ -126,13 +126,42 @@ function nodeText(node) {
   return "";
 }
 
+const KEY_MARKS = [
+  "good judgment mostly shows up as mistakes that never happened",
+  "I don't think there is one universal measure.",
+];
+
+function markedText(value) {
+  const nodes = [];
+  let rest = value;
+  while (rest) {
+    let at = rest.length;
+    let hit = "";
+    for (const phrase of KEY_MARKS) {
+      const index = rest.indexOf(phrase);
+      if (index !== -1 && index < at) {
+        at = index;
+        hit = phrase;
+      }
+    }
+    if (!hit) {
+      nodes.push(plain(rest));
+      break;
+    }
+    if (at > 0) nodes.push(plain(rest.slice(0, at)));
+    nodes.push(element("mark", { className: ["book-mark"] }, [plain(hit)]));
+    rest = rest.slice(at + hit.length);
+  }
+  return nodes;
+}
+
 function keyPointsBox(points) {
   return element("aside", { className: ["key-points"] }, [
     element("p", { className: ["key-points-label"] }, [plain("Key points")]),
     element(
       "ul",
       {},
-      points.map((point) => element("li", {}, [plain(point)]))
+      points.map((point) => element("li", {}, markedText(point)))
     ),
   ]);
 }
@@ -183,7 +212,7 @@ export function rehypeReading() {
         if (points.length) out.push(keyPointsBox(points));
         continue;
       }
-      if (child.type === "element" && child.tagName === "h3") {
+      if (child.type === "element" && (child.tagName === "h3" || child.tagName === "h4")) {
         protectHyphen(child);
         headingId(child, seen);
         if (section) section.children.push(child);
@@ -253,6 +282,12 @@ const CTA = {
     x: "@LorenzodeLeo_ my team runs AI like this: …",
     linkedin: "Lorenzo de Leo, my team runs AI like this: …",
   },
+  measure: {
+    id: "invite-measure",
+    text: "If you run a team that has found a better way to measure what people and agents produce together, or if you think my workflow return is wrong or impractical in a way I haven't seen, I'd like to hear it.",
+    x: "@LorenzodeLeo_ a better way to measure what people and agents produce together: …",
+    linkedin: "Lorenzo de Leo, a better way to measure what people and agents produce together: …",
+  },
 };
 
 function pageUrl(file, hash) {
@@ -310,7 +345,7 @@ function replaceEmbeds(node, file) {
   node.children = node.children.flatMap((child) => {
     if (child.type === "element" && child.tagName === "p") {
       const text = nodeText(child).trim();
-      const cta = text.match(/^\[\[cta:(hear|cases|questions|setup|agents|starter|teamagent)\]\]$/);
+      const cta = text.match(/^\[\[cta:(hear|cases|questions|setup|agents|starter|teamagent|measure)\]\]$/);
       if (cta) return [ctaBox(cta[1], file)];
       const diagram = text.match(/^\[\[diagram:(system|timeline)(?:\|([\s\S]+))?\]\]$/);
       if (diagram) return [{ type: "raw", value: diagramHtml(diagram[1], diagram[2]) }];

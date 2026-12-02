@@ -60,10 +60,9 @@ const jsonLd = {
             that close quickly, so that what the company learns this week changes what it does next week? And where,
             inside all of that, does a person still make the call?
           </p>
-          <p>Everything in the book starts from one sentence:</p>
-          <p class="spine-callout" id="spine">{SPINE}</p>
+          <h2 class="spine-title" id="spine">{SPINE}</h2>
           <p>
-            That sentence is a claim of mine, and it is easier to understand next to the alternatives. I find it useful
+            That claim is mine, and it is easier to understand next to the alternatives. I find it useful
             to think of three kinds of company. They are simplifications, and real companies sit somewhere between
             them.
           </p>
@@ -89,15 +88,14 @@ const jsonLd = {
             longer the old one done faster: it has become setting the criteria and making the calls.
           </p>
           <p>
-            That difference is why the sentence ends the way it does. A company that only adds tools mostly gets faster
-            at what it already does. A company built as one system can also learn from its own work, and I think that
-            learning compounds, so I expect the advantage to go to whoever starts building it first. I hold that as a
-            view to test, not as a law, and the Definition topic gives seven questions for seeing where a company
+            That difference is why I also say the advantage goes to whoever starts building that system first. A company
+            that only adds tools mostly gets faster at what it already does. A company built as one system can also
+            learn from its own work, and I think that learning compounds. <mark class="book-mark">I hold that as a view to test, not as a law,</mark> and the <a href={publicUrl("/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer")}>Definition</a> chapter gives seven questions for seeing where a company
             stands today.
           </p>
           <p>
-            To draw that system, I start from a belief of mine: I don't think AI will replace people; I think it will
-            enhance them. So the diagram below puts people in the middle, because they supply the criteria that
+            To draw that system, I start from a belief of mine: <mark class="book-mark">I don't think AI will replace people; I think it will
+            enhance them.</mark> So the diagram below puts people in the middle, because they supply the criteria that
             everything else is judged against. Around them, people and agents share one loop, each with a role of its
             own and both working from the same context.
           </p>
@@ -117,8 +115,8 @@ const jsonLd = {
           <p>
             The outer band is that shared knowledge, and the diagram does not prescribe what it looks like. It can be a
             full second brain, as it is in my own setup, or the working memory of a single agent that a team talks to;
-            the Technology topic compares the two. Each topic in this book takes one part of this picture and looks at
-            it closely, and the Definition topic explains the working definition behind it.
+            the <a href={publicUrl("/ai-native/technology")}>Technology</a> chapter compares the two. Each topic in this book takes one part of this picture and looks at
+            it closely, and the <a href={publicUrl("/ai-native/definition#my-working-definition-and-how-it-evolved")}>Definition</a> chapter explains the working definition behind it.
           </p>
           <h2 id="written-in-public">Written in public</h2>
           <p>
@@ -170,39 +168,40 @@ const jsonLd = {
             with different conclusions from mine.
           </p>
           <p>
-            There is a precedent I find encouraging. As I understand the history, "cloud-native" was used in many
+            There is a precedent I find encouraging. As I understand the history, "<a href={publicUrl("/ai-native/definition#a-lesson-from-cloud-native")}>cloud-native</a>" was used in many
             different ways until a community wrote a definition down and kept maintaining it in the open. This book is
             one person keeping a set of pages, not a foundation, but the practice is the same.
           </p>
           <h2 id="the-six-topics">The six topics</h2>
           <p>
-            The book is organized in six topics, and it is still early. Definition is ready to read now. Technology
-            and Organization each have their first section live, and the rest of those two topics is still being
+            The book is organized in six topics, and it is still early. <a href={publicUrl("/ai-native/definition")}>Definition</a> and <a href={publicUrl("/ai-native/technology")}>Technology</a> are ready to read now. <a href={publicUrl("/ai-native/organization")}>Organization</a> has its first section live, and the rest of that topic is still being
             written. Judgment, Building and Investing will appear here when they are published. Where I have written
             about a topic before, you'll find a link to that earlier piece under it.
           </p>
-          <!-- REVIEW BEFORE LAUNCH: this paragraph describes the preview as of Dec 1, 2026 (Definition complete; first sections of Technology and Organization). Lorenzo expects more sections, perhaps a couple per topic, by launch. Re-check which topics and sections are live, the "coming soon" labels and the card descriptions, and update this paragraph before the book goes public. -->
+          <!-- REVIEW BEFORE LAUNCH: this paragraph describes the preview as of Dec 2, 2026 (Definition and Technology complete; Organization has its first section). Lorenzo expects more sections, perhaps a couple per topic, by launch. Re-check which topics and sections are live, the "coming soon" labels and the card descriptions, and update this paragraph before the book goes public. -->
           <ol class="book-topics">
             {
               BOOK_TOPICS.map((topic, index) => (
                 <li class:list={["book-topic", !topic.href && "is-soon"]}>
                   <p class="book-topic-kicker">
                     {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <div class="book-topic-heading">
+                    {topic.href ? (
+                      <a class="book-topic-title" href={topic.href}>
+                        {topic.title}
+                      </a>
+                    ) : (
+                      <p class="book-topic-title" title="Coming soon">
+                        {topic.title}
+                      </p>
+                    )}
                     {!topic.href && (
                       <span class="soon" title="Coming soon">
                         Coming soon
                       </span>
                     )}
-                  </p>
-                  {topic.href ? (
-                    <a class="book-topic-title" href={topic.href}>
-                      {topic.title}
-                    </a>
-                  ) : (
-                    <p class="book-topic-title" title="Coming soon">
-                      {topic.title}
-                    </p>
-                  )}
+                  </div>
                   <p class="book-topic-line">{topic.line}</p>
                   {topic.source && (
                     <p class="book-source">
