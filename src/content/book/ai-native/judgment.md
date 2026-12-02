@@ -17,12 +17,15 @@ keyPoints:
 changelog:
   - version: "v0.1"
     date: "2026-12-02"
+    note: "Linked the December 2 definition, which ends with \"humans own the judgment.\""
+  - version: "v0.1"
+    date: "2026-12-02"
     note: "First section published: \"From execution to criteria,\" on how people's work moves from execution to criteria and supervision. It builds on my October essay \"When building gets cheap, judgment is the company.\""
 ---
 
 # Judgment
 
-This chapter is about the part of the work that stays with people as agents take on more of it: who signs for the result, what a company chooses not to automate, and how people's work moves from execution to setting criteria and supervising. In [Definition](/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer), question four of the seven asks who signs for the result. This chapter is where I take that question further, starting with what changes in people's work.
+This chapter is about the part of the work that stays with people as agents take on more of it: who signs for the result, what a company chooses not to automate, and how people's work moves from execution to setting criteria and supervising. The [definition](/ai-native/definition#my-working-definition) this book uses ends with "humans own the judgment," and in [Definition](/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer), question four of the seven asks who signs for the result. This chapter is where I take both further, starting with what changes in people's work.
 
 By judgment I mean deciding what is worth doing, deciding what "good" looks like, noticing when an agent's output isn't good enough to use, and answering for the result.
 

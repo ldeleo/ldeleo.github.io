@@ -418,7 +418,7 @@ function annotate(node) {
     if (child.type === "element" && child.tagName === "p" && nodeText(child).includes("spine of this book")) {
       addClass(child, "spine-callout");
     }
-    if (child.type === "element" && child.tagName === "blockquote" && nodeText(child).includes("is built as one system of people and agents")) {
+    if (child.type === "element" && child.tagName === "blockquote" && nodeText(child).includes("is built as one hybrid system where humans and agents")) {
       addClass(child, "definition-callout");
     }
     annotate(child);

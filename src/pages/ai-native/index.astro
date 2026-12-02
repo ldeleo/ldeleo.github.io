@@ -10,7 +10,7 @@ import { canonicalUrl } from "@/lib/meta";
 const path = BOOK_HREF;
 const title = `${BOOK_TITLE}, a living book — Lorenzo de Leo`;
 const description =
-  "A living book about a kind of company that has only recently become possible: one where people and AI agents work together as a single system. Written in public.";
+  "A living book about a kind of company that has only recently become possible: one built as a single hybrid system, where people and AI agents work at the same level and people own the judgment. Written in public.";
 const canonical = canonicalUrl(path);
 const previewBase = import.meta.env.BASE_URL.replace(/\/$/, "");
 const shareUrl = `${SITE_URL}${previewBase}${path}`;
@@ -36,8 +36,9 @@ const jsonLd = {
         <div class="topic-prose">
           <h1>{BOOK_TITLE}</h1>
           <p>
-            This is a living book about a kind of company that has only recently become possible: one where people and AI
-            agents work together as a single system, each with a part of its own to play. What that company looks like
+            This is a living book about a kind of company that has only recently become possible: one built as a single
+            hybrid system, where people and AI agents work at the same level, each with a part of its own to play, and
+            people own the judgment. What that company looks like
             from the inside is still an open question, at least for me, and this book is my attempt to work it out in
             public, drawing on my own experience and on what others are building and writing.
           </p>

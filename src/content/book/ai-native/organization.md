@@ -19,6 +19,9 @@ keyPoints:
 changelog:
   - version: "v0.4"
     date: "2026-12-02"
+    note: "Updated the opening to quote the December 2 definition."
+  - version: "v0.4"
+    date: "2026-12-02"
     note: "Added an introduction on what changes in the structure when people and agents work at the same level: designing for both, not adding an agent to each box of the old org chart. Linked Judgment for the shift from execution to criteria and supervision. Added a drawing to \"Tokens spent.\" Cross-linked \"What I'd ask a founder\" with the seven questions in Definition."
   - version: "v0.3"
     date: "2026-12-02"
@@ -33,11 +36,11 @@ changelog:
 
 # Organization
 
-This chapter is about how people and agents divide the work: the roles, the size of the company, the people it hires and the rhythm of the days. In [Definition](/ai-native/definition) I set out what I mean by an AI-native company: people and agents working as one system. Here I look at what that system looks like from the inside of the company.
+This chapter is about how people and agents divide the work: the roles, the size of the company, the people it hires and the rhythm of the days. In [Definition](/ai-native/definition#my-working-definition) I set out what I mean by an AI-native company: one hybrid system where humans and agents operate at the same level, and humans own the judgment. Here I look at what that system looks like from the inside of the company.
 
 Most of the org charts I see in startups were drawn for people. Each box is a role, each line says who reports to whom, and AI shows up as a tool inside the boxes. As agents take on a larger share of the execution, I think that drawing describes less and less of how the work actually moves.
 
-What I would try instead is to treat people and agents as parts of the same system, at the same level. I don't mean that an agent has the same authority as a person. A person still decides, and a person still answers for the result. I mean that an agent is not a tool sitting in someone's drawer, and a person is not a leftover waiting to be automated away. Both do work in the company. Both can be wrong. I think the company has to be designed for that pair, not for people first and AI second.
+What I would try instead is to design people and agents as parts of the same system, at the same level. I don't mean that an agent has the same authority as a person. A person still decides, and a person still answers for the result. I mean that an agent is not a tool sitting in someone's drawer, and a person is not a leftover waiting to be automated away. Both do work in the company. Both can be wrong. I think the company has to be designed for that pair, not for people first and AI second.
 
 The way I first approached it, and the way I still see it done, is to leave the old recipe alone and drop a new ingredient into it. You take the org chart you already have and put an agent in each box: a CFO agent, a CMO agent, a support agent where the support team used to sit. That copied the old structure, including the parts that were already awkward. I would rather build an agent around a goal or a task, such as handling invoices and payments, than around a human job title. It is less exciting, but in my experience it is easier to build, and easier to check whether the agent is doing that job, sometimes even with a number. A new ingredient usually changes the recipe. That is the design question of this chapter, and I will come back to it in "Don't clone the org chart," in the list below.
 
@@ -99,7 +102,7 @@ The lesson isn't that Huang was wrong. A floor on spending makes sense in the sa
 <figure class="book-illustration">
   <picture>
     <source srcset="/images/book/organization/tokens-gas-bill.webp" type="image/webp" />
-    <img src="/images/book/organization/tokens-gas-bill.jpg" width="1280" height="720" alt="A proud baker in a chef's hat raises a rolling pin beside a gas range with an enormous rust-coloured flame roaring above it. On the wall, the gas meter's needle is pushed to the end of its dial. On the open oven tray sits one tiny bread roll." loading="lazy" decoding="async" />
+    <img src="/images/book/organization/tokens-gas-bill.jpg" width="1280" height="720" alt="A proud baker in a chef's hat raises a rolling pin beside a large gas range. Rust-coloured flames fill the inside of the oven and leap from the burners on top. On the wall, the gas meter shakes with its needle pushed far along the dial. On the oven tray in front sits one tiny bread roll." loading="lazy" decoding="async" />
   </picture>
   <figcaption class="diagram-caption">A token count is like a gas bill. It shows how much went in, not how many rolls came out.</figcaption>
 </figure>
@@ -138,7 +141,7 @@ Quality measures have two weaknesses. They lag, because a defect may surface mon
 
 The sixth rung measures change rather than level. Later in the same *Moonshots* episode, Salim described the question he asks the companies he works with: "How quickly does your system increase its own capability?" He went further, suggesting the benchmark should be "how quickly and how can you measure rate of improvement of your processes" rather than the process itself ([Moonshots #308, around 56:03](https://www.youtube.com/watch?v=x09f_BuJsoY)).
 
-I like this rung a lot, because it fits a company built as a system that learns, the kind I describe in [Definition](/ai-native/definition). A workflow where people and agents share one memory should get better each time it runs, and a measure of that improvement rewards building the system rather than just using the tools. The weakness is that there is no common unit. One team's "rate of improvement" can't be compared with another's, which makes this rung easy to tell stories with and hard to check.
+I like this rung a lot, because it fits a company built as a system that learns, the kind I describe in [Definition](/ai-native/definition). A workflow where people and agents share one context should get better each time it runs, and a measure of that improvement rewards building the system rather than just using the tools. The weakness is that there is no common unit. One team's "rate of improvement" can't be compared with another's, which makes this rung easy to tell stories with and hard to check.
 
 ### Revenue per employee
 

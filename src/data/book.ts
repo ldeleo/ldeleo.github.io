@@ -6,7 +6,7 @@ import {
 export const BOOK_HREF = "/ai-native";
 export const BOOK_TITLE = "The AI-Native Company";
 export const SPINE =
-  "AI-native means people and agents work as one system, and the advantage goes to whoever builds that system first.";
+  "AI-native means one hybrid system where humans and agents work at the same level and humans own the judgment. The advantage goes to whoever builds it first.";
 
 export type BookLink = {
   title: string;
