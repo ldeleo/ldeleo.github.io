@@ -7,15 +7,18 @@ lang: "en"
 description: "What is an AI-native company? A map of how the phrase is used, what each source emphasizes, a working definition, and seven questions that guide a conversation about how far along a company is."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-13"
-dateModified: "2026-12-01"
-version: "v0.5"
+dateModified: "2026-12-02"
+version: "v0.6"
 keyPoints:
   - "Everyone says \"AI-native\" and means something different: a market, a growth pattern, an operating model, a network, a start date. This chapter maps them before choosing one."
   - "\"AI from day one\" is a start date, not a design. The better question is what a company built differently because AI was there."
-  - "My working definition: a company built as a system of people and agents, with shared memory, loops that close fast and explicit points where a person decides. It is a degree, not a badge."
+  - "My working definition: a company built as a system of people and agents, with loops that close fast and explicit points where a person decides. Shared context can take different forms; a second brain is one way, not a requirement. It is a degree, not a badge."
   - "Cheaper building changed one layer of the company last time, the online store. This time it can reach all of it, so I think how a company is built will matter more than which tools it uses."
   - "You can't read it from a website. Seven questions about how a company is built can start the conversation. I don't score them, because without KPIs a score would be a guess."
 changelog:
+  - version: "v0.6"
+    date: "2026-12-02"
+    note: "I changed the working definition. Until December 1 it required shared memory, which I had come to treat as a second brain. After seeing a team run as a system of people and agents around one team agent, with no second brain, I decided a second brain is one way to hold the context, not a requirement. The sentence now names the system of people and agents, the loops and the points where a person decides. The diagram and the timeline were updated to match, and a few lines that still treated shared memory as a required piece were brought into line."
   - version: "v0.5"
     date: "2026-12-01"
     note: "The definition itself is unchanged, and I want to say plainly where I stand on it: shared memory has been part of it until now, and I am considering dropping or relaxing the shared-memory and second-brain piece, because I saw a team run as a system of people and agents around one team agent, with no second brain. Around it, I named the phrase in the opening, merged two overlapping introductions, reordered the map from the outside in, moved the comparison with the last time building got cheaper into its own section, replaced a diagram with a table, added Anthropic's November figure, and took the scores out of the questions."
@@ -123,9 +126,9 @@ Four phrases often get used as if they meant the same thing. They don't, and the
 
 **AI-first** is a commitment. A company, often one that already exists, decides that AI will sit at the center of the product and of its decisions. It describes a direction. Duolingo's CEO put it cleanly in April 2025: *"Making minor tweaks to systems designed for humans won't get us there. In many cases, we'll need to start from scratch."* ([The Verge](https://www.theverge.com/news/657594/duolingo-ai-first-replace-contract-workers)) That is a statement about where the company is heading. Whether it has arrived is a different question, and that is what the seven questions near the end of this chapter are for.
 
-**Agentic** describes a capability. The system doesn't only answer. Agents take actions. That capability matters, and it is not yet a description of the company. From what I see, an agent becomes part of how a company works when it shares a memory with the people around it, and when there is a clear point where a person decides. That memory can be as large as a full second brain or as small as the working memory of one agent the team talks to. An agent with neither is closer to a tool on the side.
+**Agentic** describes a capability. The system doesn't only answer. Agents take actions. That capability matters, and it is not yet a description of the company. From what I see, an agent becomes part of how a company works when people and the agent work from the same context, and when there is a clear point where a person decides. That context can be as large as a full second brain or as small as the working memory of one agent the team talks to. An agent with neither is closer to a tool on the side.
 
-**AI-native**, as this book uses it, is about that construction. People and agents as one system: shared memory, loops that close fast, and explicit points where human judgment decides. It is a degree, not a badge, and the questions near the end of this chapter are one way to talk about the degree.
+**AI-native**, as this book uses it, is about that construction. People and agents as one system, with loops that close fast and explicit points where human judgment decides. Shared context can be a second brain or the working memory of one agent a team talks to. It is a degree, not a badge, and the questions near the end of this chapter are one way to talk about the degree.
 
 In short:
 
@@ -133,7 +136,7 @@ In short:
 | --- | --- | --- | --- |
 | AI-enabled | A feature or a function | AI was added to something that already worked without it | Whether the structure around it changed |
 | AI-first | A direction | The company has decided AI will sit at the center | Whether it has arrived |
-| Agentic | A capability | The system takes actions, not only answers | Whether the agents share a memory with people, and where a person decides |
+| Agentic | A capability | The system takes actions, not only answers | Whether people and agents work from the same context, and where a person decides |
 | AI-native | How the company is built | People and agents work as one system | How far along it is: a degree, not a badge |
 
 ## "AI from day one" is a start date, not a design
@@ -149,13 +152,13 @@ So I don't read the phrase as a claim to argue with. I read it as the start of a
 That question is easier to hold when you can watch companies answer it. Below are four, at different points on the way, and each one shows a different part of the picture. They are not grades, and each is dated, because a company's position can change quickly.
 
 - **Anthropic (2026): construction can change over time.** Anthropic has said that as of May 2026 more than 80% of the code it merges was authored by Claude, up from low single digits before Claude Code launched in research preview in February 2025 ([Anthropic](https://www.anthropic.com/institute/recursive-self-improvement); [VentureBeat](https://venturebeat.com/technology/anthropic-says-80-of-its-new-production-code-is-now-authored-by-claude-how-your-enterprise-can-keep-up)). Six months later, announcing Claude Fable 5.2 on November 9, 2026, it wrote: *"Over 90% of the changes merged into Anthropic's core codebase are now written by Claude (with human guidance)."* ([Anthropic, November 9, 2026](https://www.anthropic.com/claude-fable-and-mythos-5-2)) The two figures are not measured in exactly the same way, so I read them as a direction and not as a precise trend line. Both are self-reported and both cover code, not the whole company. Anthropic wasn't founded that way. The AI worked its way into how the company produces what it sells.
-- **Crosby (2025): AI-native in how it works, selling something that isn't software.** Crosby is a law firm. It sells contract review, not an AI tool. Its own description is *"a hybrid AI law firm"* that combines *"the speed and intelligence of AI with the safety of lawyers-in-the-loop"* ([Crosby, June 2025](https://crosby.ai/blog/introducing-crosby-the-worlds-first-hybrid-law-firm)). Agents take the first pass, flag common issues and prepare redlines, while its attorneys focus on strategic decisions. It builds a knowledge base for each customer that becomes more bespoke over time ([Sequoia](https://sequoiacap.com/article/partnering-with-crosby-a-law-firm-at-the-speed-of-ai); [TechCrunch](https://techcrunch.com/2025/06/17/sequoia-backed-crosby-launches-a-new-kind-of-ai-powered-law-firm/)). Shared memory, a fast loop and an explicit point where a human decides: it's the definition, in a profession that runs on judgment.
+- **Crosby (2025): AI-native in how it works, selling something that isn't software.** Crosby is a law firm. It sells contract review, not an AI tool. Its own description is *"a hybrid AI law firm"* that combines *"the speed and intelligence of AI with the safety of lawyers-in-the-loop"* ([Crosby, June 2025](https://crosby.ai/blog/introducing-crosby-the-worlds-first-hybrid-law-firm)). Agents take the first pass, flag common issues and prepare redlines, while its attorneys focus on strategic decisions. It builds a knowledge base for each customer that becomes more bespoke over time ([Sequoia](https://sequoiacap.com/article/partnering-with-crosby-a-law-firm-at-the-speed-of-ai); [TechCrunch](https://techcrunch.com/2025/06/17/sequoia-backed-crosby-launches-a-new-kind-of-ai-powered-law-firm/)). A shared context, a fast loop and an explicit point where a human decides: it looks like the same kind of system, in a profession that runs on judgment.
 
 [[more:Judgment|Who signs]]
 - **Shopify (2025): an incumbent asking the right question as policy.** Before asking for more headcount, teams *"must demonstrate why they cannot get what they want done using AI"* ([The Verge](https://www.theverge.com/news/644943/shopify-ceo-memo-ai-hires-job)). A company doesn't have to be new to ask the question that matters.
 - **Klarna (2024–2025): automation is not the same as design.** Its AI assistant took over about two-thirds of support chats. A year later, the CEO said cost had been *"a too predominant evaluation factor"* and quality suffered, and Klarna brought humans back for more of the work ([CNBC](https://www.cnbc.com/2025/05/14/klarna-ceo-says-ai-helped-company-shrink-workforce-by-40percent.html)). A spokesperson later said the remark referred to outsourced human agents ([Silicon Republic](https://www.siliconrepublic.com/machines/klarna-ai-hiring-humans-forrester)). Getting the human part right is part of the system, not a retreat from it.
 
-Put the four side by side and one thing stands out to me. Where a company started, what it sells and how much AI it uses did not settle how AI-native it was in any of these cases. What looked more telling was how the work was built: where its memory lived, how fast the loop closed and who decided. Those are the three parts of the definition below, and they are what the seven questions later in the chapter try to look at.
+Put the four side by side and one thing stands out to me. Where a company started, what it sells and how much AI it uses did not settle how AI-native it was in any of these cases. What looked more telling was how the work was built: where its memory lived, how fast the loop closed and who decided. Those are still the questions I ask.
 
 ## My working definition, and how it evolved
 
@@ -165,11 +168,11 @@ That aspect matters for three reasons. I think a small team can learn it faster 
 
 So here's my working definition, as of December 2026:
 
-> **An AI-native company is one whose construction assumes a system of people and agents: shared memory, loops that close fast, and explicit points where human judgment decides.**
+> **An AI-native company is one whose construction assumes a system of people and agents, with loops that close fast and explicit points where human judgment decides.**
 
-**A note on that definition.** It has been my definition until now, and I have left the sentence as it is. But I am considering dropping or relaxing the shared-memory piece, and the second brain with it. The reason is that I recently saw a team run as a system of people and agents around one team agent, with no second brain at all. That looked to me like the same kind of system, and I am not sure the definition should rule it out. I would rather show you the doubt next to the sentence than rewrite it quietly, and it is why the diagram below draws shared memory in two forms: a full second brain, or the working memory of one agent the team talks to.
+**A note on that definition.** Until December 1, that sentence also included shared memory as a required piece, which I had come to treat as a second brain. I left the old wording up while I was still unsure, rather than rewrite it quietly. On November 30 I saw a team run as a system of people and agents around one team agent, with no second brain. On December 1 I decided that a second brain is one way to hold the context, the way I use, not a requirement. Shared context still matters, and it can be a second brain or the working memory of one agent a team talks to. The [Technology] chapter compares the two.
 
-[[diagram:system|People and agents share one memory: a place both can read and write, whether that is a full second brain or the working memory of one agent the team talks to. The work moves in loops that close quickly, and the marked points are where a person decides.]]
+[[diagram:system|The core is people and agents working as one system. The context they work from can be a second brain, or one agent a team talks to.]]
 
 Two cautions come with this definition. The first is that I don't think being AI-native is a moat in itself. I see it as the speed at which a company can build one, and I expect the advantage it gives over incumbents to be real but temporary, because incumbents can rebuild too. The second is that it isn't a yes-or-no label. Companies sit at different points along the way, and the direction a company is moving in matters as much as where it stands today.
 
@@ -186,7 +189,7 @@ I still agree with most of it. Five months of conversations, and of writing the 
 - **"Infrastructure" became "shared memory."** Infrastructure is something anyone can buy. When I tried to write questions that actually separate companies, the ones that worked were about where the company's memory lives and who can read and write it. The context is the asset, not the engine.
 - **"Startup" became "company."** An incumbent can rebuild itself this way, and a startup can fail to. The questions need to work for both.
 
-This is a working definition. It's dated on purpose, and I expect it to change again. The next change may come from the judgment side, as agents take on more of the work, or from the shared-memory piece I described above. Changing my mind in public is part of how this book is supposed to work.
+This is a working definition. It's dated on purpose, and I expect it to change again. The next change may come from the judgment side, as agents take on more of the work. Changing my mind in public is part of how this book is supposed to work.
 
 [[diagram:timeline]]
 
@@ -248,7 +251,7 @@ I am the only human inside it. There is one shared memory of people, conversatio
 
 Until August, I wasn't asking these questions explicitly when I talked with founders. For someone whose whole thesis is about AI-native companies, that was a gap, and writing the questions down is how I'm closing it.
 
-The method is the part worth copying: shared memory, clear judgment points, loops that close. The implementation is not. What works for one person building a fund will not map onto a clinic or a logistics company. ENYA is one point on that path, not the measure of anyone else.
+The method is the part worth copying: a shared context, clear judgment points, loops that close. The implementation is not. What works for one person building a fund will not map onto a clinic or a logistics company. ENYA is one point on that path, not the measure of anyone else.
 
 [[cta:cases]]
 
@@ -260,7 +263,7 @@ First, the judgment question. As agents take on more of the work, I expect quest
 
 [[more:Judgment|Trust before autonomy]]
 
-Second, the shared-memory piece of the definition, as I described above. I am watching how teams that work without a second brain hold up before I decide.
+Second, how the two setups hold up in practice: a second brain, and a single team agent, which I now discuss in [Technology]. I will come back here if that comparison changes how I write the definition.
 
 Third, the word itself. IBM predicts the term's usefulness will fade as AI becomes ubiquitous, and I think that's right. "Internet company" stopped meaning much once nearly every company was one. When that happens to "AI-native," the question underneath won't go away. It will just stop needing a label.
 

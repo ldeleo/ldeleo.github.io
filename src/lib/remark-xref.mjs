@@ -229,6 +229,30 @@ const CTA = {
     x: "@LorenzodeLeo_ a better question for your AI-native list: …",
     linkedin: "Lorenzo de Leo, a better question for your AI-native list: …",
   },
+  setup: {
+    id: "invite-setup",
+    text: "If you've built something like this, or something completely different, I'd like to see how it's put together. Tell me where your memory lives and who reads and writes it.",
+    x: "@LorenzodeLeo_ here's how my AI setup is put together: …",
+    linkedin: "Lorenzo de Leo, here's how my AI setup is put together: …",
+  },
+  agents: {
+    id: "invite-agents",
+    text: "If you run several agents, or just one, tell me how you decided what each one does. I'm still learning when to split.",
+    x: "@LorenzodeLeo_ how I split work between agents: …",
+    linkedin: "Lorenzo de Leo, how I split work between agents: …",
+  },
+  starter: {
+    id: "invite-starter",
+    text: "If you try any of this, tell me where you got stuck, and which question I should add to the list.",
+    x: "@LorenzodeLeo_ I tried starting a second brain. I got stuck on: …",
+    linkedin: "Lorenzo de Leo, I tried starting a second brain. I got stuck on: …",
+  },
+  teamagent: {
+    id: "invite-teamagent",
+    text: "If your team runs one agent as a colleague, or you've tried a shared memory, I'd like to hear what held up and what didn't.",
+    x: "@LorenzodeLeo_ my team runs AI like this: …",
+    linkedin: "Lorenzo de Leo, my team runs AI like this: …",
+  },
 };
 
 function pageUrl(file, hash) {
@@ -286,7 +310,7 @@ function replaceEmbeds(node, file) {
   node.children = node.children.flatMap((child) => {
     if (child.type === "element" && child.tagName === "p") {
       const text = nodeText(child).trim();
-      const cta = text.match(/^\[\[cta:(hear|cases|questions)\]\]$/);
+      const cta = text.match(/^\[\[cta:(hear|cases|questions|setup|agents|starter|teamagent)\]\]$/);
       if (cta) return [ctaBox(cta[1], file)];
       const diagram = text.match(/^\[\[diagram:(system|timeline)(?:\|([\s\S]+))?\]\]$/);
       if (diagram) return [{ type: "raw", value: diagramHtml(diagram[1], diagram[2]) }];

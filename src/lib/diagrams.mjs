@@ -6,8 +6,14 @@
 
 import { PEOPLE_WIDE, PEOPLE_STACK } from "./people-diagram-svg.mjs";
 
-function frame(id, title, description, caption, wide, stack) {
-  return `<figure class="diagram" id="${id}">
+function asset(path) {
+  const base = process.env.PREVIEW_BASE === "/preview" ? "/preview" : "";
+  return `${base}${path}`;
+}
+
+function frame(id, title, description, caption, wide, stack, extraClass = "") {
+  const classes = extraClass ? `diagram ${extraClass}` : "diagram";
+  return `<figure class="${classes}" id="${id}">
   <p class="diagram-title" id="${id}-title">${title}</p>
   <p class="diagram-desc" id="${id}-desc">${description}</p>
   ${wide}
@@ -26,106 +32,68 @@ const ink = "currentColor";
 const sans = "var(--font-sans)";
 const serif = "var(--font-serif)";
 
-function systemWide(labelId, captionId) {
-  return svg(
-    "diagram-wide",
-    "0 0 720 380",
-    labelId,
-    captionId,
-    `
-    <path d="M148 112C230 40 490 40 572 112" fill="none" stroke="${ink}" stroke-width="1.5"/>
-    <path d="M560 100l12 12-16 6" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M572 214C490 286 230 286 148 214" fill="none" stroke="${ink}" stroke-width="1.5"/>
-    <path d="M160 226l-12-12 16-8" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>
-    <text x="360" y="28" text-anchor="middle" fill="var(--read-muted)" font-family="${sans}" font-size="15">Loops that close fast</text>
-    <circle cx="92" cy="163" r="58" fill="var(--read-card)" stroke="${ink}" stroke-width="1.5"/>
-    <text x="92" y="169" text-anchor="middle" fill="${ink}" font-family="${serif}" font-size="18">People</text>
-    <rect x="200" y="103" width="320" height="120" rx="18" fill="var(--read-card)" stroke="${ink}" stroke-width="1.5"/>
-    <text x="360" y="158" text-anchor="middle" fill="${ink}" font-family="${serif}" font-size="22">Shared memory</text>
-    <text x="360" y="184" text-anchor="middle" fill="var(--read-muted)" font-family="${sans}" font-size="14">one system</text>
-    <circle cx="628" cy="163" r="58" fill="var(--read-card)" stroke="${ink}" stroke-width="1.5"/>
-    <text x="628" y="169" text-anchor="middle" fill="${ink}" font-family="${serif}" font-size="18">Agents</text>
-    <circle cx="168" cy="318" r="6" fill="var(--read-accent)"/>
-    <text x="180" y="323" fill="var(--read-accent)" font-family="${sans}" font-size="14">Judgment</text>
-    <circle cx="292" cy="318" r="6" fill="var(--read-accent)"/>
-    <text x="304" y="323" fill="var(--read-accent)" font-family="${sans}" font-size="14">Judgment</text>
-    <circle cx="416" cy="318" r="6" fill="var(--read-accent)"/>
-    <text x="428" y="323" fill="var(--read-accent)" font-family="${sans}" font-size="14">Judgment</text>
-    <text x="360" y="356" text-anchor="middle" fill="var(--read-accent)" font-family="${sans}" font-size="14">where a person decides</text>`
-  );
+function systemPicture(kind) {
+  const wide = kind === "wide";
+  const file = wide ? "system-wide" : "system-stack";
+  const width = wide ? 1280 : 864;
+  const height = wide ? 720 : 1152;
+  const alt = wide
+    ? "A hand-drawn loop of people and agents working as one system. Below, two equal alternatives connected by dashed lines: a stack of notebooks labeled second brain, or a person talking to one agent labeled team agent."
+    : "The same diagram, stacked for a narrow screen: the one-system loop above, then a second brain of notebooks, or a person talking to a team agent.";
+  return `<picture class="diagram-${kind}">
+  <source srcset="${asset(`/images/book/definition/${file}.webp`)}" type="image/webp" />
+  <img src="${asset(`/images/book/definition/${file}.jpg`)}" width="${width}" height="${height}" alt="${alt}" loading="lazy" decoding="async" />
+</picture>`;
 }
 
-function systemStack(labelId, captionId) {
-  return svg(
-    "diagram-stack",
-    "0 0 360 640",
-    labelId,
-    captionId,
-    `
-    <text x="180" y="28" text-anchor="middle" fill="var(--read-muted)" font-family="${sans}" font-size="14">Loops that close fast</text>
-    <circle cx="180" cy="86" r="44" fill="var(--read-card)" stroke="${ink}" stroke-width="1.5"/>
-    <text x="180" y="92" text-anchor="middle" fill="${ink}" font-family="${serif}" font-size="16">People</text>
-    <path d="M180 130v28" fill="none" stroke="${ink}" stroke-width="1.5"/>
-    <path d="M174 150l6 10 6-10" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>
-    <rect x="36" y="176" width="248" height="92" rx="16" fill="var(--read-card)" stroke="${ink}" stroke-width="1.5"/>
-    <text x="160" y="216" text-anchor="middle" fill="${ink}" font-family="${serif}" font-size="18">Shared memory</text>
-    <text x="160" y="240" text-anchor="middle" fill="var(--read-muted)" font-family="${sans}" font-size="13">one system</text>
-    <circle cx="78" cy="304" r="6" fill="var(--read-accent)"/>
-    <text x="92" y="309" fill="var(--read-accent)" font-family="${sans}" font-size="14">Judgment</text>
-    <circle cx="78" cy="332" r="6" fill="var(--read-accent)"/>
-    <text x="92" y="337" fill="var(--read-accent)" font-family="${sans}" font-size="14">Judgment</text>
-    <circle cx="78" cy="360" r="6" fill="var(--read-accent)"/>
-    <text x="92" y="365" fill="var(--read-accent)" font-family="${sans}" font-size="14">Judgment</text>
-    <text x="160" y="392" text-anchor="middle" fill="var(--read-accent)" font-family="${sans}" font-size="13">where a person decides</text>
-    <path d="M160 408v28" fill="none" stroke="${ink}" stroke-width="1.5"/>
-    <path d="M154 428l6 10 6-10" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>
-    <circle cx="160" cy="512" r="44" fill="var(--read-card)" stroke="${ink}" stroke-width="1.5"/>
-    <text x="160" y="518" text-anchor="middle" fill="${ink}" font-family="${serif}" font-size="16">Agents</text>
-    <path d="M204 512C332 496 332 96 224 86" fill="none" stroke="${ink}" stroke-width="1.5"/>
-    <path d="M214 98l10-14 6 12" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>`
-  );
+function systemWide() {
+  return systemPicture("wide");
+}
+
+function systemStack() {
+  return systemPicture("stack");
 }
 
 function timelineWide(labelId, captionId) {
   return svg(
     "diagram-wide",
-    "0 0 720 230",
+    "0 0 720 160",
     labelId,
     captionId,
     `
-    <line x1="88" y1="78" x2="632" y2="78" stroke="${ink}" stroke-width="1.5"/>
-    <circle cx="120" cy="78" r="7" fill="var(--read-card)" stroke="${ink}" stroke-width="1.5"/>
-    <circle cx="600" cy="78" r="7" fill="var(--read-accent)" stroke="var(--read-accent)" stroke-width="1.5"/>
-    <text x="120" y="40" text-anchor="middle" fill="${ink}" font-family="${serif}" font-size="18">July 2026</text>
+    <line x1="70" y1="78" x2="650" y2="78" stroke="${ink}" stroke-width="1.5"/>
+    <circle cx="120" cy="78" r="6" fill="var(--read-card)" stroke="${ink}" stroke-width="1.5"/>
+    <circle cx="360" cy="78" r="6" fill="var(--read-card)" stroke="${ink}" stroke-width="1.5"/>
+    <circle cx="600" cy="78" r="6" fill="var(--read-accent)" stroke="var(--read-accent)" stroke-width="1.5"/>
+    <text x="120" y="40" text-anchor="middle" fill="${ink}" font-family="${serif}" font-size="16">July 2026</text>
     <text x="120" y="112" text-anchor="middle" fill="var(--read-muted)" font-family="${sans}" font-size="13">The essay</text>
-    <text x="120" y="134" text-anchor="middle" fill="${ink}" font-family="${sans}" font-size="14">from the beginning</text>
-    <text x="360" y="168" text-anchor="middle" fill="var(--read-muted)" font-family="${sans}" font-size="13">What changed</text>
-    <text x="360" y="192" text-anchor="middle" fill="${ink}" font-family="${sans}" font-size="14">start date · people and agents</text>
-    <text x="360" y="214" text-anchor="middle" fill="${ink}" font-family="${sans}" font-size="14">shared memory · company</text>
-    <text x="600" y="40" text-anchor="middle" fill="${ink}" font-family="${serif}" font-size="18">November 2026</text>
-    <text x="600" y="112" text-anchor="middle" fill="var(--read-muted)" font-family="${sans}" font-size="13">Working definition · v0.2</text>
-    <text x="600" y="134" text-anchor="middle" fill="${ink}" font-family="${sans}" font-size="14">people and agents</text>`
+    <text x="120" y="132" text-anchor="middle" fill="${ink}" font-family="${sans}" font-size="13">from the beginning</text>
+    <text x="360" y="40" text-anchor="middle" fill="${ink}" font-family="${serif}" font-size="16">November 2026</text>
+    <text x="360" y="112" text-anchor="middle" fill="var(--read-muted)" font-family="${sans}" font-size="13">Working definition</text>
+    <text x="360" y="132" text-anchor="middle" fill="${ink}" font-family="${sans}" font-size="13">people and agents</text>
+    <text x="600" y="40" text-anchor="middle" fill="${ink}" font-family="${serif}" font-size="16">December 1, 2026</text>
+    <text x="600" y="112" text-anchor="middle" fill="var(--read-muted)" font-family="${sans}" font-size="13">A second brain is one way</text>
+    <text x="600" y="132" text-anchor="middle" fill="${ink}" font-family="${sans}" font-size="13">not a requirement</text>`
   );
 }
 
 function timelineStack(labelId, captionId) {
   return svg(
     "diagram-stack",
-    "0 0 360 340",
+    "0 0 360 250",
     labelId,
     captionId,
     `
-    <line x1="36" y1="36" x2="36" y2="300" stroke="${ink}" stroke-width="1.5"/>
-    <circle cx="36" cy="48" r="6" fill="var(--read-card)" stroke="${ink}" stroke-width="1.5"/>
-    <text x="56" y="44" fill="${ink}" font-family="${serif}" font-size="16">July 2026</text>
-    <text x="56" y="68" fill="var(--read-muted)" font-family="${sans}" font-size="13">The essay · from the beginning</text>
-    <text x="56" y="150" fill="var(--read-muted)" font-family="${sans}" font-size="13">What changed</text>
-    <text x="56" y="174" fill="${ink}" font-family="${sans}" font-size="14">start date</text>
-    <text x="56" y="196" fill="${ink}" font-family="${sans}" font-size="14">people and agents</text>
-    <text x="56" y="218" fill="${ink}" font-family="${sans}" font-size="14">shared memory · company</text>
-    <circle cx="36" cy="292" r="6" fill="var(--read-accent)"/>
-    <text x="56" y="288" fill="${ink}" font-family="${serif}" font-size="16">November 2026</text>
-    <text x="56" y="312" fill="var(--read-muted)" font-family="${sans}" font-size="13">v0.2 · people and agents</text>`
+    <line x1="36" y1="28" x2="36" y2="222" stroke="${ink}" stroke-width="1.5"/>
+    <circle cx="36" cy="40" r="6" fill="var(--read-card)" stroke="${ink}" stroke-width="1.5"/>
+    <text x="56" y="36" fill="${ink}" font-family="${serif}" font-size="16">July 2026</text>
+    <text x="56" y="56" fill="var(--read-muted)" font-family="${sans}" font-size="13">The essay · from the beginning</text>
+    <circle cx="36" cy="120" r="6" fill="var(--read-card)" stroke="${ink}" stroke-width="1.5"/>
+    <text x="56" y="116" fill="${ink}" font-family="${serif}" font-size="16">November 2026</text>
+    <text x="56" y="136" fill="var(--read-muted)" font-family="${sans}" font-size="13">Working definition · people and agents</text>
+    <circle cx="36" cy="200" r="6" fill="var(--read-accent)"/>
+    <text x="56" y="196" fill="${ink}" font-family="${serif}" font-size="16">December 1, 2026</text>
+    <text x="56" y="216" fill="var(--read-muted)" font-family="${sans}" font-size="12">A second brain is one way, not a requirement</text>`
   );
 }
 
@@ -133,18 +101,18 @@ const FIGURES = {
   system: {
     title: "One system",
     description:
-      "People on one side and agents on the other, sharing one memory. The work moves in loops that close fast. Ember marks show where human judgment decides.",
+      "People and agents work as one system in a loop. Shared context can come from a second brain of files, or from one team agent that people message. Rust marks the points where a person decides.",
     caption:
-      "People and agents share one memory. The work moves in loops that close quickly, and the marked points are where a person decides.",
+      "The core is people and agents working as one system. The context they work from can be a second brain, or one agent a team talks to.",
     wide: systemWide,
     stack: systemStack,
   },
   timeline: {
     title: "How the definition moved",
     description:
-      "A timeline from the July 2026 essay, built around AI from the beginning, to the November 2026 working definition, version 0.2. Between them: the start date mattered less, people and agents replaced built around AI, infrastructure became shared memory, and startup became company.",
+      "A timeline of the working definition: the July 2026 essay, built around AI from the beginning; the November 2026 wording, a system of people and agents; and December 1, 2026, when a second brain stopped being a requirement.",
     caption:
-      "The essay came out in July 2026, and the working definition, version 0.2, dates from November 2026. Four things changed in between.",
+      "July 2026: the essay. November 2026: people and agents. December 1, 2026: a second brain is one way to hold the context, not a requirement.",
     wide: timelineWide,
     stack: timelineStack,
   },
@@ -178,5 +146,6 @@ export function diagramHtml(name, caption) {
   const id = `diagram-${name}`;
   const wide = figure.wide(`${id}-title`, `${id}-desc`);
   const stack = figure.stack(`${id}-title`, `${id}-desc`);
-  return frame(id, figure.title, figure.description, caption || figure.caption, wide, stack);
+  const extra = name === "system" ? "diagram-system" : "";
+  return frame(id, figure.title, figure.description, caption || figure.caption, wide, stack, extra);
 }

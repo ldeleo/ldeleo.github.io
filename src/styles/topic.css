@@ -908,12 +908,43 @@ body.is-reading .enya-header {
 
 }
 
+.diagram-system picture {
+  display: block;
+  margin: 0;
+}
+
+.diagram-system picture.diagram-wide {
+  display: none;
+}
+
+.diagram-system img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  .diagram-system picture.diagram-wide {
+    display: none;
+  }
+
+  .diagram-system picture.diagram-stack {
+    display: block;
+  }
+}
+
 @media (min-width: 641px) {
-  .diagram-people svg.diagram-wide {
+  .diagram-people svg.diagram-wide,
+  .diagram-system picture.diagram-wide {
     display: block;
   }
 
-  .diagram-people svg.diagram-stack {
+  .diagram-people svg.diagram-stack,
+  .diagram-system picture.diagram-stack {
     display: none;
   }
 }

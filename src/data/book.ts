@@ -30,7 +30,7 @@ export const BOOK_TOPICS: BookTopic[] = [
   },
   {
     title: "Technology",
-    line: "Almost anyone can download the same tools, but a company's context is not something you can download. This topic is about where a company's memory lives, and who, among its people and its agents, can read it and add to it. The first section asks whether a company needs a second brain to be AI-native, and is ready to read.",
+    line: "Almost anyone can download the same tools, but a company's context is not something you can download. This topic is about where a company's memory lives, who can read it and add to it, and a setup that works well without a second brain.",
     href: "/ai-native/technology",
   },
   {
