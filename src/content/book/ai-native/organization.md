@@ -40,7 +40,7 @@ This chapter is about how people and agents divide the work: the roles, the size
 
 Most of the org charts I see in startups were drawn for people. Each box is a role, each line says who reports to whom, and AI shows up as a tool inside the boxes. As agents take on a larger share of the execution, I think that drawing describes less and less of how the work actually moves.
 
-What I would try instead is to design people and agents as parts of the same system, at the same level. I don't mean that an agent has the same authority as a person. A person still decides, and a person still answers for the result. I mean that an agent is not a tool sitting in someone's drawer, and a person is not a leftover waiting to be automated away. Both do work in the company. Both can be wrong. I think the company has to be designed for that pair, not for people first and AI second.
+What I would try instead is to design people and agents as parts of the same system, at the same level. <mark class="book-mark">I don't mean that an agent has the same authority as a person.</mark> A person still decides, and a person still answers for the result. I mean that an agent is not a tool sitting in someone's drawer, and a person is not a leftover waiting to be automated away. Both do work in the company. Both can be wrong. I think the company has to be designed for that pair, not for people first and AI second.
 
 The way I first approached it, and the way I still see it done, is to leave the old recipe alone and drop a new ingredient into it. You take the org chart you already have and put an agent in each box: a CFO agent, a CMO agent, a support agent where the support team used to sit. That copied the old structure, including the parts that were already awkward. I would rather build an agent around a goal or a task, such as handling invoices and payments, than around a human job title. It is less exciting, but in my experience it is easier to build, and easier to check whether the agent is doing that job, sometimes even with a number. A new ingredient usually changes the recipe. That is the design question of this chapter, and I will come back to it in "Don't clone the org chart," in the list below.
 
@@ -50,7 +50,7 @@ The shift underneath the structure, from doing the work to setting criteria and 
 
 This first section is ready to read now. It takes up a question I have not been able to settle: if agents do more and more of the work, how do you measure what that work is worth, especially per person?
 
-I start with measurement because roles, size, hiring and rhythm only mean something if you can tell whether the arrangement is working.
+I start with measurement because roles, size, hiring and rhythm only mean something if you can tell whether the arrangement is working. The section ends with the questions I ask founders about it, in [What I'd ask a founder](#what-id-ask-a-founder).
 
 The other sections of this chapter are still coming:
 

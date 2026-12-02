@@ -6,7 +6,7 @@ import {
 export const BOOK_HREF = "/ai-native";
 export const BOOK_TITLE = "The AI-Native Company";
 export const SPINE =
-  "AI-native means one hybrid system where humans and agents work at the same level and humans own the judgment. The advantage goes to whoever builds it first.";
+  "AI-native means one hybrid system where humans and agents work at the same level and humans own the judgment. My bet is that the advantage goes to whoever builds it first.";
 
 export type BookLink = {
   title: string;
@@ -44,7 +44,7 @@ export const BOOK_TOPICS: BookTopic[] = [
   },
   {
     title: "Organization",
-    line: 'What a company can look like when it is designed around people and agents together, rather than keeping the old org chart and adding AI to each box. The first section, "I haven\'t found the KPI", looks at how to measure what the work of agents is worth, and is ready to read.',
+    line: 'What a company can look like when it is designed around people and agents together, rather than keeping the old org chart and adding AI to each box. Its first section, on how to measure what the work of agents is worth, is ready to read.',
     href: "/ai-native/organization",
   },
   {

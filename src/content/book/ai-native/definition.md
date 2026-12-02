@@ -196,7 +196,7 @@ The sentence also doesn't say what form the shared context takes, and since Dece
 
 One caution comes with this definition: <mark class="book-mark">it isn't a yes-or-no label.</mark> Companies sit at different points along the way, and the direction a company is moving in matters as much as where it stands today.
 
-[The introduction](/ai-native#spine) to this book pairs the definition with a claim about competition, that the advantage goes to whoever builds this kind of system first. Whether that advantage lasts is a separate question from what the word means, and I take it up later in the book.
+[The introduction](/ai-native#spine) to this book pairs the definition with a bet about competition, that the advantage goes to whoever builds this kind of system first. Whether that advantage lasts is a separate question from what the word means, and I take it up later in the book.
 
 [[more:Investing|The moat is not "I use AI"]]
 
@@ -230,7 +230,7 @@ I still agree with most of it. Five months of conversations, and of writing the 
 - The second brain is no longer in the sentence at all, which follows from the decision of the day before.
 - The fast loops and the explicit points where a person decides became one clause, *humans own the judgment*. The judgment points are what that clause asks a company to know in advance, and the loops are now a result I look for rather than part of the definition.
 
-Changing a definition twice in two days is not something I planned, and I would rather show it than smooth it over.
+Changing a definition twice in two days is not something I planned, and I would rather show it than smooth it over. What didn't change is the test: the seven questions are the same, and so is the bet that how a company is built is where the difference gets made.
 
 [[diagram:timeline]]
 
@@ -251,7 +251,7 @@ Put the four side by side and one thing stands out to me. In none of these cases
 
 ## Seven questions only the inside of a company can answer
 
-An angel investor who sees pitch decks in both New York and Bogotá told me something that frames this section. In New York, she said, it's visible in the pitch whether a company is AI-native. In Latin America, most pitches still say "we have this business model, and we use AI for this part of the process," which leaves the obvious question unanswered: what does that change? The difference she sees is real and worth noticing. But a pitch, however clear, can only show what a company means to be. The questions below are about what it has actually built.
+An angel investor who sees pitch decks in both New York and Bogotá told me something that frames this section. In New York, she said, it's visible in the pitch whether a company is AI-native. In Latin America, most pitches still say "we have this business model, and we use AI for this part of the process," which leaves the obvious question unanswered: what does that change? The difference she sees is real and worth noticing. I think it says more about how pitches are written than about what gets built, and the Latin American companies I look for may be built with less capital and closer to the customer. Either way, a pitch, however clear, can only show what a company means to be. The questions below are about what it has actually built.
 
 That is the practical problem. You can't see how a company is built from its website or its product, and companies rarely publish their internal setup. Most startups I meet are not AI-native yet, and even the ones that describe themselves that way are usually only part of the way there. So the questions have to be asked in conversation, and they have to ask for evidence. <mark class="book-mark">The useful answer is not the company's policy but the last time something actually happened.</mark>
 
@@ -269,7 +269,7 @@ Then:
 6. **What breaks first if volume goes 10x tomorrow?** I want a specific bottleneck, usually a point of judgment or trust. "We'd hire in every function" tells me the structure hasn't changed.
 7. **If your models switched off for a month, what would stop? And if you changed provider next week, what would you lose?** If only a feature stops, AI sits on top of the company. If changing provider would cost everything, the intelligence is borrowed.
 
-**Why there is no score.** An earlier version of this page scored each question and added the points into a percentage. I took that out. I don't use a score myself: when I talk with founders, I read the answers together, as a conversation. A score would also look more precise than it is. Nobody has applied these questions to enough companies to know what a one or a two means, so the number would be a subjective call presented as a measurement, closer to a horoscope than to a data-driven test. A scored version would need KPIs underneath it, and from what I see, very few companies measure a loop like the one in question three. That measurement problem is what I take up in the [Organization] chapter, in the section "I haven't found the KPI." If it gets solved, a scored version may become possible.
+**Why there is no score.** An earlier version of this page scored each question and added the points into a percentage. I took that out. I don't use a score myself: when I talk with founders, I read the answers together, as a conversation. A score would also look more precise than it is. Nobody has applied these questions to enough companies to know what a one or a two means, so the number would be a subjective call presented as a measurement, closer to a horoscope than to a data-driven test. A scored version would need KPIs underneath it, and from what I see, very few companies measure a loop like the one in question three. That measurement problem is what I take up in [the first section of Organization](/ai-native/organization#the-question-as-i-heard-it). If it gets solved, a scored version may become possible.
 
 [[cta:questions]]
 
@@ -295,7 +295,7 @@ Fourth, the cases. Right now this page leans on examples from the US. The Latin 
 
 [[more:Investing|The view from Latin America]]
 
-The label will fade. What will be left is the design question: how do people and agents work as one hybrid system, and who builds that system first?
+I expect the label to fade. What will be left is the design question: how do people and agents work as one hybrid system, and who builds that system first?
 
 ---
 
