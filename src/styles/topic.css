@@ -868,6 +868,66 @@ body.is-reading .enya-header {
   text-transform: uppercase;
 }
 
+@media (max-width: 640px) {
+  .topic-prose .table-wrap {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+
+  .topic-prose table {
+    display: block;
+    min-width: 0;
+  }
+
+  .topic-prose thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .topic-prose tbody,
+  .topic-prose tr,
+  .topic-prose td {
+    display: block;
+    min-width: 0;
+  }
+
+  .topic-prose tr {
+    margin: 0.85rem 0 0;
+    padding: 0.95rem 1.05rem 1.05rem;
+    border: 1px solid var(--read-line);
+    border-radius: 14px;
+    background: var(--read-card);
+  }
+
+  .topic-prose td {
+    padding: 0.55rem 0 0;
+    border: 0;
+  }
+
+  .topic-prose td:first-child {
+    padding-top: 0;
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 700;
+  }
+
+  .topic-prose td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--read-muted);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
 .share-pop {
   position: fixed;
   z-index: 60;
