@@ -1,67 +1,44 @@
 ---
-import Container from "@/components/primitives/Container.astro";
-import Wordmark from "@/components/brand/Wordmark.astro";
-import Rule from "@/components/primitives/Rule.astro";
-import CtaSecondary from "@/components/primitives/CtaSecondary.astro";
 import {
+  ENYA_URL,
   FOOTER_LINKS,
   FOOTER_TAGLINE,
   LINKEDIN_URL,
-  X_URL,
   SUBSTACK_URL,
-  ENYA_URL,
+  X_URL,
 } from "@/lib/constants";
-
-const year = new Date().getFullYear();
 ---
 
-<footer
-  class="border-t"
-  style="border-color: var(--color-rule); background: var(--color-paper);"
->
-  <Container as="div" class="py-14 md:py-20">
-    <!-- Row 1: wordmark + tagline -->
-    <div class="max-w-4xl">
-      <Wordmark variant="footer" responsiveShort={false} />
-      <p
-        class="mt-6 text-base leading-relaxed md:text-lg"
-        style="color: var(--color-muted-strong); max-width: 46rem;"
-      >
-        {FOOTER_TAGLINE}
-      </p>
-      <p class="mt-3 text-base" style="color: var(--color-muted);">
-        Author of <a href="/ai-native" class="lv-inline">The AI-Native Company</a>, a living book written in public.
-      </p>
-    </div>
-
-    <!-- Divider -->
-    <Rule class="mt-12 md:mt-16" />
-
-    <!-- Row 2: nav + social + © -->
-    <div class="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 md:mt-8">
-      <nav
-        aria-label="Footer"
-        class="flex flex-wrap gap-x-6 gap-y-2 text-sm"
-        style="color: var(--color-muted-strong);"
-      >
-        {
-          FOOTER_LINKS.map((item) => (
-            <a
-              href={item.href}
-              class="transition-colors hover:text-[color:var(--color-electric-purple)]"
-            >
-              {item.label}
-            </a>
-          ))
-        }
-      </nav>
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <CtaSecondary href={ENYA_URL} external>ENYA Ventures</CtaSecondary>
-        <CtaSecondary href={LINKEDIN_URL} external>LinkedIn</CtaSecondary>
-        <CtaSecondary href={X_URL} external>X</CtaSecondary>
-        <CtaSecondary href={SUBSTACK_URL} external>Substack</CtaSecondary>
-        <p class="text-sm" style="color: var(--color-muted);">© {year}</p>
-      </div>
-    </div>
-  </Container>
+<footer class="ld-footer">
+  <div class="ld-wrap">
+    <a class="ld-mark" href="/">Lorenzo de Leo</a>
+    <p class="ld-footer__line">{FOOTER_TAGLINE}</p>
+    <p class="ld-footer__line">
+      Author of <a href="/ai-native">The AI-Native Company</a>, a living book written in public.
+    </p>
+    <nav aria-label="Footer" class="ld-footer__links">
+      {
+        FOOTER_LINKS.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))
+      }
+      <a href={ENYA_URL} target="_blank" rel="noopener noreferrer">ENYA Ventures</a>
+      <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href={X_URL} target="_blank" rel="noopener noreferrer">X</a>
+      <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">Substack</a>
+    </nav>
+  </div>
 </footer>
+
+<style>
+  .ld-footer__line {
+    flex-basis: 100%;
+    margin: 0;
+    max-width: 62ch;
+  }
+  .ld-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+  }
+</style>

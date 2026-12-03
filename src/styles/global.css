@@ -1,35 +1,12 @@
 @import "tailwindcss";
-@import "@fontsource-variable/fraunces/opsz.css";
-@import "@fontsource/manrope/latin-400.css";
-@import "@fontsource/manrope/latin-500.css";
-@import "@fontsource/manrope/latin-600.css";
-@import "@fontsource/manrope/latin-700.css";
-@import "@fontsource/manrope/latin-ext-400.css";
-@import "@fontsource/manrope/latin-ext-500.css";
-@import "@fontsource/manrope/latin-ext-600.css";
-@import "@fontsource/manrope/latin-ext-700.css";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/archivo/wdth-italic.css";
 @import "./tokens.css";
+@import "./ld-tokens.css";
+@import "./ld-components.css";
 @import "./editorial.css";
 @import "./topic.css";
 @import "./site.css";
-
-/* Metric-matched fallbacks so the web fonts swap without shifting the line boxes. */
-@font-face {
-  font-family: "Fraunces Fallback";
-  src: local("Georgia");
-  size-adjust: 103%;
-  ascent-override: 94%;
-  descent-override: 25%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Manrope Fallback";
-  src: local("Arial");
-  size-adjust: 105%;
-  ascent-override: 96%;
-  descent-override: 24%;
-  line-gap-override: 0%;
-}
 
 /* ============================================================================
  * Base / resets
@@ -60,7 +37,7 @@ body {
 }
 
 ::selection {
-  background: #F0D3BC;
+  background: #efefed;
   color: var(--color-ink);
 }
 
@@ -228,10 +205,7 @@ video {
 }
 [data-reveal-lines] .line-inner {
   display: inline-block;
-  transform: translateY(115%);
-  transition: transform 720ms var(--motion-ease-out);
-  transition-delay: calc(var(--line-i, 0) * 90ms);
-  will-change: transform;
+  transform: none;
 }
 [data-reveal-lines].is-in .line-inner {
   transform: none;

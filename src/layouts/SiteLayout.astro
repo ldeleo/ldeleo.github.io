@@ -5,11 +5,7 @@ import SiteFooter from "@/components/nav/SiteFooter.astro";
 import { canonicalUrl, ogImageUrl } from "@/lib/meta";
 import { publicUrl } from "@/lib/public-url";
 import { BRAND_NAME_FULL } from "@/lib/constants";
-import manropeLatin from "@fontsource/manrope/files/manrope-latin-400-normal.woff2?url";
-import manropeBold from "@fontsource/manrope/files/manrope-latin-700-normal.woff2?url";
-import manropeExt from "@fontsource/manrope/files/manrope-latin-ext-400-normal.woff2?url";
-import manropeExtBold from "@fontsource/manrope/files/manrope-latin-ext-700-normal.woff2?url";
-import frauncesLatin from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
+import archivoLatin from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 
 type Props = {
   title: string;
@@ -71,17 +67,7 @@ const image = ogImage ?? ogImageUrl();
     }
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
-    {
-      reading && (
-        <>
-          <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin />
-          <link rel="preload" href={manropeBold} as="font" type="font/woff2" crossorigin />
-          <link rel="preload" href={manropeExt} as="font" type="font/woff2" crossorigin />
-          <link rel="preload" href={manropeExtBold} as="font" type="font/woff2" crossorigin />
-          <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
-        </>
-      )
-    }
+    <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href={publicUrl("/favicon.svg")} />
     <noscript>
       <style>
@@ -89,9 +75,9 @@ const image = ogImage ?? ogImageUrl();
       </style>
     </noscript>
 
-    <meta name="theme-color" content="#FAF8F3" />
+    <meta name="theme-color" content="#0b0b0c" />
   </head>
-  <body class:list={["min-h-screen", reading && "is-reading"]}>
+  <body class:list={["ld-page", reading && "is-reading"]}>
     <SiteHeader />
     <main id="main-content">
       <slot />
@@ -99,27 +85,23 @@ const image = ogImage ?? ogImageUrl();
     <SiteFooter />
 
     <script>
-      // Reveal-on-scroll: reveal each [data-reveal] once, when it enters view.
-      // Elements already in the first viewport reveal on load (with their
-      // stagger). Respects reduced-motion by showing everything immediately.
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      const reveals = document.querySelectorAll<HTMLElement>("[data-reveal]");
+      const pens = document.querySelectorAll<HTMLElement>(".ld-pen");
       if (reduce) {
-        reveals.forEach((el) => el.classList.add("is-in"));
+        pens.forEach((pen) => pen.classList.add("is-on"));
       } else {
         const io = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
-                entry.target.classList.add("is-in");
+                entry.target.classList.add("is-on");
                 io.unobserve(entry.target);
               }
             });
           },
-          { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+          { threshold: 0.6 }
         );
-        reveals.forEach((el) => io.observe(el));
+        pens.forEach((pen) => io.observe(pen));
       }
     </script>
   </body>

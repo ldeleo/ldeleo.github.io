@@ -3,43 +3,37 @@
  * Single source for color, type, spacing, motion.
  *
  * NOTE: variable NAMES are inherited from the enya-website skeleton so the
- * shared primitives keep working; the VALUES define this site's own palette.
- * Personal brand, not ENYA's: warm paper, warm ink, one terracotta accent
- * (the dot in the wordmark). The whole site is light; photos carry the dark.
- *
- * Contrast on --color-paper (#FAF8F3), WCAG 2.x:
- *   ink 17.6:1 · muted-strong 10.6:1 · muted 5.5:1 · accent 5.6:1
- *   white text on accent 5.9:1
+ * shared primitives keep working. The values are the v1.0 palette
+ * (design/tokens.css): white, ink, grey, and coral.
  * ========================================================================== */
 
 @theme {
   /* ------------------------------------------------------------------------ */
   /* Color                                                                     */
   /* ------------------------------------------------------------------------ */
-  --color-paper:           #FAF8F3;
-  --color-paper-deep:      #F1ECE3;
-  --color-card:            #FFFDF8;
-  --color-ink:             #1A1916;
-  --color-soil:            #1A1916;
-  --color-muted-strong:    #3F3A34;
-  --color-muted:           #6B645A;
-  --color-rule:            rgba(26, 25, 22, 0.12);
-  --color-rule-strong:     rgba(26, 25, 22, 0.28);
+  --color-paper:           #ffffff;
+  --color-paper-deep:      #efefed;
+  --color-card:            #ffffff;
+  --color-ink:             #0b0b0c;
+  --color-soil:            #0b0b0c;
+  --color-muted-strong:    #0b0b0c;
+  --color-muted:           #6a6a6a;
+  --color-rule:            #dedede;
+  --color-rule-strong:     #0b0b0c;
 
-  /* Terracotta. "magenta" = the wordmark dot, "purple" = links and buttons,
-     "deep" = hover, "shock-blue" = focus ring. Names kept for the primitives. */
-  --color-electric-magenta: #C45C26;
-  --color-electric-purple:  #A8461A;
-  --color-electric-deep:    #8C3E16;
-  --color-shock-blue:       #8C3E16;
-  --color-accent-soft:      #F4E7D8;
+  /* Old token names now point at the v1.0 palette so leftover utilities
+     cannot bring the previous look back. */
+  --color-electric-magenta: #c8321f;
+  --color-electric-purple:  #0b0b0c;
+  --color-electric-deep:    #c8321f;
+  --color-shock-blue:       #0b0b0c;
+  --color-accent-soft:      #efefed;
 
   /* ------------------------------------------------------------------------ */
   /* Typography                                                                */
-  /* One display face everywhere (Fraunces), Manrope for running text.        */
   /* ------------------------------------------------------------------------ */
-  --font-sans:  Manrope, "Manrope Fallback", system-ui, sans-serif;
-  --font-serif: "Fraunces Variable", "Fraunces Fallback", Georgia, serif;
+  --font-sans:  "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --font-serif: "Archivo Variable", "Archivo", system-ui, sans-serif;
 
   /* ------------------------------------------------------------------------ */
   /* Spacing                                                                   */
