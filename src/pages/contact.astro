@@ -1,13 +1,200 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import Booking from "@/components/home/Booking.astro";
-import { PAGE_DESCRIPTIONS, PAGE_TITLES } from "@/lib/constants";
+import {
+  ENYA_URL,
+  LINKEDIN_URL,
+  PAGE_DESCRIPTIONS,
+  PAGE_TITLES,
+  SPEAKING_EMAIL,
+  SUBSTACK_URL,
+  WEB3FORMS_ACCESS_KEY,
+  X_URL,
+} from "@/lib/constants";
 ---
 
-<SiteLayout
-  title={PAGE_TITLES.contact}
-  description={PAGE_DESCRIPTIONS.contact}
-  path="/contact"
->
-  <Booking level="h1" />
+<SiteLayout title={PAGE_TITLES.contact} description={PAGE_DESCRIPTIONS.contact} path="/contact">
+  <section class="lv-section" style="padding-top: clamp(2rem, 5vw, 4rem);">
+    <div class="lv-wrap lv-grid">
+      <div class="lv-stack" style="grid-column: 1 / -1;" data-col="intro">
+        <p class="lv-eyebrow">Get in touch</p>
+        <h1 class="lv-h1">Invite Lorenzo to speak.</h1>
+        <p class="lv-lede">
+          Tell me about the event, the audience and what you want the room to leave with. I'll suggest the session that fits.
+        </p>
+        <p class="lv-body">For anything else, use the same form.</p>
+        <p class="lv-small">
+          Prefer email? <a class="lv-inline" href={`mailto:${SPEAKING_EMAIL}?subject=${encodeURIComponent("Speaking inquiry")}`}>{SPEAKING_EMAIL}</a>
+        </p>
+        <ul class="lv-channels" aria-label="Elsewhere">
+          <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href={X_URL} target="_blank" rel="noopener noreferrer">X</a></li>
+          <li><a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">Substack</a></li>
+        </ul>
+        <p class="lv-small lv-prose">
+          Building a company in Spanish-speaking Latin America? The fund is at
+          <a href={ENYA_URL} target="_blank" rel="noopener noreferrer">enya.vc</a>.
+        </p>
+      </div>
+
+      <form
+        id="booking-form"
+        class="lv-form"
+        style="grid-column: 1 / -1;"
+        data-col="form"
+        action="https://api.web3forms.com/submit"
+        method="POST"
+        novalidate
+      >
+        <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+        <input type="hidden" name="subject" value="Speaking inquiry from lorenzodeleo.com" />
+        <input type="hidden" name="from_name" value="lorenzodeleo.com" />
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display: none;" />
+
+        <fieldset>
+          <legend>About you</legend>
+          <div class="lv-row">
+            <label class="lv-field">
+              <span>Name</span>
+              <input type="text" name="name" required autocomplete="name" />
+            </label>
+            <label class="lv-field">
+              <span>Email</span>
+              <input type="email" name="email" required autocomplete="email" />
+            </label>
+          </div>
+          <label class="lv-field">
+            <span>Organization <em>(optional)</em></span>
+            <input type="text" name="organization" autocomplete="organization" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>The event <span class="lv-small" style="font-family: var(--font-sans); font-weight: 500;">(if it's about speaking)</span></legend>
+          <label class="lv-field">
+            <span>Event name</span>
+            <input type="text" name="event_name" autocomplete="off" />
+          </label>
+          <div class="lv-row">
+            <label class="lv-field">
+              <span>Date</span>
+              <input type="text" name="event_date" placeholder="e.g. March 2027" autocomplete="off" />
+            </label>
+            <label class="lv-field">
+              <span>City, or virtual</span>
+              <input type="text" name="event_city" autocomplete="off" />
+            </label>
+          </div>
+          <label class="lv-field">
+            <span>Audience <em>(who, and roughly how many)</em></span>
+            <input type="text" name="audience" placeholder="e.g. 80 bank directors" autocomplete="off" />
+          </label>
+          <div class="lv-row">
+            <label class="lv-field">
+              <span>Format</span>
+              <select name="format">
+                <option value="">Not sure yet</option>
+                <option>Keynote</option>
+                <option>Hands-on workshop</option>
+                <option>Fireside or panel</option>
+                <option>In-company workshop</option>
+              </select>
+            </label>
+            <label class="lv-field">
+              <span>Language</span>
+              <select name="language">
+                <option>English</option>
+                <option>Spanish</option>
+                <option>Italian</option>
+              </select>
+            </label>
+          </div>
+          <label class="lv-field">
+            <span>Budget range <em>(optional)</em></span>
+            <select name="budget">
+              <option value="">Prefer to discuss</option>
+              <option>Under US$5,000</option>
+              <option>US$5,000 to 10,000</option>
+              <option>US$10,000 to 20,000</option>
+              <option>Over US$20,000</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <label class="lv-field">
+          <span>Message</span>
+          <textarea name="message" rows="5" required placeholder="What should the room leave with?"></textarea>
+        </label>
+
+        <div class="lv-actions">
+          <button type="submit" class="lv-btn">Send the inquiry</button>
+        </div>
+        <p id="booking-status" class="lv-status" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+  </section>
 </SiteLayout>
+
+<style>
+  @media (min-width: 900px) {
+    [data-col="intro"] {
+      grid-column: 1 / span 5 !important;
+      align-self: start;
+      position: sticky;
+      top: 6.5rem;
+    }
+    [data-col="form"] {
+      grid-column: 7 / -1 !important;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById("booking-form") as HTMLFormElement | null;
+  const status = document.getElementById("booking-status");
+  const fallback = "Something went wrong. Please email speaking@lorenzodeleo.com.";
+
+  function show(message: string, ok: boolean) {
+    if (!status) return;
+    status.textContent = message;
+    status.classList.toggle("is-ok", ok);
+    status.classList.toggle("is-error", !ok);
+    status.hidden = false;
+  }
+
+  if (form && status) {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        show("Please add your name, a valid email and a message.", false);
+        return;
+      }
+      const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Sending…";
+      }
+      status.hidden = true;
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+        if (res.ok) {
+          show("Thanks. Your inquiry is in, and I'll reply by email.", true);
+          form.reset();
+        } else {
+          show(fallback, false);
+        }
+      } catch {
+        show(fallback, false);
+      } finally {
+        if (button) {
+          button.disabled = false;
+          button.textContent = "Send the inquiry";
+        }
+      }
+    });
+  }
+</script>

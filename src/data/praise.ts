@@ -33,71 +33,74 @@ export type PraiseItem = {
   pending: boolean;
 };
 
+/**
+ * English lines are faithful translations of what each host sent in Spanish
+ * (Lorenzo, Dec 2: translate faithfully; no "translated" label, no re-approval).
+ * Originals are in Brain (events e-d6d2ad820054, e-5244e56f2a4b, e-1f0a5d598c54,
+ * Eduardo's dossier, e-2d5b1c9953c4). One quote per organization.
+ */
 export const PRAISE: PraiseItem[] = [
+  {
+    id: "volcano",
+    quote:
+      "Lorenzo opened the stage with energy and a clear idea: Latin America isn't just a market of challenges, it's fertile ground.",
+    name: "Janma Bardi",
+    role: "Co-Chair & Founder",
+    org: "Volcano Summit",
+    pending: false,
+  },
   {
     id: "davivienda",
     quote:
-      "Lorenzo showed us how to turn AI theory into agile, scalable solutions that transform the experience of our customers and users, and it strengthened our value proposition.",
-    attribution: "Andrés Pineda, Innovation & Operations Manager",
-    org: "Banco Davivienda",
+      "Lorenzo strengthened our value proposition by sharing, with outstanding professionalism, how to turn AI theory into agile, scalable solutions that transform the experience of our customers and users.",
+    name: "Andrés Pineda",
+    role: "Innovation & Operations Manager",
+    org: "Banco Davivienda El Salvador",
     pending: false,
   },
   {
     id: "btg-pactual",
     quote:
-      "A talk that put a pragmatic approach to AI on the table, along with what it means to be AI-native, as a starting point for a new generation of entrepreneurs.",
-    attribution: "Luisa Plazas, Executive Director, Marketing and Communications",
-    org: "BTG Pactual",
+      "A talk that put a pragmatic approach to AI on the table, and what it means to be AI-native, as a starting point for the new generation of business leaders.",
+    name: "Luisa Plazas",
+    role: "Executive Director, Marketing and Communications",
+    org: "BTG Pactual Colombia",
     pending: false,
-  },
-  {
-    id: "volcano",
-    quote: "[Quote pending]",
-    org: "Volcano Summit",
-    // When a line arrives: Janma Bardi, Founder & Co-Chair, Volcano Summit
-    pending: true,
   },
   {
     id: "eduardo-hernandez",
     quote:
-      "Lorenzo opened the doors of ENYA Ventures and showed us, live, how his fund runs on AI agents. We left with a lot of ideas for applying these tools in our startups and in our day-to-day work.",
-    attribution: "Eduardo Hernández Fuentes, Partner",
+      "Lorenzo opened the doors of ENYA Ventures to us and showed us, live, how his fund operates with AI agents. We left with many ideas for applying these tools in our ventures and in our day-to-day work.",
+    name: "Eduardo Hernández Fuentes",
+    role: "Partner",
     org: "LeapstartMx",
+    event: "Mexico Tech Week",
     pending: false,
   },
   {
     id: "search-club-roberto",
     quote:
-      "Lorenzo is one of those minds that is always a step ahead. He knows what's coming and helps you stay in the game.",
-    attribution: "Roberto López Castellanos, CEO & Co-Founder",
+      "Lorenzo is one of those minds that are always a step ahead, that know what's coming and help you stay in the game.",
+    name: "Roberto López Castellanos",
+    role: "CEO & Co-Founder",
     org: "Search Club",
     pending: false,
-  },
-  {
-    id: "uniandinos",
-    quote: "[Quote pending]",
-    org: "Uniandinos",
-    event: "Bogotá",
-    pending: true,
   },
   {
     id: "andrea-arnau",
     quote:
       "Lorenzo's approach to complex concepts is transformative, turning bewildering ideas into empowering knowledge for all audiences.",
-    attribution: "Andrea Arnau",
-    org: "Shark Tank celebrity and investor",
+    name: "Andrea Arnau",
+    role: "Shark Tank investor",
     pending: false,
   },
 ];
 
-/** Quiet line under the bio. Not part of the praise wall. */
-export const BIO_NOTE: PraiseItem = {
-  id: "search-club-erick",
-  quote:
-    "For five years, Lorenzo has supported the heart of EspacioTec: training our entrepreneurs. We've always believed that one of the best ways to back an early-stage founder is to help them master the fundamentals, and his experience has been invaluable to the program.",
-  attribution: "Erick Alvarez, Co-Founder, Search Club",
-  pending: false,
-};
+export function praiseById(id: string): PraiseItem {
+  const item = PRAISE.find((p) => p.id === id);
+  if (!item) throw new Error(`No praise item ${id}`);
+  return item;
+}
 
 /** "Name, Role · Org · Event" — empty parts drop out. Approved lines use `attribution`. */
 export function praiseAttribution(item: PraiseItem): string {

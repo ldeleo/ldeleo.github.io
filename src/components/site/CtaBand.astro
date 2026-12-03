@@ -1,0 +1,24 @@
+---
+import { CTA_FULL, CTA_HREF } from "@/lib/constants";
+
+type Props = {
+  title?: string;
+  line?: string;
+};
+
+const {
+  title = "Bring the redesign to your room.",
+  line = "Tell me about the event and the audience. I'll suggest the session that fits.",
+} = Astro.props;
+---
+
+<section class="lv-cta">
+  <div class="lv-wrap">
+    <h2 class="lv-h2">{title}</h2>
+    <p class="lv-lede lv-mt-4">{line}</p>
+    <div class="lv-actions">
+      <a class="lv-btn" href={CTA_HREF}>{CTA_FULL}</a>
+      <span class="lv-small">Based in Miami. English, Spanish and Italian.</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+import type { PraiseItem } from "@/data/praise";
+import { publicUrl } from "@/lib/public-url";
+
+type Props = {
+  item: PraiseItem;
+  variant?: "feature" | "card" | "plain";
+  logo?: { src: string; alt: string; wide?: boolean };
+  class?: string;
+};
+
+const { item, variant = "card", logo, class: extra } = Astro.props;
+const who = [item.role, item.org].filter(Boolean).join(", ");
+---
+
+<blockquote class:list={["lv-quote", `lv-quote--${variant}`, extra]}>
+  {
+    logo && (
+      <img
+        class:list={["lv-quote__logo", logo.wide && "lv-quote__logo--wide"]}
+        src={publicUrl(logo.src)}
+        alt={logo.alt}
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  }
+  <p>{item.quote}</p>
+  <footer>
+    <strong>{item.name}</strong>
+    {who}{item.event && <> · {item.event}</>}
+  </footer>
+</blockquote>

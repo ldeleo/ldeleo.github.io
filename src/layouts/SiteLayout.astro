@@ -9,7 +9,7 @@ import manropeLatin from "@fontsource/manrope/files/manrope-latin-400-normal.wof
 import manropeBold from "@fontsource/manrope/files/manrope-latin-700-normal.woff2?url";
 import manropeExt from "@fontsource/manrope/files/manrope-latin-ext-400-normal.woff2?url";
 import manropeExtBold from "@fontsource/manrope/files/manrope-latin-ext-700-normal.woff2?url";
-import syneLatin from "@fontsource/syne/files/syne-latin-700-normal.woff2?url";
+import frauncesLatin from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
 
 type Props = {
   title: string;
@@ -24,7 +24,7 @@ type Props = {
   /** Future translations. `es` is not rewritten onto /preview. */
   alternates?: { hreflang: string; href: string }[];
   jsonLd?: unknown;
-  /** Light paper for long-form pages. Header and footer stay dark. */
+  /** Long-form pages (the book). Same light theme, reading measure. */
   reading?: boolean;
 };
 
@@ -78,7 +78,7 @@ const image = ogImage ?? ogImageUrl();
           <link rel="preload" href={manropeBold} as="font" type="font/woff2" crossorigin />
           <link rel="preload" href={manropeExt} as="font" type="font/woff2" crossorigin />
           <link rel="preload" href={manropeExtBold} as="font" type="font/woff2" crossorigin />
-          <link rel="preload" href={syneLatin} as="font" type="font/woff2" crossorigin />
+          <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
         </>
       )
     }
@@ -89,7 +89,7 @@ const image = ogImage ?? ogImageUrl();
       </style>
     </noscript>
 
-    <meta name="theme-color" content="#0C0B0A" />
+    <meta name="theme-color" content="#FAF8F3" />
   </head>
   <body class:list={["min-h-screen", reading && "is-reading"]}>
     <SiteHeader />

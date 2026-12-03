@@ -1,13 +1,14 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import Section from "@/components/primitives/Section.astro";
-import Eyebrow from "@/components/primitives/Eyebrow.astro";
-import Rule from "@/components/primitives/Rule.astro";
-import Invite from "@/components/home/Invite.astro";
-import Photo from "@/components/media/Photo.astro";
-import { BIO_NOTE } from "@/data/praise";
+import Img from "@/components/site/Img.astro";
+import CtaBand from "@/components/site/CtaBand.astro";
+import { personJsonLd } from "@/lib/structured-data";
 import { CTA_BOOK_HREF, ENYA_URL, PAGE_DESCRIPTIONS, PAGE_TITLES } from "@/lib/constants";
 
+/* Track-record numbers follow the approved bio (memory: canonical short bio,
+   Sept 14 2026): a decade at Rokk3r, 40+ portfolio companies, 30,000+ 10xU
+   learners. No "100 innovation projects". Check deck and one-pager when any
+   of these change. */
 const chapters = [
   {
     title: "Mathematics",
@@ -19,7 +20,7 @@ const chapters = [
   },
   {
     title: "Company building",
-    body: "At Rokk3r those years were more than 100 innovation projects across the US and Latin America, more than 50 startups he helped co-found, and 10xU, the education platform for founders and executives.",
+    body: "A decade as Managing Partner of Rokk3r, the Miami venture builder, with more than 40 portfolio companies. There he created 10xU, its education platform for founders, with more than 30,000 learners in the region.",
   },
   {
     title: "Emerging tech",
@@ -27,79 +28,71 @@ const chapters = [
   },
   {
     title: "Now",
-    body: "He has designed and led accelerator programs across Latin America and the US. He mentors at Techstars and the Founder Institute. He is writing The AI-Native Company in public. Based in Miami.",
+    body: "He has designed and led accelerator programs across Latin America and the US, and mentors at Techstars and the Founder Institute. He runs ENYA Ventures and writes The AI-Native Company in public. Based in Miami.",
   },
 ];
 ---
 
-<SiteLayout
-  title={PAGE_TITLES.about}
-  description={PAGE_DESCRIPTIONS.about}
-  path="/about"
->
-  <Section id="bio">
-    <div class="grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20">
-      <div>
-        <figure class="room-portrait lg:sticky lg:top-28">
-          <Photo
-            name="portrait"
-            alt="Lorenzo de Leo"
-            width="1240"
-            height="1860"
-            sizes="(min-width: 1024px) 28rem, 100vw"
+<SiteLayout title={PAGE_TITLES.about} description={PAGE_DESCRIPTIONS.about} path="/about" jsonLd={personJsonLd()}>
+  <section class="lv-section" style="padding-top: clamp(2rem, 5vw, 4rem);">
+    <div class="lv-wrap lv-grid">
+      <div class="lv-about__photo">
+        <figure class="lv-photo">
+          <Img
+            name="lv-portrait"
+            alt="Lorenzo de Leo, arms crossed, smiling, in a bright office."
+            width={1200}
+            height={1500}
             widths={[480, 800, 1200]}
+            sizes="(min-width: 900px) 36vw, 100vw"
             priority
           />
         </figure>
       </div>
-      <div>
-        <div data-reveal>
-          <Eyebrow>About</Eyebrow>
-          <h1 class="text-d2 mt-6" style="color: var(--color-ink);">
-            Lorenzo de Leo
-          </h1>
-        </div>
-        <p class="lede mt-8" data-reveal style="--reveal-i: 1;">
-          Lorenzo de Leo started in pure mathematics, with a PhD from Universidad Complutense de Madrid, then spent nine years at Rokk3r, the Miami venture builder, where he created 10xU, its education platform for founders, and later designed and led accelerator programs across Latin America and the US.
-          He is Managing Director of
-          <a href={ENYA_URL} target="_blank" rel="noopener noreferrer" class="enya-mark">ENYA Ventures</a>,
-          a pre-seed fund for Spanish-speaking Latin America he is building.
-          He runs it as its only human. AI agents make that possible.
-          He is writing <a href={CTA_BOOK_HREF} class="enya-mark">The AI-Native Company</a>, a living book, in public.
-          He speaks in English, Spanish, and Italian.
-        </p>
 
-        <div class="path-list mt-14">
+      <div class="lv-about__copy lv-stack">
+        <p class="lv-eyebrow">About</p>
+        <h1 class="lv-h1">Lorenzo de Leo</h1>
+        <div class="lv-prose lv-stack">
+          <p class="lv-lede">
+            Lorenzo de Leo is Managing Director of <a href={ENYA_URL} target="_blank" rel="noopener noreferrer">ENYA Ventures</a>, a pre-seed fund in Miami that invests in AI-native founders in Spanish-speaking Latin America.
+          </p>
+          <p class="lv-body">
+            He started in pure mathematics, with a PhD from Universidad Complutense de Madrid. He then spent a decade as Managing Partner of Rokk3r, a venture builder with more than 40 portfolio companies, where he created 10xU, its education platform for founders, with more than 30,000 learners in the region. Since then he has designed and led accelerator programs across Latin America and the US.
+          </p>
+          <p class="lv-body">
+            He runs ENYA Ventures as its only human, with AI agents that make it possible for one person to run a full fund.
+          </p>
+          <p class="lv-body">
+            He is writing <a href={CTA_BOOK_HREF}>The AI-Native Company</a>, a living book, in public. He speaks in English, Spanish and Italian.
+          </p>
+        </div>
+
+        <ol class="lv-path" style="margin-top: 2.5rem;">
           {
-            chapters.map((chapter, i) => (
-              <article class="path" data-reveal style={`--reveal-i: ${i % 3};`}>
-                <Rule class="mb-5" />
+            chapters.map((chapter) => (
+              <li>
                 <h2>{chapter.title}</h2>
-                <p class="mt-3 text-lg leading-relaxed" style="color: var(--color-muted-strong);">
-                  {chapter.body}
-                </p>
-              </article>
+                <p>{chapter.body}</p>
+              </li>
             ))
           }
-        </div>
+        </ol>
+
+        <figure class="lv-photo" style="margin-top: 2.5rem; max-width: 26rem;">
+          <Img
+            name="lv-agora"
+            alt="Lorenzo de Leo seated on a stool with a microphone, talking with his hands, at a fireside session at Visa."
+            width={1200}
+            height={1500}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 900px) 26rem, 100vw"
+          />
+          <figcaption>Fireside, Agora at Visa, 2023.</figcaption>
+        </figure>
       </div>
     </div>
+  </section>
 
-    <figure class="room-still" data-reveal>
-      <Photo
-        name="volcano-gesture"
-        alt="Lorenzo de Leo speaking alone on the Volcano Innovation Summit stage, one hand raised."
-        width="1616"
-        height="1080"
-        sizes="(min-width: 1024px) 72rem, 100vw"
-        widths={[480, 800, 1200, 1600]}
-      />
-    </figure>
-
-    <blockquote class="bio-note" data-reveal>
-      <p>{BIO_NOTE.quote}</p>
-      <footer>{BIO_NOTE.attribution}</footer>
-    </blockquote>
-  </Section>
-  <Invite />
+  <CtaBand />
 </SiteLayout>

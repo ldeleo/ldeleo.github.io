@@ -1,4 +1,4 @@
-/* Long-form paper. The rest of the site stays the dark room. */
+/* Long-form paper. Same palette as the rest of the site. */
 body.is-reading {
   --read-bg: #faf8f3;
   --read-ink: #1a1916;
@@ -10,18 +10,8 @@ body.is-reading {
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  body.is-reading {
-    --read-bg: #141311;
-    --read-ink: #f4f0e6;
-    --read-muted: #d4cec3;
-    --read-line: rgba(244, 240, 230, 0.22);
-    --read-card: #1c1a17;
-    --read-accent: #e08a55;
-    --read-accent-soft: rgba(224, 138, 85, 0.16);
-    color-scheme: dark;
-  }
-}
+/* One light theme across the site (Dec 2 review, D2/U4). The book no longer
+   switches to dark with the operating system. */
 
 body.is-reading main {
   background: var(--read-bg);
@@ -38,8 +28,8 @@ body.is-reading :focus-visible {
 }
 
 body.is-reading .enya-header {
-  background: rgba(12, 11, 10, 0.96);
-  border-bottom-color: rgba(244, 240, 230, 0.14);
+  background: rgba(250, 248, 243, 0.94);
+  border-bottom-color: var(--color-rule);
 }
 
 .topic-shell {

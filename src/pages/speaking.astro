@@ -1,15 +1,231 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import Talks from "@/components/home/Talks.astro";
-import Praise from "@/components/home/Praise.astro";
-import Stages from "@/components/home/Stages.astro";
-import Invite from "@/components/home/Invite.astro";
-import { PAGE_DESCRIPTIONS, PAGE_TITLES } from "@/lib/constants";
+import Img from "@/components/site/Img.astro";
+import Quote from "@/components/site/Quote.astro";
+import StagesList from "@/components/site/StagesList.astro";
+import CtaBand from "@/components/site/CtaBand.astro";
+import { EARLIER_STAGES, TALKS } from "@/data/content";
+import { praiseById } from "@/data/praise";
+import { eventsJsonLd } from "@/lib/structured-data";
+import { publicUrl } from "@/lib/public-url";
+import { CTA_FULL, CTA_HREF, PAGE_DESCRIPTIONS, PAGE_TITLES, SPEAKING_EMAIL } from "@/lib/constants";
+
+const featured = praiseById("volcano");
+const withLogos = [
+  { item: praiseById("davivienda"), logo: { src: "/images/logos/davivienda.webp", alt: "Banco Davivienda", wide: true } },
+  { item: praiseById("btg-pactual"), logo: { src: "/images/logos/btg.svg", alt: "BTG Pactual" } },
+  { item: praiseById("eduardo-hernandez"), logo: { src: "/images/logos/mxtw.svg", alt: "Mexico Tech Week", wide: true } },
+];
+const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
 ---
 
-<SiteLayout title={PAGE_TITLES.speaking} description={PAGE_DESCRIPTIONS.speaking} path="/speaking">
-  <Talks level="h1" />
-  <Praise />
-  <Stages />
-  <Invite />
+<SiteLayout
+  title={PAGE_TITLES.speaking}
+  description={PAGE_DESCRIPTIONS.speaking}
+  path="/speaking"
+  jsonLd={eventsJsonLd()}
+>
+  <!-- What changes in the room, and how I teach -->
+  <section class="lv-section" style="padding-top: clamp(2rem, 5vw, 4rem);">
+    <div class="lv-wrap lv-grid">
+      <div class="lv-session__main lv-stack" style="align-self: center;">
+        <p class="lv-eyebrow">Speaking</p>
+        <h1 class="lv-h1">Rooms come in thinking about tools. <em>They leave thinking about the company.</em></h1>
+        <p class="lv-lede">
+          I teach from my own work: the fund I run as its only human, and the book I write in public. I show what runs, what broke and what I'd do differently, in plain language.
+        </p>
+        <p class="lv-body">
+          Before ENYA Ventures I spent a decade at Rokk3r, where I created 10xU, its education platform for founders, with more than 30,000 learners in the region.
+        </p>
+        <div class="lv-actions" style="margin-top: 2rem;">
+          <a class="lv-btn" href={CTA_HREF}>{CTA_FULL}</a>
+          <a class="lv-link" href="#sessions">See the three sessions</a>
+        </div>
+      </div>
+      <figure class="lv-photo lv-session__side lv-intro-photo">
+        <Img
+          name="lv-closeup"
+          alt="Lorenzo de Leo mid-sentence, holding a microphone and gesturing with one hand."
+          width={1600}
+          height={1067}
+          widths={[800, 1200, 1600]}
+          sizes="(min-width: 900px) 40vw, 100vw"
+          priority
+        />
+      </figure>
+    </div>
+  </section>
+
+  <!-- Sessions -->
+  <section id="sessions" class="lv-section lv-section--tint" aria-labelledby="sessions-title">
+    <div class="lv-wrap">
+      <p class="lv-eyebrow">Sessions</p>
+      <h2 id="sessions-title" class="lv-h2 lv-mt-4">Pick the version for your room.</h2>
+
+      <div class="lv-mt-12">
+        {
+          TALKS.map((talk) => (
+            <article class="lv-session lv-grid" id={talk.id}>
+              <div class="lv-session__main lv-stack">
+                <p class="lv-meta">{talk.index} · {talk.format}</p>
+                <h3 class="lv-h2" style="font-size: var(--text-d3);">{talk.title}</h3>
+                <ul class="lv-session__facts" aria-label="Session details">
+                  <li>{talk.length}</li>
+                  <li>{talk.delivery}</li>
+                  <li>{talk.languages}</li>
+                </ul>
+                <p class="lv-body"><strong style="color: var(--color-ink);">For {talk.audience}.</strong> {talk.idea}</p>
+                {talk.extra && <p class="lv-small">{talk.extra}</p>}
+              </div>
+              <div class="lv-session__side lv-stack">
+                <figure class="lv-session__sketch">
+                  <img
+                    src={publicUrl(talk.sketch.src)}
+                    alt={talk.sketch.alt}
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <p class="lv-eyebrow">The room leaves with</p>
+                <ul class="lv-leaves">
+                  {talk.takeaways.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms, in pictures -->
+  <section class="lv-section lv-section--tight" aria-label="Photos from past sessions">
+    <div class="lv-wrap lv-grid">
+      <figure class="lv-photo" style="grid-column: 1 / -1;" data-span="7">
+        <Img
+          name="lv-room"
+          alt="Lorenzo de Leo speaking to a full room of founders seated in rows, in a bright converted warehouse."
+          width={1600}
+          height={1066}
+          widths={[800, 1200, 1600]}
+          sizes="(min-width: 900px) 56vw, 100vw"
+        />
+        <figcaption>Startupyer, Medellín, 2023.</figcaption>
+      </figure>
+      <figure class="lv-photo" style="grid-column: 1 / -1;" data-span="5">
+        <Img
+          name="lv-panel"
+          alt="Lorenzo de Leo speaking on a four-person panel on the Volcano Innovation Summit stage."
+          width={1600}
+          height={1067}
+          widths={[800, 1200, 1600]}
+          sizes="(min-width: 900px) 40vw, 100vw"
+        />
+        <figcaption>Panel, Volcano Innovation Summit, 2025.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Logistics -->
+  <section class="lv-section lv-section--tint" aria-labelledby="logistics-title">
+    <div class="lv-wrap lv-grid">
+      <div class="lv-session__main">
+        <p class="lv-eyebrow">For organizers</p>
+        <h2 id="logistics-title" class="lv-h2 lv-mt-4">The practical part.</h2>
+        <dl class="lv-facts lv-mt-8">
+          <div><dt>Based in</dt><dd>Miami</dd></div>
+          <div><dt>Travels to</dt><dd>Latin America, the US and Europe</dd></div>
+          <div><dt>Languages</dt><dd>English, Spanish and Italian</dd></div>
+          <div><dt>Formats</dt><dd>Keynote, hands-on workshop, fireside or panel</dd></div>
+          <div><dt>Delivery</dt><dd>In person. The keynote and the fireside also work virtually.</dd></div>
+          <div><dt>Speaker kit</dt><dd>Bios, headshots and session descriptions, on request.</dd></div>
+        </dl>
+      </div>
+      <div class="lv-session__side" style="align-self: end;">
+        <p class="lv-body">Tell me the date, the audience and what you want the room to leave with. I'll suggest the session that fits.</p>
+        <div class="lv-actions lv-mt-6">
+          <a class="lv-btn" href={CTA_HREF}>{CTA_FULL}</a>
+        </div>
+        <p class="lv-small lv-mt-4">Or write to <a class="lv-inline" href={`mailto:${SPEAKING_EMAIL}`}>{SPEAKING_EMAIL}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- From the room -->
+  <section class="lv-section" aria-labelledby="praise-title">
+    <div class="lv-wrap">
+      <p class="lv-eyebrow">From the hosts</p>
+      <h2 id="praise-title" class="lv-h2 lv-mt-4">In their words.</h2>
+      <div class="lv-grid lv-mt-10">
+        <div style="grid-column: 1 / -1; max-width: 52rem;">
+          <Quote item={featured} variant="feature" logo={{ src: "/images/logos/volcano.webp", alt: "Volcano Summit", wide: true }} />
+        </div>
+      </div>
+      <div class="lv-quotes lv-quotes--3 lv-mt-12">
+        {withLogos.map(({ item, logo }) => <Quote item={item} variant="card" logo={logo} />)}
+      </div>
+      <div class="lv-quotes lv-quotes--2 lv-mt-6">
+        {plain.map((item) => <Quote item={item} variant="card" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stages -->
+  <section id="stages" class="lv-section lv-section--tint" aria-labelledby="stages-title">
+    <div class="lv-wrap lv-grid">
+      <div class="lv-session__main">
+        <p class="lv-eyebrow">Stages</p>
+        <h2 id="stages-title" class="lv-h2 lv-mt-4">Recent and upcoming.</h2>
+        <div class="lv-mt-8">
+          <StagesList links />
+        </div>
+      </div>
+    </div>
+    <div class="lv-wrap lv-mt-16">
+      <h3 class="lv-h3">Earlier stages, over the years</h3>
+      <p class="lv-small lv-mt-2">Before the AI-native work: talks on innovation, venture building and emerging technology.</p>
+      <ul class="lv-logos lv-mt-6">
+        {
+          EARLIER_STAGES.map((logo) => (
+            <li>
+              <img
+                src={publicUrl(logo.src)}
+                alt={logo.name}
+                style={`--logo-scale:${logo.scale}`}
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
 </SiteLayout>
+
+<style>
+  .lv-intro-photo :global(img) {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 58% 45%;
+  }
+  @media (min-width: 900px) {
+    .lv-intro-photo {
+      grid-column: 8 / -1 !important;
+      align-self: center;
+    }
+  }
+  @media (min-width: 900px) {
+    figure[data-span="7"] {
+      grid-column: 1 / span 7 !important;
+    }
+    figure[data-span="5"] {
+      grid-column: 8 / -1 !important;
+      align-self: end;
+    }
+  }
+</style>

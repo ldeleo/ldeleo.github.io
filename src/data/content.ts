@@ -60,6 +60,17 @@ export type Talk = {
   /** Optional proof line, not an agenda. */
   note?: string;
   links?: TalkLink[];
+  /** One line for the home card. */
+  short: string;
+  /** Typical length, from 2026 deliveries. Confirm before launch. */
+  length: string;
+  /** In person, virtual, or both. */
+  delivery: string;
+  languages: string;
+  /** Hand-drawn sketch from the book, same style as the chapters. */
+  sketch: { src: string; alt: string };
+  /** Optional extra line under the session. */
+  extra?: string;
 };
 
 export const TALKS: Talk[] = [
@@ -69,6 +80,14 @@ export const TALKS: Talk[] = [
     format: "Keynote",
     title: "Don't rebuild your org chart with agents",
     audience: "C-level teams and family businesses",
+    short: "Most companies add AI to the structure they already have. This keynote is about the redesign.",
+    length: "30 to 60 minutes",
+    delivery: "In person or virtual",
+    languages: "English, Spanish or Italian",
+    sketch: {
+      src: "/images/book/technology/broken-telephone.webp",
+      alt: "Hand-drawn org chart with a small robot in every seat, passing a message down the line by tin-can telephone.",
+    },
     idea: "Most companies are adding AI to the structure they already have, and getting an upgrade. This keynote is about the redesign: what a company looks like when it's drawn around AI from the start, and what that means for leaders who can't start from zero.",
     takeaways: [
       "The difference between adding AI and being AI‑native, and why one assistant per seat is the old org chart again.",
@@ -82,7 +101,16 @@ export const TALKS: Talk[] = [
     format: "Workshop",
     title: "AI-Native Startups: From AI That Answers to AI That Works",
     audience: "founders, operators, and investors",
-    idea: "I open the hood on ENYA Ventures and show, on my own work, how agents already do the work. They prep me for a meeting, research a company, and keep the memory of the relationship. What works, what doesn't yet, and what it takes to set something like it up. No technical background needed.",
+    idea: "I open the hood on ENYA Ventures and walk the room through how I got here: from automations that switch like railway tracks, to agents that decide, to one second brain that every agent reads and writes. I've moved it between platforms without losing anything, because the asset is the brain, not the agents. What works, what doesn't yet, and what it takes to set something like it up. No technical background needed.",
+    short: "I open the hood on the fund I run as its only human, and show what it takes to set something like it up.",
+    length: "90 minutes, hands-on",
+    delivery: "In person",
+    languages: "English or Spanish",
+    sketch: {
+      src: "/images/book/technology/agent-anatomy.webp",
+      alt: "Hand-drawn robot with a brain behind a glass head, a cabinet of files in its belly and a telephone in one hand: a brain, a memory and tools.",
+    },
+    extra: "Also available as an in-company workshop.",
     takeaways: [
       "How to build a shared memory that every agent works from, so the knowledge becomes the asset rather than any single tool.",
       "Why to design agents by objective rather than by job title, and when one agent is better than many.",
@@ -95,6 +123,14 @@ export const TALKS: Talk[] = [
     format: "Fireside or panel",
     title: "Fertile ground: AI‑native companies from Latin America",
     audience: "investors, LPs, corporate venture, and ecosystem builders",
+    short: "Why building cheap favors the founders constrained markets have trained, and what that makes possible.",
+    length: "30 to 45 minutes",
+    delivery: "In person or virtual",
+    languages: "English or Spanish",
+    sketch: {
+      src: "/images/book/car-still-being-built.webp",
+      alt: "Hand-drawn small car driving forward while its doors and wheels are still being attached.",
+    },
     idea: "AI‑native company-building rewards what constrained markets train founders to do: learn fast, spend little, and don't mistake motion for progress. This conversation is about why that makes Latin America fertile ground, and what kinds of companies it makes possible when building gets cheap.",
     takeaways: [
       "Why constrained markets may favor AI‑native founders more than capital-rich ones do.",
@@ -104,33 +140,75 @@ export const TALKS: Talk[] = [
   },
 ];
 
-/** Official marks, most recognized first. Intrinsic size keeps the strip from shifting. */
-export const STAGES = [
-  { name: "SXSW", src: "/images/logos/sxsw.svg", width: 268, height: 62 },
-  { name: "London Business School", src: "/images/logos/lbs.svg", width: 512, height: 446, scale: 2 },
-  { name: "Visa", src: "/images/logos/visa.svg", width: 1000, height: 325 },
-  { name: "Forbes México", src: "/images/logos/forbes-mx.svg", width: 512, height: 154 },
-  { name: "YPO", src: "/images/logos/ypo.webp", width: 299, height: 114 },
-  { name: "BTG Pactual", src: "/images/logos/btg.svg", width: 398, height: 158 },
-  { name: "Banco Davivienda", src: "/images/logos/davivienda.webp", width: 494, height: 42 },
-  { name: "Florida International University", src: "/images/logos/fiu.webp", width: 344, height: 160, scale: 1.12 },
-  { name: "University of Florida", src: "/images/logos/uf.svg", width: 264, height: 50 },
-  { name: "FGV", src: "/images/logos/fgv.webp", width: 893, height: 160 },
-  { name: "Startup Grind", src: "/images/logos/startup-grind.webp", width: 1080, height: 180 },
-  { name: "Mexico Tech Week", src: "/images/logos/mxtw.svg", width: 160, height: 11 },
-  { name: "ISDI", src: "/images/logos/isdi.webp", width: 155, height: 128, scale: 1.55 },
-  { name: "Volcano Summit", src: "/images/logos/volcano.webp", width: 677, height: 96 },
-  { name: "CAAAREM", src: "/images/logos/caaarem.webp", width: 271, height: 160, scale: 1.28 },
-  { name: "OpenExO", src: "/images/logos/openexo.webp", width: 623, height: 121 },
-  { name: "ASEA", src: "/images/logos/asea.webp", width: 333, height: 96 },
-  { name: "LIDE", src: "/images/logos/lide.webp", width: 332, height: 128 },
-  { name: "Geneva Business School", src: "/images/logos/geneva.svg", width: 538, height: 147 },
-  { name: "Uniandinos", src: "/images/logos/uniandinos.svg", width: 193, height: 45 },
-  { name: "Cámara de Comercio de Cali", src: "/images/logos/cali.svg", width: 100, height: 28 },
-  { name: "TradeHub Summit", src: "/images/logos/tradehub.svg", width: 183, height: 53 },
-  { name: "D3 Bahamas", src: "/images/logos/d3.svg", width: 322, height: 50 },
-  { name: "EspacioTec", src: "/images/logos/espaciotec.webp", width: 763, height: 96 },
+/**
+ * Dated stages, newest first. Upcoming dates are public (Luma pages live).
+ * Recent = 2026, the AI-native talks. Keep it honest: month, host, city.
+ */
+export type DatedStage = {
+  date: string;
+  /** ISO date for <time> and Event structured data. */
+  iso: string;
+  host: string;
+  place: string;
+  upcoming?: boolean;
+  url?: string;
+  /** Session title, for public upcoming dates only. */
+  session?: string;
+};
+
+export const DATED_STAGES: DatedStage[] = [
+  {
+    date: "Feb 2027",
+    iso: "2027-02-24",
+    host: "Venture Week Miami",
+    place: "Miami",
+    upcoming: true,
+    url: "https://luma.com/62jtm2ad",
+    session: "AI-Native Startups: From AI That Answers to AI That Works",
+  },
+  {
+    date: "Jan 2027",
+    iso: "2027-01-27",
+    host: "Venture Summit Miami",
+    place: "Miami",
+    upcoming: true,
+    url: "https://luma.com/d7vjc7c7",
+    session: "AI-Native Startups: From AI That Answers to AI That Works",
+  },
+  { date: "Nov 2026", iso: "2026-11-26", host: "Grupo Bepensa", place: "Mexico, virtual" },
+  { date: "Oct 2026", iso: "2026-10-29", host: "Mexico Tech Week, at ISDI", place: "Mexico City" },
+  { date: "Oct 2026", iso: "2026-10-27", host: "BTG Pactual, Gran Foro", place: "Bogotá" },
+  { date: "Oct 2026", iso: "2026-10-26", host: "Uniandinos", place: "Bogotá" },
+  { date: "Sep 2026", iso: "2026-09-22", host: "Banco Davivienda", place: "San Salvador and Tegucigalpa" },
+  { date: "Sep 2026", iso: "2026-09-07", host: "Volcano Innovation Summit", place: "Antigua Guatemala" },
+];
+
+/**
+ * Earlier stages, over the years: innovation, venture building and emerging
+ * tech, before the AI-native work. Never describe these as AI-native talks.
+ * Up to 12, one color, sized by visual weight.
+ */
+export const EARLIER_STAGES = [
+  { name: "SXSW", src: "/images/logos/sxsw.svg", scale: 0.9 },
+  { name: "London Business School", src: "/images/logos/lbs.svg", scale: 1.6 },
+  { name: "Visa", src: "/images/logos/visa.svg", scale: 0.85 },
+  { name: "Forbes México", src: "/images/logos/forbes-mx.svg", scale: 0.95 },
+  { name: "YPO", src: "/images/logos/ypo.webp", scale: 1 },
+  { name: "FGV", src: "/images/logos/fgv.webp", scale: 0.9 },
+  { name: "Geneva Business School", src: "/images/logos/geneva.svg", scale: 1.1 },
+  { name: "Florida International University", src: "/images/logos/fiu.webp", scale: 1.25 },
+  { name: "University of Florida", src: "/images/logos/uf.svg", scale: 0.75 },
+  { name: "Startup Grind", src: "/images/logos/startup-grind.webp", scale: 0.85 },
+  { name: "OpenExO", src: "/images/logos/openexo.webp", scale: 0.85 },
+  { name: "TradeHub Summit", src: "/images/logos/tradehub.svg", scale: 1 },
 ] as const;
+
+/** Home: three short claims beside the loop. Sharp, not the book. */
+export const CLAIMS = [
+  "One assistant per seat is the old org chart with a new tool.",
+  "The number to watch isn't headcount. It's what each person achieves with AI.",
+  "AI amplifies what each person brings. It doesn't fill the gaps a team has.",
+];
 
 export type Essay = {
   href: string;

@@ -1,30 +1,147 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import Hero from "@/components/home/Hero.astro";
-import Who from "@/components/home/Who.astro";
-import Band from "@/components/home/Band.astro";
-import Thesis from "@/components/home/Thesis.astro";
-import Invite from "@/components/home/Invite.astro";
-import Photo from "@/components/media/Photo.astro";
-import { PAGE_DESCRIPTIONS, PAGE_TITLES } from "@/lib/constants";
+import Img from "@/components/site/Img.astro";
+import Quote from "@/components/site/Quote.astro";
+import StagesList from "@/components/site/StagesList.astro";
+import CtaBand from "@/components/site/CtaBand.astro";
+import { peopleDiagramHtml } from "@/lib/diagrams.mjs";
+import { publicUrl } from "@/lib/public-url";
+import { CLAIMS, TALKS } from "@/data/content";
+import { praiseById } from "@/data/praise";
+import { personJsonLd } from "@/lib/structured-data";
+import {
+  CTA_BOOK_HREF,
+  CTA_FULL,
+  CTA_HREF,
+  IDENTITY_FIRST,
+  PAGE_DESCRIPTIONS,
+  PAGE_TITLES,
+} from "@/lib/constants";
+
+const featured = praiseById("volcano");
+const more = ["davivienda", "btg-pactual", "eduardo-hernandez"].map(praiseById);
 ---
 
-<SiteLayout title={PAGE_TITLES.home} description={PAGE_DESCRIPTIONS.home} path="/">
-  <Hero />
-  <Who />
-  <Band wide>AI-native means one hybrid system where humans and agents work at the same level and humans own the judgment. My bet is that the advantage goes to whoever builds it first.</Band>
-  <Thesis />
-  <Band tone="quiet">When building gets cheap, judgment is the company.</Band>
-  <figure class="room-bleed">
-    <Photo
-      name="volcano-gesture"
-      alt="Lorenzo de Leo speaking alone on the Volcano Innovation Summit stage."
-      width="1616"
-      height="1080"
-      sizes="100vw"
-      widths={[480, 800, 1200, 1600]}
-    />
-    <figcaption>Volcano Innovation Summit, 2026 · Photo: Volcano Summit</figcaption>
-  </figure>
-  <Invite />
+<SiteLayout
+  title={PAGE_TITLES.home}
+  description={PAGE_DESCRIPTIONS.home}
+  path="/"
+  jsonLd={personJsonLd()}
+>
+  <!-- Hero: face first on a phone, headline on paper beside the photo on a desktop -->
+  <section class="lv-hero">
+    <div class="lv-wrap lv-grid">
+      <figure class="lv-hero__media">
+        <picture>
+          <source
+            media="(max-width: 899px)"
+            srcset={`${publicUrl("/images/room/lv-hero-phone-480.jpg")} 480w, ${publicUrl("/images/room/lv-hero-phone-720.jpg")} 720w`}
+            sizes="100vw"
+          />
+          <Img
+            name="lv-hero"
+            alt="Lorenzo de Leo speaking on the main stage of the Volcano Innovation Summit, with his name on the screen behind him."
+            width={864}
+            height={1080}
+            widths={[480, 864]}
+            sizes="(min-width: 900px) 34vw, 100vw"
+            priority
+          />
+        </picture>
+        <figcaption class="lv-credit">Volcano Innovation Summit, Antigua Guatemala, 2026. Photo: Volcano Summit.</figcaption>
+      </figure>
+
+      <div class="lv-hero__copy">
+        <p class="lv-eyebrow">Lorenzo de Leo · Speaker and author</p>
+        <h1 class="lv-h1">
+          Adding AI to your company is an upgrade. <em>Being AI‑native is a redesign.</em>
+        </h1>
+        <p class="lv-lede">{IDENTITY_FIRST}</p>
+        <div class="lv-actions">
+          <a class="lv-btn" href={CTA_HREF}>{CTA_FULL}</a>
+          <a class="lv-link" href={CTA_BOOK_HREF}>Read the book</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof, straight under the hero -->
+  <section class="lv-section lv-section--tint" aria-labelledby="proof-title">
+    <div class="lv-wrap lv-grid">
+      <div class="lv-proof__stages">
+        <h2 id="proof-title" class="lv-eyebrow">Recent and upcoming stages</h2>
+        <div class="lv-mt-5">
+          <StagesList limit={7} />
+        </div>
+        <p class="lv-mt-5"><a class="lv-link" href="/speaking#stages">All stages</a></p>
+      </div>
+      <div class="lv-proof__quote">
+        <Quote item={featured} variant="feature" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Three sessions -->
+  <section class="lv-section" aria-labelledby="sessions-title">
+    <div class="lv-wrap">
+      <p class="lv-eyebrow">Speaking</p>
+      <h2 id="sessions-title" class="lv-h2 lv-mt-4">One idea. Three ways into the room.</h2>
+      <div class="lv-cards lv-mt-10">
+        {
+          TALKS.map((talk) => (
+            <a class="lv-card" href={`/speaking#${talk.id}`}>
+              <div class="lv-card__sketch">
+                <img src={publicUrl(talk.sketch.src)} alt="" loading="lazy" decoding="async" />
+              </div>
+              <p class="lv-meta">{talk.format} · {talk.length}</p>
+              <h3 class="lv-h3">{talk.title}</h3>
+              <p class="lv-card__line">{talk.short}</p>
+              <span class="lv-card__more">See the session &rarr;</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- The idea, in one drawing and three lines -->
+  <section class="lv-section lv-section--tint" aria-labelledby="idea-title">
+    <div class="lv-wrap lv-grid">
+      <div class="lv-idea__copy">
+        <p class="lv-eyebrow">The idea</p>
+        <h2 id="idea-title" class="lv-h2 lv-mt-4">
+          When building gets cheap, <em>judgment is the company.</em>
+        </h2>
+        <p class="lv-lede lv-mt-5">
+          I don't think AI will replace people; I think it will enhance them. When agents execute, a person's value moves to deciding what should exist and catching what the agents miss.
+        </p>
+        <ol class="lv-claims lv-mt-8">
+          {CLAIMS.map((claim) => <li>{claim}</li>)}
+        </ol>
+        <aside class="lv-story lv-mt-8" aria-label="The mistake">
+          <p><strong>The mistake I made first.</strong> When agents you could run on an ordinary computer arrived at the start of 2026, I built a CMO agent, a CFO agent and an analyst agent, and recreated my org chart with an agent in every seat.</p>
+          <p>It didn't work. I was using a new tool to rebuild an old model.</p>
+        </aside>
+        <div class="lv-actions lv-mt-8">
+          <a class="lv-link" href={CTA_BOOK_HREF}>Read the book</a>
+        </div>
+      </div>
+      <figure class="lv-idea__drawing">
+        <Fragment set:html={peopleDiagramHtml()} />
+      </figure>
+    </div>
+  </section>
+
+  <!-- More from the room -->
+  <section class="lv-section" aria-labelledby="room-title">
+    <div class="lv-wrap">
+      <p class="lv-eyebrow">From the hosts</p>
+      <h2 id="room-title" class="lv-h2 lv-mt-4">What rooms say afterward.</h2>
+      <div class="lv-quotes lv-quotes--3 lv-mt-10">
+        {more.map((item) => <Quote item={item} variant="card" />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
 </SiteLayout>

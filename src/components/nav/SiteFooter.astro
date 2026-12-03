@@ -4,7 +4,7 @@ import Wordmark from "@/components/brand/Wordmark.astro";
 import Rule from "@/components/primitives/Rule.astro";
 import CtaSecondary from "@/components/primitives/CtaSecondary.astro";
 import {
-  NAV_LINKS,
+  FOOTER_LINKS,
   FOOTER_TAGLINE,
   LINKEDIN_URL,
   X_URL,
@@ -17,7 +17,7 @@ const year = new Date().getFullYear();
 
 <footer
   class="border-t"
-  style="border-color: var(--color-rule); background: color-mix(in srgb, var(--color-paper-deep) 45%, var(--color-paper));"
+  style="border-color: var(--color-rule); background: var(--color-paper);"
 >
   <Container as="div" class="py-14 md:py-20">
     <!-- Row 1: wordmark + tagline -->
@@ -25,9 +25,12 @@ const year = new Date().getFullYear();
       <Wordmark variant="footer" responsiveShort={false} />
       <p
         class="mt-6 text-base leading-relaxed md:text-lg"
-        style="color: var(--color-muted);"
+        style="color: var(--color-muted-strong); max-width: 46rem;"
       >
         {FOOTER_TAGLINE}
+      </p>
+      <p class="mt-3 text-base" style="color: var(--color-muted);">
+        Author of <a href="/ai-native" class="lv-inline">The AI-Native Company</a>, a living book written in public.
       </p>
     </div>
 
@@ -42,7 +45,7 @@ const year = new Date().getFullYear();
         style="color: var(--color-muted-strong);"
       >
         {
-          NAV_LINKS.map((item) => (
+          FOOTER_LINKS.map((item) => (
             <a
               href={item.href}
               class="transition-colors hover:text-[color:var(--color-electric-purple)]"
