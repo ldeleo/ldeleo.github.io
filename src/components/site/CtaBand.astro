@@ -7,18 +7,19 @@ type Props = {
 };
 
 const {
-  title = "Bring the redesign to your room.",
   line = "Tell me about the event and the audience. I'll suggest the session that fits.",
 } = Astro.props;
 ---
 
-<section class="lv-cta">
-  <div class="lv-wrap">
-    <h2 class="lv-h2">{title}</h2>
-    <p class="lv-lede lv-mt-4">{line}</p>
-    <div class="lv-actions">
-      <a class="lv-btn" href={CTA_HREF}>{CTA_FULL}</a>
-      <span class="lv-small">Based in Miami. English, Spanish and Italian.</span>
+<section class="ld-cta">
+  <div class="ld-wrap">
+    <h2 class="ld-display">
+      Bring the <span class="ld-pen ld-pen--under">redesign<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M4 15 C 70 7, 160 5, 296 9 M 40 20 C 120 15, 210 14, 276 17" /></svg></span> to your room.
+    </h2>
+    <p>{line}</p>
+    <div class="ld-actions">
+      <a class="ld-btn ld-btn--ink ld-btn--lg" href={CTA_HREF}>{CTA_FULL}</a>
+      <small>Based in Miami. English, Spanish and Italian.</small>
     </div>
   </div>
 </section>

@@ -29,6 +29,8 @@ const shareText = `${entry.data.title} — ${entry.data.author}`;
 const { prev, next } = bookNeighbors(entry.data.slug);
 const topicIndex = BOOK_TOPICS.findIndex((topic) => topic.href === path);
 const currentTopic = BOOK_TOPICS[topicIndex];
+const titleWords = entry.data.title.trim().split(/\s+/).length;
+const titleClass = titleWords <= 6 ? "ld-display ld-xl" : "ld-statement";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -69,11 +71,22 @@ const jsonLd = {
   jsonLd={jsonLd}
   reading
 >
+  <section class="ld-pagehead">
+    <div class="ld-wrap">
+      <p class="ld-label">{keepCompound(entry.data.book)}</p>
+      <h1 class={titleClass}>{keepCompound(entry.data.title)}</h1>
+      <p class="ld-pagehead__meta">
+        <span>{entry.data.version}</span>
+        <span>Updated {updated}</span>
+        <span>{minutes} min read</span>
+      </p>
+    </div>
+  </section>
   <div class="read-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <span></span>
   </div>
   <div class="topic-shell">
-    <div class="topic-layout">
+    <div class="topic-layout ld-reading">
       <nav class="topic-toc topic-toc-desktop" aria-label="On this page">
         <p class="topic-toc-label">On this page</p>
         <ol>

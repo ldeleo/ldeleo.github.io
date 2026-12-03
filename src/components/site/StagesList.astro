@@ -10,32 +10,26 @@ type Props = {
 
 const { limit, links = false } = Astro.props;
 const rows = typeof limit === "number" ? DATED_STAGES.slice(0, limit) : DATED_STAGES;
-const nextIso = [...DATED_STAGES].filter((s) => s.upcoming).sort((a, b) => a.iso.localeCompare(b.iso))[0]?.iso;
 ---
 
-<ol class="lv-stages">
+<ol class="ld-stages">
   {
     rows.map((stage) => (
-      <li class:list={[stage.iso === nextIso && "is-next"]}>
+      <li class:list={[stage.upcoming && "is-next"]}>
         <time datetime={stage.iso}>{stage.date}</time>
-        <div>
-          <span class="lv-stage-name">
-            {stage.host}
-            {stage.iso === nextIso && <span class="lv-tag">Next</span>}
-            {stage.upcoming && stage.iso !== nextIso && <span class="lv-tag" style="background: var(--color-muted);">Upcoming</span>}
-          </span>
-          <span class="lv-stage-place">
-            {stage.place}
-            {links && stage.url && (
-              <>
-                {" · "}
-                <a href={stage.url} target="_blank" rel="noopener noreferrer">
-                  Public session, RSVP
-                </a>
-              </>
-            )}
-          </span>
-        </div>
+        <strong>{stage.host}</strong>
+        <em>
+          {stage.place}
+          {links && stage.url && (
+            <>
+              {" · "}
+              <a href={stage.url} target="_blank" rel="noopener noreferrer">
+                Public session, RSVP
+              </a>
+            </>
+          )}
+        </em>
+        {stage.upcoming && <span class="ld-tag">Upcoming</span>}
       </li>
     ))
   }

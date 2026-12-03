@@ -1,12 +1,12 @@
 /* Long-form paper. Same palette as the rest of the site. */
 body.is-reading {
-  --read-bg: #faf8f3;
-  --read-ink: #1a1916;
-  --read-muted: #3f3a34;
-  --read-line: #e4ddd2;
-  --read-card: #fffdf8;
-  --read-accent: #8c3e16;
-  --read-accent-soft: #f4e7d8;
+  --read-bg: #ffffff;
+  --read-ink: #0b0b0c;
+  --read-muted: #6a6a6a;
+  --read-line: #dedede;
+  --read-card: #ffffff;
+  --read-accent: #ff5a47;
+  --read-accent-soft: #efefed;
   color-scheme: light;
 }
 
@@ -19,8 +19,8 @@ body.is-reading main {
 }
 
 body.is-reading ::selection {
-  background: #f0d3bc;
-  color: #1a1916;
+  background: #efefed;
+  color: #0b0b0c;
 }
 
 body.is-reading :focus-visible {
@@ -188,7 +188,7 @@ body.is-reading .enya-header {
 }
 
 .topic-prose a.cite {
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .topic-prose a:hover {
@@ -363,7 +363,7 @@ body.is-reading .enya-header {
   display: block;
   width: 0;
   height: 100%;
-  background: #c45c26;
+  background: #ff5a47;
 }
 
 .back-top {
@@ -378,8 +378,8 @@ body.is-reading .enya-header {
   min-height: 44px;
   padding: 0 0.85rem;
   border-radius: 999px;
-  background: #1a1916;
-  color: #faf8f3;
+  background: #0b0b0c;
+  color: #ffffff;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -603,7 +603,7 @@ body.is-reading .enya-header {
   margin: -1px;
   padding: 0;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
 }
@@ -816,7 +816,7 @@ body.is-reading .enya-header {
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip: rect(0, 0, 0, 0);
 }
 
 .topic-compare tbody,
@@ -875,7 +875,7 @@ body.is-reading .enya-header {
     width: 1px;
     height: 1px;
     overflow: hidden;
-    clip: rect(0 0 0 0);
+    clip: rect(0, 0, 0, 0);
   }
 
   .topic-prose tbody,
@@ -966,7 +966,7 @@ body.is-reading .enya-header {
   margin: -1px;
   padding: 0;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
 }
@@ -1121,8 +1121,8 @@ body.is-reading .enya-header {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  border-bottom: 1px solid #c45c26;
-  color: #f4f0e6;
+  border-bottom: 1px solid #ff5a47;
+  color: #ffffff;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -1203,5 +1203,100 @@ body.is-reading .enya-header {
     top: 5.5rem;
     align-self: start;
     margin-top: 0;
+  }
+}
+
+/* Design system v1.0: the book wears the reading column, not the old paper. */
+body.is-reading {
+  background: var(--ld-white);
+  font-family: var(--ld-font);
+}
+.topic-shell {
+  width: 100%;
+  max-width: none;
+  padding: var(--ld-section) 0;
+  background: var(--ld-white);
+  color: var(--ld-ink);
+}
+.topic-layout {
+  width: min(100% - (var(--ld-gutter) * 2), var(--ld-max));
+  margin-inline: auto;
+  font-size: var(--ld-size-reading);
+  line-height: var(--ld-leading-reading);
+}
+.book-landing .topic-prose > h1:first-child,
+.topic-prose > h1:first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.crumbs,
+.topic-kicker {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+.topic-prose {
+  max-width: var(--ld-measure);
+  font-size: var(--ld-size-reading);
+  line-height: var(--ld-leading-reading);
+}
+.topic-prose a,
+.topic-prose .cite {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.topic-prose h2 {
+  font-stretch: var(--ld-stretch-statement);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  border-top: var(--ld-rule-heavy) solid var(--ld-ink);
+  padding-top: 18px;
+}
+.topic-prose mark,
+.book-mark {
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--ld-coral);
+  text-decoration-thickness: 0.2em;
+  text-underline-offset: 0.1em;
+  text-decoration-skip-ink: none;
+  padding: 0;
+}
+.topic-prose blockquote,
+.formula {
+  border-left: 0;
+  border-top: var(--ld-rule-heavy) solid var(--ld-coral);
+  padding-left: 0;
+  padding-top: 14px;
+}
+.topic-prose figure img,
+.book-illustration img,
+.diagram img {
+  mix-blend-mode: multiply;
+}
+.topic-toc-desktop {
+  font-size: var(--ld-size-small);
+}
+.topic-pager {
+  background: var(--ld-grey);
+  padding: 28px;
+}
+@media (min-width: 1200px) {
+  .topic-layout.ld-reading {
+    grid-template-columns: 220px minmax(0, var(--ld-measure));
+    width: min(100% - (var(--ld-gutter) * 2), 220px + 72px + var(--ld-measure));
+    gap: 72px;
   }
 }

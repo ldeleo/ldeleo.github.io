@@ -25,24 +25,28 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
   path="/speaking"
   jsonLd={eventsJsonLd()}
 >
-  <!-- What changes in the room, and how I teach -->
-  <section class="lv-section" style="padding-top: clamp(2rem, 5vw, 4rem);">
-    <div class="lv-wrap lv-grid">
-      <div class="lv-session__main lv-stack" style="align-self: center;">
-        <p class="lv-eyebrow">Speaking</p>
-        <h1 class="lv-h1">Rooms come in thinking about tools. <em>They leave thinking about the company.</em></h1>
-        <p class="lv-lede">
+  <section class="ld-pagehead">
+    <div class="ld-wrap">
+      <p class="ld-label">Speaking</p>
+      <h1 class="ld-statement ld-xl">Rooms come in thinking about tools. They leave thinking about the company.</h1>
+    </div>
+  </section>
+
+  <section class="ld-section">
+    <div class="ld-wrap ld-split">
+      <div>
+        <p class="ld-lede" style="margin-top: 0;">
           I teach from my own work: the fund I run as its only human, and the book I write in public. I show what runs, what broke and what I'd do differently, in plain language.
         </p>
-        <p class="lv-body">
+        <p style="margin-top: 1em;">
           Before ENYA Ventures I spent a decade at Rokk3r, where I created 10xU, its education platform for founders, with more than 30,000 learners in the region.
         </p>
-        <div class="lv-actions" style="margin-top: 2rem;">
-          <a class="lv-btn" href={CTA_HREF}>{CTA_FULL}</a>
-          <a class="lv-link" href="#sessions">See the three sessions</a>
+        <div class="ld-actions">
+          <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
+          <a class="ld-link" href="#sessions">See the three sessions</a>
         </div>
       </div>
-      <figure class="lv-photo lv-session__side lv-intro-photo">
+      <figure class="lv-intro-photo">
         <Img
           name="lv-closeup"
           alt="Lorenzo de Leo mid-sentence, holding a microphone and gesturing with one hand."
@@ -56,16 +60,15 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
     </div>
   </section>
 
-  <!-- Sessions -->
-  <section id="sessions" class="lv-section lv-section--tint" aria-labelledby="sessions-title">
-    <div class="lv-wrap">
-      <p class="lv-eyebrow">Sessions</p>
-      <h2 id="sessions-title" class="lv-h2 lv-mt-4">Pick the version for your room.</h2>
+  <section id="sessions" class="ld-section ld-section--grey" aria-labelledby="sessions-title">
+    <div class="ld-wrap">
+      <p class="ld-label"><b>01</b> Sessions</p>
+      <h2 id="sessions-title" class="ld-display">Pick the version for your room.</h2>
 
       <div class="lv-mt-12">
         {
           TALKS.map((talk) => (
-            <article class="lv-session lv-grid" id={talk.id}>
+            <article class="ld-session" id={talk.id}>
               <div class="lv-session__main lv-stack">
                 <p class="lv-meta">{talk.index} · {talk.format}</p>
                 <h3 class="lv-h2" style="font-size: var(--text-d3);">{talk.title}</h3>
@@ -101,7 +104,7 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
   </section>
 
   <!-- Rooms, in pictures -->
-  <section class="lv-section lv-section--tight" aria-label="Photos from past sessions">
+  <section class="ld-section" aria-label="Photos from past sessions">
     <div class="lv-wrap lv-grid">
       <figure class="lv-photo" style="grid-column: 1 / -1;" data-span="7">
         <Img
@@ -129,11 +132,11 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
   </section>
 
   <!-- Logistics -->
-  <section class="lv-section lv-section--tint" aria-labelledby="logistics-title">
-    <div class="lv-wrap lv-grid">
-      <div class="lv-session__main">
-        <p class="lv-eyebrow">For organizers</p>
-        <h2 id="logistics-title" class="lv-h2 lv-mt-4">The practical part.</h2>
+  <section class="ld-section ld-section--grey" aria-labelledby="logistics-title">
+    <div class="ld-wrap ld-split">
+      <div>
+        <p class="ld-label"><b>02</b> For organizers</p>
+        <h2 id="logistics-title" class="ld-display">The practical part.</h2>
         <dl class="lv-facts lv-mt-8">
           <div><dt>Based in</dt><dd>Miami</dd></div>
           <div><dt>Travels to</dt><dd>Latin America, the US and Europe</dd></div>
@@ -145,19 +148,19 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
       </div>
       <div class="lv-session__side" style="align-self: end;">
         <p class="lv-body">Tell me the date, the audience and what you want the room to leave with. I'll suggest the session that fits.</p>
-        <div class="lv-actions lv-mt-6">
-          <a class="lv-btn" href={CTA_HREF}>{CTA_FULL}</a>
+        <div class="ld-actions">
+          <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
         </div>
-        <p class="lv-small lv-mt-4">Or write to <a class="lv-inline" href={`mailto:${SPEAKING_EMAIL}`}>{SPEAKING_EMAIL}</a></p>
+        <p style="margin-top: 16px;">Or write to <a href={`mailto:${SPEAKING_EMAIL}`}>{SPEAKING_EMAIL}</a></p>
       </div>
     </div>
   </section>
 
   <!-- From the room -->
-  <section class="lv-section" aria-labelledby="praise-title">
-    <div class="lv-wrap">
-      <p class="lv-eyebrow">From the hosts</p>
-      <h2 id="praise-title" class="lv-h2 lv-mt-4">In their words.</h2>
+  <section class="ld-section" aria-labelledby="praise-title">
+    <div class="ld-wrap">
+      <p class="ld-label"><b>03</b> From the hosts</p>
+      <h2 id="praise-title" class="ld-display">In their words.</h2>
       <div class="lv-grid lv-mt-10">
         <div style="grid-column: 1 / -1; max-width: 52rem;">
           <Quote item={featured} variant="feature" logo={{ src: "/images/logos/volcano.webp", alt: "Volcano Summit", wide: true }} />
@@ -173,11 +176,11 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
   </section>
 
   <!-- Stages -->
-  <section id="stages" class="lv-section lv-section--tint" aria-labelledby="stages-title">
-    <div class="lv-wrap lv-grid">
-      <div class="lv-session__main">
-        <p class="lv-eyebrow">Stages</p>
-        <h2 id="stages-title" class="lv-h2 lv-mt-4">Recent and upcoming.</h2>
+  <section id="stages" class="ld-section ld-section--grey" aria-labelledby="stages-title">
+    <div class="ld-wrap">
+      <div>
+        <p class="ld-label"><b>04</b> Stages</p>
+        <h2 id="stages-title" class="ld-display">Recent and upcoming.</h2>
         <div class="lv-mt-8">
           <StagesList links />
         </div>
@@ -208,6 +211,27 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
 </SiteLayout>
 
 <style>
+  .ld-split {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (min-width: 1000px) {
+    .ld-split {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    }
+  }
+  .ld-session {
+    display: grid;
+    gap: 32px;
+    padding: 48px 0;
+    border-top: var(--ld-rule-heavy) solid var(--ld-ink);
+  }
+  @media (min-width: 1000px) {
+    .ld-session {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    }
+  }
   .lv-intro-photo :global(img) {
     aspect-ratio: 4 / 5;
     object-fit: cover;

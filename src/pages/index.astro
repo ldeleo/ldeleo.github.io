@@ -1,15 +1,13 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import Img from "@/components/site/Img.astro";
-import Quote from "@/components/site/Quote.astro";
 import StagesList from "@/components/site/StagesList.astro";
 import CtaBand from "@/components/site/CtaBand.astro";
-import { peopleDiagramHtml } from "@/lib/diagrams.mjs";
 import { publicUrl } from "@/lib/public-url";
 import { CLAIMS, TALKS } from "@/data/content";
 import { praiseById } from "@/data/praise";
 import { personJsonLd } from "@/lib/structured-data";
 import {
+  CTA_BOOK,
   CTA_BOOK_HREF,
   CTA_FULL,
   CTA_HREF,
@@ -20,6 +18,19 @@ import {
 
 const featured = praiseById("volcano");
 const more = ["davivienda", "btg-pactual", "eduardo-hernandez"].map(praiseById);
+const stageWide = [800, 1200, 1600, 2400]
+  .map((w) => `${publicUrl(`/images/room/lv-stage-wide-${w}.jpg`)} ${w}w`)
+  .join(", ");
+const stageTall = [480, 720, 1200]
+  .map((w) => `${publicUrl(`/images/room/lv-stage-tall-${w}.jpg`)} ${w}w`)
+  .join(", ");
+const roomWide = [800, 1200, 1600, 2400]
+  .map((w) => `${publicUrl(`/images/room/lv-room-wide-${w}.jpg`)} ${w}w`)
+  .join(", ");
+const fireside = [480, 800, 1200]
+  .map((w) => `${publicUrl(`/images/room/lv-fireside-${w}.jpg`)} ${w}w`)
+  .join(", ");
+const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
 ---
 
 <SiteLayout
@@ -28,75 +39,60 @@ const more = ["davivienda", "btg-pactual", "eduardo-hernandez"].map(praiseById);
   path="/"
   jsonLd={personJsonLd()}
 >
-  <!-- Hero: face first on a phone, headline on paper beside the photo on a desktop -->
-  <section class="lv-hero">
-    <div class="lv-wrap lv-grid">
-      <figure class="lv-hero__media">
-        <picture>
-          <source
-            media="(max-width: 899px)"
-            srcset={`${publicUrl("/images/room/lv-hero-phone-480.jpg")} 480w, ${publicUrl("/images/room/lv-hero-phone-720.jpg")} 720w`}
-            sizes="100vw"
-          />
-          <Img
-            name="lv-hero"
-            alt="Lorenzo de Leo speaking on the main stage of the Volcano Innovation Summit, with his name on the screen behind him."
-            width={864}
-            height={1080}
-            widths={[480, 864]}
-            sizes="(min-width: 900px) 34vw, 100vw"
-            priority
-          />
-        </picture>
-        <figcaption class="lv-credit">Volcano Innovation Summit, Antigua Guatemala, 2026. Photo: Volcano Summit.</figcaption>
-      </figure>
-
-      <div class="lv-hero__copy">
-        <p class="lv-eyebrow">Lorenzo de Leo · Speaker and author</p>
-        <h1 class="lv-h1">
-          Adding AI to your company is an upgrade. <em>Being AI‑native is a redesign.</em>
+  <section class="ld-hero" aria-labelledby="h1">
+    <picture>
+      <source media="(max-width: 700px)" srcset={stageTall} sizes="100vw" />
+      <img
+        src={publicUrl("/images/room/lv-stage-wide-2400.jpg")}
+        srcset={stageWide}
+        sizes="100vw"
+        alt="Lorenzo de Leo speaking on the main stage of the Volcano Innovation Summit, with his name on the screen behind him."
+        width="2400"
+        height="1350"
+        fetchpriority="high"
+      />
+    </picture>
+    <div class="ld-wrap">
+      <div class="ld-hero__copy">
+        <p class="ld-kicker">Adding AI to your company is an upgrade.</p>
+        <h1 id="h1" class="ld-display ld-xl">
+          Being AI‑native is a <span class="ld-pen ld-pen--ring">redesign.<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M162 10 C 236 6, 294 30, 291 62 C 288 98, 208 114, 138 111 C 66 108, 9 90, 11 58 C 13 26, 84 8, 170 11 C 204 12, 232 18, 252 27" /></svg></span>
         </h1>
-        <p class="lv-lede">{IDENTITY_FIRST}</p>
-        <div class="lv-actions">
-          <a class="lv-btn" href={CTA_HREF}>{CTA_FULL}</a>
-          <a class="lv-link" href={CTA_BOOK_HREF}>Read the book</a>
+        <p class="ld-lede">{IDENTITY_FIRST}</p>
+        <div class="ld-actions">
+          <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
+          <a class="ld-btn ld-btn--ghost" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
         </div>
+        <p class="ld-hero__credit">Volcano Innovation Summit, Antigua Guatemala, 2026. Photo: Volcano Summit.</p>
       </div>
     </div>
   </section>
 
-  <!-- Proof, straight under the hero -->
-  <section class="lv-section lv-section--tint" aria-labelledby="proof-title">
-    <div class="lv-wrap lv-grid">
-      <div class="lv-proof__stages">
-        <h2 id="proof-title" class="lv-eyebrow">Recent and upcoming stages</h2>
-        <div class="lv-mt-5">
-          <StagesList limit={7} />
-        </div>
-        <p class="lv-mt-5"><a class="lv-link" href="/speaking#stages">All stages</a></p>
-      </div>
-      <div class="lv-proof__quote">
-        <Quote item={featured} variant="feature" />
-      </div>
+  <section class="ld-section" id="stages">
+    <div class="ld-wrap">
+      <p class="ld-label"><b>01</b> Stages</p>
+      <h2 class="ld-display">Recent and upcoming stages</h2>
+      <StagesList limit={7} />
+      <p style="margin-top: 28px;"><a class="ld-link" href="/speaking#stages">All stages</a></p>
     </div>
   </section>
 
-  <!-- Three sessions -->
-  <section class="lv-section" aria-labelledby="sessions-title">
-    <div class="lv-wrap">
-      <p class="lv-eyebrow">Speaking</p>
-      <h2 id="sessions-title" class="lv-h2 lv-mt-4">One idea. Three ways into the room.</h2>
-      <div class="lv-cards lv-mt-10">
+  <section class="ld-section ld-section--grey" id="sessions">
+    <div class="ld-wrap">
+      <p class="ld-label"><b>02</b> Speaking</p>
+      <h2 class="ld-statement">One idea. Three ways into the room.</h2>
+      <div class="ld-cards">
         {
           TALKS.map((talk) => (
-            <a class="lv-card" href={`/speaking#${talk.id}`}>
-              <div class="lv-card__sketch">
+            <a class="ld-card" href={`/speaking#${talk.id}`}>
+              <span class="ld-card__n">{talk.index}</span>
+              <div class="ld-card__sk">
                 <img src={publicUrl(talk.sketch.src)} alt="" loading="lazy" decoding="async" />
               </div>
-              <p class="lv-meta">{talk.format} · {talk.length}</p>
-              <h3 class="lv-h3">{talk.title}</h3>
-              <p class="lv-card__line">{talk.short}</p>
-              <span class="lv-card__more">See the session &rarr;</span>
+              <span class="ld-card__meta">{talk.format} · {talk.length}</span>
+              <h3>{talk.title}</h3>
+              <p>{talk.short}</p>
+              <span class="ld-link">See the session</span>
             </a>
           ))
         }
@@ -104,44 +100,95 @@ const more = ["davivienda", "btg-pactual", "eduardo-hernandez"].map(praiseById);
     </div>
   </section>
 
-  <!-- The idea, in one drawing and three lines -->
-  <section class="lv-section lv-section--tint" aria-labelledby="idea-title">
-    <div class="lv-wrap lv-grid">
-      <div class="lv-idea__copy">
-        <p class="lv-eyebrow">The idea</p>
-        <h2 id="idea-title" class="lv-h2 lv-mt-4">
-          When building gets cheap, <em>judgment is the company.</em>
-        </h2>
-        <p class="lv-lede lv-mt-5">
-          I don't think AI will replace people; I think it will enhance them. When agents execute, a person's value moves to deciding what should exist and catching what the agents miss.
-        </p>
-        <ol class="lv-claims lv-mt-8">
-          {CLAIMS.map((claim) => <li>{claim}</li>)}
-        </ol>
-        <aside class="lv-story lv-mt-8" aria-label="The mistake">
+  <section class="ld-section ld-dark" id="idea">
+    <div class="ld-wrap">
+      <p class="ld-label"><b>03</b> The idea</p>
+      <h2 class="ld-statement ld-xl">
+        When building gets cheap, <span class="ld-pen ld-pen--under">judgment<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M4 15 C 70 7, 160 5, 296 9 M 40 20 C 120 15, 210 14, 276 17" /></svg></span> is the company.
+      </h2>
+      <p class="ld-lede" style="color: var(--ld-soft-dark); margin-top: 28px;">
+        I don't think AI will replace people; I think it will enhance them. When agents execute, a person's value moves to deciding what should exist and catching what the agents miss.
+      </p>
+    </div>
+    <figure class="ld-band">
+      <img
+        src={publicUrl("/images/room/lv-room-wide-1600.jpg")}
+        srcset={roomWide}
+        sizes="100vw"
+        alt="A full auditorium facing a screen with a snow-capped volcano, two people seated on stage at the Volcano Innovation Summit."
+        width="1600"
+        height="900"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>Volcano Innovation Summit, Antigua Guatemala, 2026. Photo: Volcano Summit.</figcaption>
+    </figure>
+    <div class="ld-wrap">
+      <ul class="ld-claims">
+        {CLAIMS.map((claim) => <li>{claim}</li>)}
+      </ul>
+      <div class="ld-story-row">
+        <div class="ld-story">
           <p><strong>The mistake I made first.</strong> When agents you could run on an ordinary computer arrived at the start of 2026, I built a CMO agent, a CFO agent and an analyst agent, and recreated my org chart with an agent in every seat.</p>
           <p>It didn't work. I was using a new tool to rebuild an old model.</p>
-        </aside>
-        <div class="lv-actions lv-mt-8">
-          <a class="lv-link" href={CTA_BOOK_HREF}>Read the book</a>
         </div>
+        <a class="ld-btn ld-btn--ghost" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
       </div>
-      <figure class="lv-idea__drawing">
-        <Fragment set:html={peopleDiagramHtml()} />
-      </figure>
     </div>
   </section>
 
-  <!-- More from the room -->
-  <section class="lv-section" aria-labelledby="room-title">
-    <div class="lv-wrap">
-      <p class="lv-eyebrow">From the hosts</p>
-      <h2 id="room-title" class="lv-h2 lv-mt-4">What rooms say afterward.</h2>
-      <div class="lv-quotes lv-quotes--3 lv-mt-10">
-        {more.map((item) => <Quote item={item} variant="card" />)}
+  <section class="ld-section" id="praise">
+    <div class="ld-wrap">
+      <p class="ld-label"><b>04</b> From the hosts</p>
+      <h2 class="ld-statement">What rooms say afterward.</h2>
+      <div class="ld-feature" style="margin-top: 48px;">
+        <blockquote>
+          <p class="ld-quote"><span class="ld-q">“</span>{featured.quote}<span class="ld-q">”</span></p>
+          <p class="ld-cite"><b>{featured.name}</b>{featuredWho && <>, {featuredWho}</>}</p>
+        </blockquote>
+        <figure>
+          <img
+            src={publicUrl("/images/room/lv-fireside-800.jpg")}
+            srcset={fireside}
+            sizes="(min-width: 1000px) 40vw, 100vw"
+            alt="Lorenzo de Leo seated on stage in conversation at the Volcano Innovation Summit, a volcano on the screen behind him."
+            width="800"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </div>
+      <div class="ld-quotes">
+        {
+          more.map((item) => {
+            const who = [item.role, item.org].filter(Boolean).join(", ");
+            return (
+              <blockquote>
+                {item.quote}
+                <footer>
+                  <b>{item.name}</b>
+                  {who}
+                  {item.event && <> · {item.event}</>}
+                </footer>
+              </blockquote>
+            );
+          })
+        }
       </div>
     </div>
   </section>
 
   <CtaBand />
 </SiteLayout>
+
+<style>
+  .ld-hero__credit {
+    margin-top: 28px;
+    color: var(--ld-muted-dark);
+    font-size: 13px;
+  }
+  .ld-story p + p {
+    margin-top: 1em;
+  }
+</style>

@@ -34,65 +34,112 @@ const chapters = [
 ---
 
 <SiteLayout title={PAGE_TITLES.about} description={PAGE_DESCRIPTIONS.about} path="/about" jsonLd={personJsonLd()}>
-  <section class="lv-section" style="padding-top: clamp(2rem, 5vw, 4rem);">
-    <div class="lv-wrap lv-grid">
-      <div class="lv-about__photo">
-        <figure class="lv-photo">
-          <Img
-            name="lv-portrait"
-            alt="Lorenzo de Leo, arms crossed, smiling, in a bright office."
-            width={1200}
-            height={1500}
-            widths={[480, 800, 1200]}
-            sizes="(min-width: 900px) 36vw, 100vw"
-            priority
-          />
-        </figure>
+  <section class="ld-pagehead">
+    <div class="ld-wrap">
+      <p class="ld-label">About</p>
+      <h1 class="ld-display ld-xl">Lorenzo de Leo</h1>
+    </div>
+  </section>
+
+  <section class="ld-section">
+    <div class="ld-wrap ld-about">
+      <figure>
+        <Img
+          name="lv-portrait"
+          alt="Lorenzo de Leo, arms crossed, smiling, in a bright office."
+          width={1200}
+          height={1500}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1000px) 36vw, 100vw"
+          priority
+        />
+      </figure>
+      <div class="ld-prose" style="max-width: 62ch;">
+        <p>
+          Lorenzo de Leo is Managing Director of <a href={ENYA_URL} target="_blank" rel="noopener noreferrer">ENYA Ventures</a>, a pre-seed fund in Miami that invests in AI-native founders in Spanish-speaking Latin America.
+        </p>
+        <p>
+          He started in pure mathematics, with a PhD from Universidad Complutense de Madrid. He then spent a decade as Managing Partner of Rokk3r, a venture builder with more than 40 portfolio companies, where he created 10xU, its education platform for founders, with more than 30,000 learners in the region. Since then he has designed and led accelerator programs across Latin America and the US.
+        </p>
+        <p>
+          He runs ENYA Ventures as its only human, with AI agents that make it possible for one person to run a full fund.
+        </p>
+        <p>
+          He is writing <a href={CTA_BOOK_HREF}>The AI-Native Company</a>, a living book, in public. He speaks in English, Spanish and Italian.
+        </p>
       </div>
+    </div>
+  </section>
 
-      <div class="lv-about__copy lv-stack">
-        <p class="lv-eyebrow">About</p>
-        <h1 class="lv-h1">Lorenzo de Leo</h1>
-        <div class="lv-prose lv-stack">
-          <p class="lv-lede">
-            Lorenzo de Leo is Managing Director of <a href={ENYA_URL} target="_blank" rel="noopener noreferrer">ENYA Ventures</a>, a pre-seed fund in Miami that invests in AI-native founders in Spanish-speaking Latin America.
-          </p>
-          <p class="lv-body">
-            He started in pure mathematics, with a PhD from Universidad Complutense de Madrid. He then spent a decade as Managing Partner of Rokk3r, a venture builder with more than 40 portfolio companies, where he created 10xU, its education platform for founders, with more than 30,000 learners in the region. Since then he has designed and led accelerator programs across Latin America and the US.
-          </p>
-          <p class="lv-body">
-            He runs ENYA Ventures as its only human, with AI agents that make it possible for one person to run a full fund.
-          </p>
-          <p class="lv-body">
-            He is writing <a href={CTA_BOOK_HREF}>The AI-Native Company</a>, a living book, in public. He speaks in English, Spanish and Italian.
-          </p>
-        </div>
-
-        <ol class="lv-path" style="margin-top: 2.5rem;">
-          {
-            chapters.map((chapter) => (
+  <section class="ld-section ld-section--grey">
+    <div class="ld-wrap">
+      <ol class="ld-path">
+        {
+          chapters.map((chapter, index) => (
               <li>
-                <h2>{chapter.title}</h2>
+                <p class="ld-label"><b>{String(index + 1).padStart(2, "0")}</b></p>
+                <h2 class="ld-display" style="font-size: clamp(32px, 4vw, 56px);">{chapter.title}</h2>
                 <p>{chapter.body}</p>
               </li>
-            ))
-          }
-        </ol>
-
-        <figure class="lv-photo" style="margin-top: 2.5rem; max-width: 26rem;">
-          <Img
-            name="lv-agora"
-            alt="Lorenzo de Leo seated on a stool with a microphone, talking with his hands, at a fireside session at Visa."
-            width={1200}
-            height={1500}
-            widths={[480, 800, 1200]}
-            sizes="(min-width: 900px) 26rem, 100vw"
-          />
-          <figcaption>Fireside, Agora at Visa, 2023.</figcaption>
-        </figure>
-      </div>
+          ))
+        }
+      </ol>
+      <figure class="ld-about-photo">
+        <Img
+          name="lv-agora"
+          alt="Lorenzo de Leo seated on a stool with a microphone, talking with his hands, at a fireside session at Visa."
+          width={1200}
+          height={1500}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 900px) 26rem, 100vw"
+        />
+        <figcaption>Fireside, Agora at Visa, 2023.</figcaption>
+      </figure>
     </div>
   </section>
 
   <CtaBand />
 </SiteLayout>
+
+<style>
+  .ld-about {
+    display: grid;
+    gap: 40px;
+    align-items: start;
+  }
+  .ld-about figure img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  @media (min-width: 1000px) {
+    .ld-about {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+  .ld-path {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 56px;
+  }
+  .ld-path p {
+    max-width: 66ch;
+    margin-top: 16px;
+  }
+  .ld-about-photo {
+    margin-top: 56px;
+    max-width: 26rem;
+  }
+  .ld-about-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .ld-about-photo figcaption {
+    margin-top: 10px;
+    color: var(--ld-muted);
+    font-size: 14px;
+  }
+</style>

@@ -13,21 +13,48 @@ const { item, variant = "card", logo, class: extra } = Astro.props;
 const who = [item.role, item.org].filter(Boolean).join(", ");
 ---
 
-<blockquote class:list={["lv-quote", `lv-quote--${variant}`, extra]}>
+<blockquote class:list={[variant === "feature" ? "ld-quote" : "ld-quote-card", extra]}>
   {
     logo && (
       <img
-        class:list={["lv-quote__logo", logo.wide && "lv-quote__logo--wide"]}
         src={publicUrl(logo.src)}
         alt={logo.alt}
         loading="lazy"
         decoding="async"
+        style="height: 28px; width: auto; margin-bottom: 16px;"
       />
     )
   }
-  <p>{item.quote}</p>
-  <footer>
-    <strong>{item.name}</strong>
-    {who}{item.event && <> · {item.event}</>}
+  <p>
+    {variant === "feature" && <span class="ld-q">“</span>}
+    {item.quote}
+    {variant === "feature" && <span class="ld-q">”</span>}
+  </p>
+  <footer class={variant === "feature" ? "ld-cite" : undefined}>
+    <b>{item.name}</b>
+    {who}
+    {item.event && <> · {item.event}</>}
   </footer>
 </blockquote>
+
+<style>
+  .ld-quote-card {
+    margin: 0;
+    border-top: var(--ld-rule-heavy) solid var(--ld-ink);
+    padding-top: 16px;
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .ld-quote-card footer {
+    margin-top: auto;
+    font-size: var(--ld-size-small);
+    color: var(--ld-muted);
+  }
+  .ld-quote-card footer b {
+    display: block;
+    color: var(--ld-ink);
+    font-size: 15px;
+  }
+</style>

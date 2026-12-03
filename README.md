@@ -33,9 +33,11 @@ Copy for talks, beliefs, stages, and essays lives in `src/data/content.ts`. Prai
 
 ## Photos
 
-Solo shots only. Volcano Innovation Summit 2026 opening words, credited "Photo: Volcano Summit":
+Solo shots, or frames where Lorenzo is clearly on a large stage. Fireside and panel frames are fine when they show the stage and the scale of the room (Lorenzo's call, 3 December 2026). The hero is `public/images/room/lv-stage-wide-*.jpg`, cut from `_DSC6960`.
 
-- `public/images/volcano-2026-hero.jpg` — DSC08050, the hero
+The design source is `design/README.md`.
+
+- `public/images/volcano-2026-hero.jpg` — DSC08050, an earlier hero
 - `public/images/volcano-2026-gesture.jpg` — DSC08051, the reel still
 - `public/images/volcano-2026-alt.jpg` — DSC08049, an alternate from the same set, not placed on a page
 
