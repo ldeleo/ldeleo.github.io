@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reference home page · lorenzodeleo.com design system v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Reference only. The site self-hosts the same font: @fontsource-variable/archivo/wdth.css -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<!-- REFERENCE HOME PAGE, design system v1.0 (Direction D, locked 2026-12-03). Built on build 1's words.
+     Changes from the D he picked, after the Grok audit: hero reframed so he stands right of the type,
+     --ld-coral-text for coral text on light grounds, no ticker, no stat row, capitals only up to six words. -->
+</head>
+<body class="ld-page">
+<header class="ld-header">
+  <div class="ld-wrap">
+    <a class="ld-mark" href="#">Lorenzo de Leo</a>
+    <nav class="ld-nav" aria-label="Main"><a href="#sessions">Speaking</a><a href="#idea">The Book</a><a href="#">About</a></nav>
+    <a class="ld-btn ld-btn--sm" href="#cta">Invite Lorenzo<span class="hide-s">&nbsp;to speak</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="ld-hero" aria-labelledby="h1">
+    <picture>
+      <source media="(max-width:700px)" srcset="img/stage-tall.jpg">
+      <img src="img/stage-wide.jpg" alt="Lorenzo de Leo speaking on the main stage of the Volcano Innovation Summit, a snow-capped volcano on the screen behind him, the audience in silhouette." fetchpriority="high">
+    </picture>
+    <div class="ld-wrap">
+      <div class="ld-hero__copy">
+        <p class="ld-kicker">Adding AI to your company is an upgrade.</p>
+        <h1 id="h1" class="ld-display ld-xl">Being AI‑native is a <span class="ld-pen ld-pen--ring">redesign.<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M162 10 C 236 6, 294 30, 291 62 C 288 98, 208 114, 138 111 C 66 108, 9 90, 11 58 C 13 26, 84 8, 170 11 C 204 12, 232 18, 252 27"/></svg></span></h1>
+        <p class="ld-lede">I'm Managing Director of ENYA Ventures, a pre-seed fund in Miami that invests in AI-native founders in Spanish-speaking Latin America. I run it as its only human, with AI agents that make it possible for one person to run a full fund.</p>
+        <div class="ld-actions"><a class="ld-btn" href="#cta">Invite Lorenzo to speak</a><a class="ld-btn ld-btn--ghost" href="#idea">Read the book</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ld-section" id="stages">
+    <div class="ld-wrap">
+      <p class="ld-label"><b>01</b>Stages</p>
+      <h2 class="ld-display">Recent and upcoming</h2>
+      <ol class="ld-stages">
+        <li class="is-next"><time datetime="2027-02-24">Feb 2027</time><strong>Venture Week Miami</strong><em>Miami</em><span class="ld-tag">Upcoming</span></li>
+        <li class="is-next"><time datetime="2027-01-27">Jan 2027</time><strong>Venture Summit Miami</strong><em>Miami</em><span class="ld-tag">Upcoming</span></li>
+        <li><time datetime="2026-11-26">Nov 2026</time><strong>Grupo Bepensa</strong><em>Mexico, virtual</em></li>
+        <li><time datetime="2026-10-29">Oct 2026</time><strong>Mexico Tech Week, at ISDI</strong><em>Mexico City</em></li>
+        <li><time datetime="2026-10-27">Oct 2026</time><strong>BTG Pactual, Gran Foro</strong><em>Bogotá</em></li>
+        <li><time datetime="2026-10-26">Oct 2026</time><strong>Uniandinos</strong><em>Bogotá</em></li>
+        <li><time datetime="2026-09-22">Sep 2026</time><strong>Banco Davivienda</strong><em>San Salvador and Tegucigalpa</em></li>
+        <li><time datetime="2026-09-07">Sep 2026</time><strong>Volcano Innovation Summit</strong><em>Antigua Guatemala</em></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ld-section ld-section--grey" id="sessions">
+    <div class="ld-wrap">
+      <p class="ld-label"><b>02</b>Speaking</p>
+      <h2 class="ld-statement">One idea. Three ways into the room.</h2>
+      <div class="ld-cards">
+        <a class="ld-card" href="#">
+          <span class="ld-card__n">01</span>
+          <div class="ld-card__sk"><img src="img/sk-broken-telephone.webp" alt="" loading="lazy"></div>
+          <span class="ld-card__meta">Keynote · 30 to 60 min</span>
+          <h3>Don't rebuild your org chart with agents</h3>
+          <p>Most companies add AI to the structure they already have. This keynote is about the redesign.</p>
+          <span class="ld-link">See the session</span>
+        </a>
+        <a class="ld-card" href="#">
+          <span class="ld-card__n">02</span>
+          <div class="ld-card__sk"><img src="img/sk-agent-anatomy.webp" alt="" loading="lazy"></div>
+          <span class="ld-card__meta">Workshop · 90 min, hands-on</span>
+          <h3>AI‑native startups: from AI that answers to AI that works</h3>
+          <p>I open the hood on the fund I run as its only human, and show what it takes to set something like it up.</p>
+          <span class="ld-link">See the session</span>
+        </a>
+        <a class="ld-card" href="#">
+          <span class="ld-card__n">03</span>
+          <div class="ld-card__sk"><img src="img/sk-car-still-being-built.webp" alt="" loading="lazy"></div>
+          <span class="ld-card__meta">Fireside or panel · 30 to 45 min</span>
+          <h3>Fertile ground: AI‑native companies from Latin America</h3>
+          <p>Why building cheap favors the founders constrained markets have trained, and what that makes possible.</p>
+          <span class="ld-link">See the session</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ld-section ld-dark" id="idea">
+    <div class="ld-wrap">
+      <p class="ld-label"><b>03</b>The idea</p>
+      <h2 class="ld-statement ld-xl">When building gets cheap, <span class="ld-pen ld-pen--under">judgment<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M4 15 C 70 7, 160 5, 296 9 M 40 20 C 120 15, 210 14, 276 17"/></svg></span> is the company.</h2>
+    </div>
+    <figure class="ld-band"><img src="img/room-wide.jpg" alt="A full, dark auditorium facing a giant screen with a snow-capped volcano, two speakers in armchairs on stage." loading="lazy"><figcaption>Fireside, Volcano Innovation Summit, 2026.</figcaption></figure>
+    <div class="ld-wrap">
+      <ul class="ld-claims">
+        <li>One assistant per seat is the old org chart with a new tool.</li>
+        <li>The number to watch isn't headcount. It's what each person achieves with AI.</li>
+        <li>AI amplifies what each person brings. It doesn't fill the gaps a team has.</li>
+      </ul>
+      <div class="ld-story-row">
+        <p class="ld-story"><strong>The mistake I made first.</strong> When agents you could run on an ordinary computer arrived at the start of 2026, I built a CMO agent, a CFO agent and an analyst agent, and recreated my org chart with an agent in every seat. It didn't work. I was using a new tool to rebuild an old model.</p>
+        <a class="ld-btn ld-btn--ghost" href="#">Read the book</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ld-section" id="praise">
+    <div class="ld-wrap">
+      <p class="ld-label"><b>04</b>From the hosts</p>
+      <div class="ld-feature">
+        <blockquote>
+          <p class="ld-quote"><span class="ld-q">“</span>Lorenzo opened the stage with energy and a clear idea: Latin America isn't just a market of challenges, it's fertile ground.<span class="ld-q">”</span></p>
+          <p class="ld-cite"><b>Janma Bardi</b>, Co-Chair &amp; Founder, Volcano Summit</p>
+        </blockquote>
+        <figure><img src="img/fireside-tall.jpg" alt="Lorenzo de Leo in conversation on stage at the Volcano Innovation Summit." loading="lazy"></figure>
+      </div>
+      <div class="ld-quotes">
+        <blockquote>Lorenzo strengthened our value proposition by sharing, with outstanding professionalism, how to turn AI theory into agile, scalable solutions.<footer><b>Andrés Pineda</b>Banco Davivienda El Salvador</footer></blockquote>
+        <blockquote>A talk that put a pragmatic approach to AI on the table, and what it means to be AI-native, as a starting point for the new generation of business leaders.<footer><b>Luisa Plazas</b>BTG Pactual Colombia</footer></blockquote>
+        <blockquote>Lorenzo opened the doors of ENYA Ventures to us and showed us, live, how his fund operates with AI agents.<footer><b>Eduardo Hernández Fuentes</b>Partner, LeapstartMx</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="ld-cta" id="cta">
+    <div class="ld-wrap">
+      <h2 class="ld-display">Bring the <span class="ld-pen ld-pen--under">redesign<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M4 15 C 70 7, 160 5, 296 9 M 40 20 C 120 15, 210 14, 276 17"/></svg></span> to your room.</h2>
+      <p>Tell me about the event and the audience. I'll suggest the session that fits.</p>
+      <div class="ld-actions"><a class="ld-btn ld-btn--ink ld-btn--lg" href="#">Invite Lorenzo to speak</a><small>Based in Miami. English, Spanish and Italian.</small></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ld-footer">
+  <div class="ld-wrap"><a class="ld-mark" href="#" style="margin-right:auto">Lorenzo de Leo</a><a href="#">LinkedIn</a><a href="#">X</a><a href="#">Substack</a><a href="#">ENYA Ventures</a></div>
+</footer>
+
+<script>
+{
+  const pens = document.querySelectorAll(".ld-pen");
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("is-on"); io.unobserve(e.target); } }, { threshold: 0.6 });
+  pens.forEach((p) => io.observe(p));
+  const hide = document.querySelector(".hide-s");
+  const mq = matchMedia("(max-width:600px)");
+  const fit = () => { if (hide) hide.style.display = mq.matches ? "none" : ""; };
+  mq.addEventListener("change", fit); fit();
+}
+</script>
+</body>
+</html>
