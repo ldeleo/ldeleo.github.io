@@ -57,7 +57,8 @@ export type Talk = {
   /** Optional second line under the title, smaller. */
   subtitle?: string;
   audience: string;
-  idea: string;
+  /** One paragraph per message. */
+  idea: string[];
   takeaways: string[];
   /** Optional proof line, not an agenda. */
   note?: string;
@@ -69,8 +70,8 @@ export type Talk = {
   /** In person, virtual, or both. */
   delivery: string;
   languages: string;
-  /** Hand-drawn sketch from the book, same style as the chapters. */
-  sketch: { src: string; alt: string };
+  /** Hand-drawn sketch from the book. Omitted when a session has no drawing. */
+  sketch?: { src: string; alt: string };
   /** Optional extra line under the session. */
   extra?: string;
 };
@@ -91,7 +92,10 @@ export const TALKS: Talk[] = [
       src: "/images/book/technology/broken-telephone.webp",
       alt: "Hand-drawn org chart with a small robot in every seat, passing a message down the line by tin-can telephone.",
     },
-    idea: "What I see most often is AI added to the org chart a company already has. More than a century ago, factories did the same with electricity: they swapped the steam engine for an electric motor and kept the old layout. The large gains came only when the plant was redesigned around what electricity made possible. Organizations are becoming hybrid, people and agents in different roles, and that changes the pace, how work flows and what each role is for. This keynote is about that redesign, and what it asks of the people leading it.",
+    idea: [
+      "What I see most often is AI added to the org chart a company already has. More than a century ago, factories did the same with electricity: they swapped the steam engine for an electric motor and kept the old layout. The large gains came only when the plant was redesigned around what electricity made possible.",
+      "Organizations are becoming hybrid, people and agents in different roles, and that changes the pace, how work flows and what each role is for. This keynote is about that redesign, and what it asks of the people leading it.",
+    ],
     takeaways: [
       "Why one assistant per seat keeps the old org chart, and what to design around instead: goals, shared context, and the places where a person makes the call.",
       "What happens to pace and roles when execution gets cheap.",
@@ -104,7 +108,11 @@ export const TALKS: Talk[] = [
     format: "Workshop",
     title: "AI-Native Startups: From AI That Answers to AI That Works",
     audience: "founders, operators, and investors",
-    idea: "I open the hood on ENYA Ventures and walk the room through how I got here: from automations that switch like railway tracks, to agents that decide, to one second brain that every agent reads and writes. I've moved it between platforms without losing anything, because the asset is the brain, not the agents. What works, what doesn't yet, and what it takes to set something like it up. No technical background needed.",
+    idea: [
+      "I open the hood on ENYA Ventures and walk the room through how I got here: from automations that switch like railway tracks, to agents that decide, to one second brain that every agent reads and writes.",
+      "I've moved it between platforms without losing anything, because the asset is the brain, not the agents.",
+      "What works, what doesn't yet, and what it takes to set something like it up. No technical background needed.",
+    ],
     short: "I open the hood on the fund I run as its only human, and show what it takes to set something like it up.",
     length: "90 minutes, hands-on",
     delivery: "In person",
@@ -130,11 +138,10 @@ export const TALKS: Talk[] = [
     length: "30 to 45 minutes",
     delivery: "In person or virtual",
     languages: "English or Spanish",
-    sketch: {
-      src: "/images/book/fertile-ground.svg",
-      alt: "A hand-drawn seedling pushing through a crack in the pavement.",
-    },
-    idea: "AI‑native company-building rewards what constrained markets train founders to do: learn fast, spend little, and don't mistake motion for progress. This conversation is about why that makes Latin America fertile ground, and what kinds of companies it makes possible when building gets cheap.",
+    idea: [
+      "AI‑native company-building rewards what constrained markets train founders to do: learn fast, spend little, and don't mistake motion for progress.",
+      "This conversation is about why that makes Latin America fertile ground, and what kinds of companies it makes possible when building gets cheap.",
+    ],
     takeaways: [
       "Why constrained markets may favor AI‑native founders more than capital-rich ones do.",
       "Where defensibility moves once software is cheap to build: workflows, distribution, operational data, and trust in regulated processes.",
@@ -237,7 +244,7 @@ export const LESSONS = [
   {
     index: "03",
     title: "In an AI-native company, agents take the execution and people keep the judgment.",
-    body: "",
+    body: "That means deciding what should exist, what's good enough, and what the agents missed.",
   },
 ];
 

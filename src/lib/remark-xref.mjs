@@ -7,9 +7,9 @@ import { diagramHtml } from "./diagrams.mjs";
 const XREF = /\[→\s*([^:\]]+?):\s*([^\]]+?)\]/g;
 const TOPIC_REF = /\[(Definition|Technology|Organization|Building|Investing)\](?!\()/g;
 const TOPIC_HREF = {
-  Definition: "/ai-native/definition",
-  Technology: "/ai-native/technology",
-  Organization: "/ai-native/organization",
+  Definition: "/ai-native/definition/",
+  Technology: "/ai-native/technology/",
+  Organization: "/ai-native/organization/",
 };
 
 function escapeHtml(value) {
@@ -293,7 +293,7 @@ const CTA = {
 function pageUrl(file, hash) {
   const slug = file.data?.astro?.frontmatter?.slug ?? "";
   const preview = process.env.PREVIEW_BASE === "/preview" ? "/preview" : "";
-  return `https://lorenzodeleo.com${preview}/${slug}${hash}`;
+  return `https://lorenzodeleo.com${preview}/${slug}/${hash}`;
 }
 
 function shareHref(kind, text, url) {

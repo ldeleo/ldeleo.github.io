@@ -14,11 +14,11 @@ export const BRAND_NAME_SHORT = "Lorenzo de Leo";
  */
 /** Generic terms only. Never "invests" or "the fund invests". */
 export const FUND_LINE =
-  "an emerging pre-seed fund focused on AI-native founders in Spanish-speaking Latin America";
+  "a pre-seed fund focused on AI-native founders in Spanish-speaking Latin America";
 export const IDENTITY =
   `Managing Director of ENYA Ventures, ${FUND_LINE}. He runs it as its only human, with a team of agents.`;
 export const IDENTITY_FIRST =
-  `I'm Lorenzo de Leo. I'm building ENYA Ventures, ${FUND_LINE}, as its only human with a team of agents. I speak and write about what that changes.`;
+  "I'm Lorenzo de Leo. I'm building ENYA Ventures, a pre-seed fund for AI-native founders in Spanish-speaking Latin America, as its only human with a team of agents. I speak and write about what that changes.";
 export const FOOTER_ROLE = "Managing Director of ENYA Ventures";
 
 /**
@@ -43,9 +43,9 @@ export const ARTICLE_LATAM_URL =
 
 export const CTA_PRIMARY = "Invite Lorenzo";
 export const CTA_FULL = "Invite Lorenzo to speak";
-export const CTA_HREF = "/contact";
+export const CTA_HREF = "/contact/";
 export const CTA_BOOK = "Read the book";
-export const CTA_BOOK_HREF = "/ai-native";
+export const CTA_BOOK_HREF = "/ai-native/";
 
 /**
  * Web3Forms access key — public-safe token that routes the booking form to
@@ -55,13 +55,13 @@ export const WEB3FORMS_ACCESS_KEY = "778c9787-a8c2-422f-8cb9-0ae21af4d276";
 
 /** Contact is the header button, last. Order: Speaking, About, The Book, Invite. */
 export const NAV_LINKS = [
-  { href: "/speaking", label: "Speaking" },
-  { href: "/about", label: "About" },
-  { href: "/ai-native", label: "The Book" },
+  { href: "/speaking/", label: "Speaking" },
+  { href: "/about/", label: "About" },
+  { href: "/ai-native/", label: "The Book" },
 ] as const;
 
 /** Footer keeps Contact, for people who scroll to the bottom looking for it. */
-export const FOOTER_LINKS = [...NAV_LINKS, { href: "/contact", label: "Contact" }] as const;
+export const FOOTER_LINKS = [...NAV_LINKS, { href: "/contact/", label: "Contact" }] as const;
 
 export const PAGE_TITLES = {
   home: "Lorenzo de Leo, speaker on AI-native companies",
@@ -80,10 +80,10 @@ export const PAGE_DESCRIPTIONS = {
   writing:
     "The AI-Native Company, a living book written in public. AI-native means one hybrid system where humans and agents work at the same level and humans own the judgment. My bet is that the advantage goes to whoever builds it first.",
   about:
-    "Lorenzo de Leo is Managing Director of ENYA Ventures, an emerging pre-seed fund focused on AI-native founders in Spanish-speaking Latin America. Mathematician, a decade at Rokk3r, author of The AI-Native Company.",
+    "Lorenzo de Leo is Managing Director of ENYA Ventures, a pre-seed fund focused on AI-native founders in Spanish-speaking Latin America. Mathematician, a decade at Rokk3r, author of The AI-Native Company.",
   book: "The AI-Native Company, a living book written in public. Definition is the first chapter.",
   contact:
-    "Invite Lorenzo de Leo to speak. Tell him the event, the date and who's coming, and you'll shape the session together.",
+    "Invite Lorenzo de Leo to speak. Tell him the event, the date and who's coming.",
   espaciotecMetricas:
     "Qué métricas mirar según el tipo de negocio y la etapa de tu startup. Referencia de la Masterclass 4 de EspacioTec 2026: 15 tipos de negocio, tres etapas, y qué te dice cada señal.",
 } as const;

@@ -684,18 +684,13 @@ a.lv-inline:hover {
 
 .lv-logos {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--color-rule);
   border-left: 1px solid var(--color-rule);
-}
-@media (min-width: 640px) {
-  .lv-logos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 @media (min-width: 1000px) {
   .lv-logos {
@@ -706,19 +701,19 @@ a.lv-inline:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 6.5rem;
-  padding: 1rem 1.25rem;
+  height: 5.25rem;
+  padding: 0.7rem 0.55rem;
   border-right: 1px solid var(--color-rule);
   border-bottom: 1px solid var(--color-rule);
 }
 .lv-logos img {
   width: auto;
-  max-width: 100%;
-  height: calc(2rem * var(--logo-scale, 1));
-  max-height: 3.5rem;
+  max-width: 86%;
+  height: 2.15rem;
+  max-height: 2.15rem;
   object-fit: contain;
   filter: brightness(0);
-  opacity: 0.68;
+  opacity: 0.78;
 }
 
 /* ---------------------------------------------------------------------------

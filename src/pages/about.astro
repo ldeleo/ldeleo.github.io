@@ -3,27 +3,33 @@ import SiteLayout from "@/layouts/SiteLayout.astro";
 import Img from "@/components/site/Img.astro";
 import CtaBand from "@/components/site/CtaBand.astro";
 import { personJsonLd } from "@/lib/structured-data";
-import { CTA_BOOK_HREF, ENYA_URL, PAGE_DESCRIPTIONS, PAGE_TITLES } from "@/lib/constants";
+import { CTA_BOOK_HREF, ENYA_URL, FUND_LINE, PAGE_DESCRIPTIONS, PAGE_TITLES } from "@/lib/constants";
 
 /* Track-record numbers follow the approved bio (memory: canonical short bio,
    Sept 14 2026): a decade at Rokk3r, 40+ portfolio companies, 30,000+ 10xU
    learners. No "100 innovation projects". Check deck and one-pager when any
    of these change. */
-const chapters = [
+type Chapter = {
+  year: string;
+  title: string;
+  body: string;
+  link?: { href: string; label: string };
+};
+const chapters: Chapter[] = [
   {
     year: "2003",
     title: "Mathematics",
     body: "He taught in the math faculty at Universidad Complutense de Madrid from 2003 to 2007, alongside the doctorate. The habit from those years is the one he still trusts: reduce a problem to what it actually is before touching it.",
   },
   {
-    year: "",
+    year: "2008",
     title: "ARQUIMEA",
     body: "At ARQUIMEA, an aerospace spin-off of Universidad Carlos III, he led technology-transfer programs across space, robotics, defense, and health. It was the first job turning research into products, and he was responsible for securing the funding to do it.",
   },
   {
     year: "2014",
     title: "Rokk3r",
-    body: "A decade at Rokk3r, the last seven years as Managing Partner, with more than 40 portfolio companies. There he created 10xU, its education platform for founders, with more than 30,000 learners in the region.",
+    body: "Rokk3r has more than 40 portfolio companies. There he created 10xU, its education platform for founders, with more than 30,000 learners in the region.",
   },
   {
     year: "2021",
@@ -31,14 +37,15 @@ const chapters = [
     body: "From 2021 he designed and ran accelerator programs for the Algorand Foundation, Polygon, Moonbeam (Polkadot), Banco Davivienda and Bridge for Billions, and mentored founders at Techstars, the Founder Institute, Parallel18 and eMerge Americas. Those years taught him to tell a real technology shift from a loud one, a distinction he uses now.",
   },
   {
-    year: "2025",
+    year: "2026",
     title: "ENYA Ventures",
-    body: "",
+    body: "After many years on the building side of venture, working with founders and VCs across Latin America, Lorenzo saw a large opportunity to serve them, and he had the know-how and the network to do it. At the same time, the technology behind AI-native organizations had matured enough to build on. ENYA is where the two met: his move to the investment side of venture, at the right moment and with the right structure, an AI-native firm from day one, with one human and a team of agents.",
+    link: { href: ENYA_URL, label: "Learn more at enya.vc" },
   },
 ];
 ---
 
-<SiteLayout title={PAGE_TITLES.about} description={PAGE_DESCRIPTIONS.about} path="/about" jsonLd={personJsonLd()}>
+<SiteLayout title={PAGE_TITLES.about} description={PAGE_DESCRIPTIONS.about} path="/about/" jsonLd={personJsonLd()}>
   <section class="ld-pagehead">
     <div class="ld-wrap">
       <p class="ld-label">About</p>
@@ -61,10 +68,10 @@ const chapters = [
       </figure>
       <div class="ld-prose" style="max-width: 62ch;">
         <p>
-          Lorenzo de Leo is Managing Director of <a href={ENYA_URL} target="_blank" rel="noopener noreferrer">ENYA Ventures</a>, an emerging pre-seed fund focused on AI-native founders in Spanish-speaking Latin America.
+          Lorenzo de Leo is Managing Director of <a href={ENYA_URL} target="_blank" rel="noopener noreferrer">ENYA Ventures</a>, {FUND_LINE}.
         </p>
         <p>
-          He started in pure mathematics, with a PhD from Universidad Complutense de Madrid. He then spent a decade at Rokk3r, the last seven years as Managing Partner, with more than 40 portfolio companies, where he created 10xU, its education platform for founders, with more than 30,000 learners in the region.
+          He started in pure mathematics, with a PhD from Universidad Complutense de Madrid. He then spent a decade at Rokk3r, the Miami venture builder, the last seven years as Managing Partner.
         </p>
         <p>
           He runs ENYA Ventures as its only human, with AI agents that make it possible for one person to run a full fund.
@@ -86,6 +93,11 @@ const chapters = [
               <div>
                 <h2>{chapter.title}</h2>
                 {chapter.body && <p>{chapter.body}</p>}
+                {chapter.link && (
+                  <p>
+                    <a href={chapter.link.href} target="_blank" rel="noopener noreferrer">{chapter.link.label}</a>
+                  </p>
+                )}
               </div>
             </li>
           ))

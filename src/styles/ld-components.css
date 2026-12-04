@@ -2,7 +2,8 @@
    Class prefix ld-. Every value is a token or a step from README.md. */
 
 /* ---- Base ---------------------------------------------------------------- */
-.ld-page{margin:0;background:var(--ld-white);color:var(--ld-ink);font:400 var(--ld-size-body)/var(--ld-leading-body) var(--ld-font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.ld-page{--ld-header-h:64px;margin:0;background:var(--ld-white);color:var(--ld-ink);font:400 var(--ld-size-body)/var(--ld-leading-body) var(--ld-font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.ld-page :where(h1,h2,h3,h4,[id]){scroll-margin-top:calc(var(--ld-header-h) + 16px)}
 /* the resets use :where() so they never outrank a component rule */
 :where(.ld-page) *,:where(.ld-page) *::before,:where(.ld-page) *::after{box-sizing:border-box;min-width:0}
 :where(.ld-page) a{color:inherit}
@@ -18,14 +19,14 @@
 .ld-statement.ld-xl{font-size:clamp(46px,6.6vw,108px);max-width:16ch}
 
 /* ---- Header and footer --------------------------------------------------- */
-.ld-header{position:absolute;inset:0 0 auto;z-index:5;color:var(--ld-white)}
-.ld-header .ld-wrap{display:flex;align-items:center;gap:28px;height:84px}
+.ld-header{position:sticky;top:0;z-index:30;color:var(--ld-white);background:rgba(11,11,12,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.ld-header .ld-wrap{display:flex;align-items:center;gap:28px;height:var(--ld-header-h)}
 .ld-mark{font-stretch:var(--ld-stretch-display);font-weight:800;font-size:22px;text-transform:uppercase;text-decoration:none;letter-spacing:.01em;margin-right:auto}
 .ld-nav{display:flex;gap:26px;font-size:15px}
 .ld-nav a{text-decoration:none;opacity:.85}
 .ld-nav a:hover,.ld-nav a[aria-current]{opacity:1}
 .ld-footer{background:var(--ld-ink);color:var(--ld-muted-dark);padding-block:40px;font-size:15px}
-.ld-footer .ld-wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.ld-footer .ld-wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:20px 40px}
 .ld-footer .ld-mark{color:var(--ld-white);font-size:20px}
 .ld-footer a{text-decoration:none}
 .ld-footer a:hover{color:var(--ld-white)}
@@ -46,9 +47,10 @@ a:hover .ld-link::after,.ld-link:hover::after{transform:translateX(4px)}
 
 /* ---- The pen -------------------------------------------------------------- */
 .ld-pen{position:relative;display:inline-block;white-space:nowrap}
-.ld-pen svg{position:absolute;pointer-events:none;overflow:visible}
+.ld-pen svg{position:absolute;pointer-events:none;overflow:visible;max-width:none}
 .ld-pen path{fill:none;stroke:var(--ld-coral);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset var(--ld-time-pen) var(--ld-ease-pen) .25s}
-.ld-pen--ring svg{inset:-30% -22% -24% -20%;width:144%;height:154%}
+.ld-pen--ring{margin-right:.16em}
+.ld-pen--ring svg{inset:-28% -10% -22% -12%;width:122%;height:150%}
 .ld-pen--ring path{stroke-width:5}
 .ld-pen--under svg{left:-2%;bottom:-.08em;width:104%;height:.26em}
 .ld-pen--under path{stroke-width:4}
@@ -56,19 +58,21 @@ a:hover .ld-link::after,.ld-link:hover::after{transform:translateX(4px)}
 .ld-cta .ld-pen path{stroke:var(--ld-on-coral)}
 
 /* ---- Hero (home only) ----------------------------------------------------- */
-.ld-hero{position:relative;min-height:max(680px,100svh);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding-top:120px;background:var(--ld-ink);color:var(--ld-white)}
+.ld-hero{position:relative;min-height:max(620px,calc(100svh - var(--ld-header-h)));display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding-top:48px;background:var(--ld-ink);color:var(--ld-white)}
 .ld-hero picture,.ld-hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
 .ld-hero picture img{animation:ld-drift var(--ld-time-drift) ease-out both}
 @keyframes ld-drift{from{transform:scale(1.12)}to{transform:scale(1)}}
 .ld-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,11,12,.8) 0%,rgba(11,11,12,.62) 38%,rgba(11,11,12,.22) 52%,rgba(11,11,12,0) 60%),linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,0) 18%,rgba(11,11,12,0) 42%,rgba(11,11,12,.55) 72%,rgba(11,11,12,.88) 88%,#0b0b0c 100%)}
 .ld-hero>.ld-wrap{width:100%;padding-bottom:clamp(48px,6vw,88px)}
-.ld-hero__copy{max-width:min(780px,calc(54vw - var(--ld-gutter)))}
+.ld-hero__copy{max-width:min(780px,calc(54vw - var(--ld-gutter)));container-type:inline-size}
+.ld-hero .ld-statement.ld-xl{font-size:clamp(34px,11cqw,80px);max-width:none;line-height:.96}
+.ld-nowrap{white-space:nowrap}
 .ld-kicker{font-size:var(--ld-size-kicker);letter-spacing:-.01em;margin:0 0 .35em}
 .ld-lede{max-width:46ch;font-size:var(--ld-size-lede);margin-top:26px}
 .ld-hero .ld-lede{color:#e4e1dc}
 
 /* ---- Page header (every page but home) ------------------------------------ */
-.ld-pagehead{background:var(--ld-ink);color:var(--ld-white);padding:calc(84px + clamp(56px,7vw,104px)) 0 clamp(56px,7vw,96px)}
+.ld-pagehead{background:var(--ld-ink);color:var(--ld-white);padding:clamp(40px,5vw,72px) 0 clamp(48px,6vw,88px)}
 .ld-pagehead .ld-lede{color:var(--ld-soft-dark)}
 .ld-pagehead__meta{margin-top:22px;color:var(--ld-muted-dark);font-size:var(--ld-size-small);font-weight:600;display:flex;flex-wrap:wrap;gap:6px 18px}
 
@@ -121,12 +125,12 @@ a:hover .ld-link::after,.ld-link:hover::after{transform:translateX(4px)}
 .ld-feature figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .ld-quote{font-size:var(--ld-size-quote);line-height:1.08;font-weight:700;letter-spacing:-.03em}
 .ld-q{color:var(--ld-coral-text)}
-.ld-cite{margin-top:24px;color:var(--ld-muted);font-size:16px}
-.ld-cite b{color:var(--ld-ink);font-weight:700}
+.ld-cite{margin-top:24px;color:var(--ld-muted);font-size:16px;letter-spacing:0;font-stretch:normal;font-weight:500}
+.ld-cite b{color:var(--ld-ink);font-weight:700;letter-spacing:0;font-stretch:normal}
 .ld-quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px);margin-top:clamp(56px,7vw,88px)}
 .ld-quotes blockquote{margin:0;border-top:var(--ld-rule-heavy) solid var(--ld-ink);padding-top:16px;font-size:16px;display:flex;flex-direction:column;gap:16px}
-.ld-quotes footer{margin-top:auto;font-size:var(--ld-size-small);color:var(--ld-muted)}
-.ld-quotes footer b{display:block;color:var(--ld-ink);font-size:15px}
+.ld-quotes footer{margin-top:auto;font-size:var(--ld-size-small);color:var(--ld-muted);letter-spacing:0;font-stretch:normal}
+.ld-quotes footer b{color:var(--ld-ink);font-size:15px;letter-spacing:0;font-stretch:normal}
 
 /* ---- Closing band: the one coral fill on a page --------------------------- */
 .ld-cta{background:var(--ld-coral);color:var(--ld-on-coral);padding-block:var(--ld-section)}
@@ -209,11 +213,14 @@ a:hover .ld-link::after,.ld-link:hover::after{transform:translateX(4px)}
   .ld-actions .ld-btn{flex:1 1 auto}
   .ld-row{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:800px){
+  .ld-footer .ld-wrap{flex-direction:column;align-items:flex-start}
+}
 @media(max-width:600px){
-  .ld-header .ld-wrap{height:68px;gap:12px}
+  .ld-page{--ld-header-h:56px}
+  .ld-header .ld-wrap{gap:12px}
   .ld-mark{font-size:19px}
   .ld-header .ld-btn{min-height:44px;padding:0 16px;font-size:14px}
-  .ld-footer .ld-mark{flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){
   .ld-page *{animation:none!important;transition:none!important}

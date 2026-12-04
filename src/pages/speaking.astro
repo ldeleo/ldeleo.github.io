@@ -9,19 +9,20 @@ import { eventsJsonLd } from "@/lib/structured-data";
 import { publicUrl } from "@/lib/public-url";
 import { CTA_FULL, CTA_HREF, PAGE_DESCRIPTIONS, PAGE_TITLES } from "@/lib/constants";
 
-const featured = praiseById("volcano");
-const withLogos = [
-  { item: praiseById("davivienda"), logo: { src: "/images/logos/davivienda.webp", alt: "Banco Davivienda", wide: true } },
-  { item: praiseById("btg-pactual"), logo: { src: "/images/logos/btg.svg", alt: "BTG Pactual" } },
-  { item: praiseById("eduardo-hernandez"), logo: { src: "/images/logos/mxtw.svg", alt: "Mexico Tech Week", wide: true } },
-];
-const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
+const hostQuotes = [
+  "volcano",
+  "davivienda",
+  "btg-pactual",
+  "eduardo-hernandez",
+  "search-club-roberto",
+  "andrea-arnau",
+].map(praiseById);
 ---
 
 <SiteLayout
   title={PAGE_TITLES.speaking}
   description={PAGE_DESCRIPTIONS.speaking}
-  path="/speaking"
+  path="/speaking/"
   jsonLd={eventsJsonLd()}
 >
   <section class="ld-pagehead">
@@ -32,15 +33,20 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
   </section>
 
   <section class="ld-section">
-    <div class="ld-wrap" style="max-width: 68ch;">
-      <p class="ld-lede" style="margin-top: 0;">
-        I teach from my own work: the fund I run as its only human, and the book I write in public. I show what runs, what broke and what I'd do differently, in plain language, in English, Spanish or Italian.
-      </p>
-      <p style="margin-top: 1em;">
-        Before this, I was part of launching more than 40 startups in the US and Latin America, including my own education platform, and I've mentored hundreds of startups through the accelerator programs I designed and ran. Now AI sits at the level of infrastructure, not features, and a lot of that is changing. That's what I talk about: how organizations, roles and pace change, and how to get ahead of it instead of being dragged by it.
-      </p>
-      <div class="ld-actions">
-        <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
+    <div class="ld-wrap">
+      <div class="ld-intro">
+        <p class="ld-lede" style="margin-top: 0;">
+          I teach from my own work: the fund I run as its only human, and the book I write in public. I show what runs, what broke and what I'd do differently, in plain language.
+        </p>
+        <p>
+          Before this, I was part of launching more than 40 startups in the US and Latin America, including my own education platform, and I've mentored hundreds more through the accelerator programs I designed and ran.
+        </p>
+        <p>
+          Now AI sits at the level of infrastructure, not features, and a lot of that is changing. That's what I talk about: how organizations, roles and pace change, and how to navigate that change instead of reacting to it.
+        </p>
+        <div class="ld-actions">
+          <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
+        </div>
       </div>
     </div>
   </section>
@@ -48,34 +54,40 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
   <section id="sessions" class="ld-section ld-section--grey" aria-labelledby="sessions-title">
     <div class="ld-wrap">
       <p class="ld-label"><b>01</b> Sessions</p>
-      <h2 id="sessions-title" class="ld-display">Recent sessions.</h2>
-      <p>Three sessions I give now. Each is shaped for its audience, and yours will be too.</p>
+      <h2 id="sessions-title" class="ld-display">Three sessions.</h2>
+      <div class="ld-sessions-lead">
+        <p>AI-native is a vast subject: the infrastructure, the technology and the organization built around them, from the most technical side to the most human one. It can be intimidating, hard to navigate and especially hard to implement.</p>
+        <p>I take it apart and explain it so people can put it to use. People new to it leave with a clear picture. People who already know a lot leave with something new to try. And the big questions, like the future of work, become concrete.</p>
+      </div>
 
       <div class="lv-mt-12">
         {
           TALKS.map((talk) => (
-            <article class="ld-session" id={talk.id}>
+            <article class:list={["ld-session", !talk.sketch && "ld-session--text"]} id={talk.id}>
               <div class="ld-session__text">
                 <p class="lv-meta">{talk.index} · {talk.format} · {talk.length}</p>
                 <h3 class="ld-statement" style="font-size: clamp(32px, 4vw, 52px); max-width: 18ch;">{talk.title}</h3>
                 {talk.subtitle && <p class="ld-session__sub">{talk.subtitle}</p>}
-                <p><strong>For {talk.audience}.</strong> {talk.idea}</p>
+                <p class="ld-session__for"><strong>For {talk.audience}.</strong></p>
+                {talk.idea.map((paragraph) => <p>{paragraph}</p>)}
                 {talk.extra && <p class="lv-small">{talk.extra}</p>}
                 <h4>What the room leaves with</h4>
                 <ul class="lv-leaves">
                   {talk.takeaways.map((item) => <li>{item}</li>)}
                 </ul>
               </div>
-              <figure class="ld-session__fig">
-                <img
-                  src={publicUrl(talk.sketch.src)}
-                  alt={talk.sketch.alt}
-                  width="1280"
-                  height="720"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
+              {talk.sketch && (
+                <figure class="ld-session__fig">
+                  <img
+                    src={publicUrl(talk.sketch.src)}
+                    alt={talk.sketch.alt}
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              )}
             </article>
           ))
         }
@@ -98,12 +110,12 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
           <div><dt>Speaker kit</dt><dd>Bios, headshots and session descriptions, on request.</dd></div>
         </dl>
       </div>
-      <div class="lv-session__side" style="align-self: end;">
+      <aside class="ld-note">
         <p>Tell me the event, the date and who's coming, and we'll take it from there.</p>
         <div class="ld-actions">
           <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
         </div>
-      </div>
+      </aside>
     </div>
   </section>
 
@@ -112,16 +124,8 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
     <div class="ld-wrap">
       <p class="ld-label"><b>03</b> From the hosts</p>
       <h2 id="praise-title" class="ld-display">In their words.</h2>
-      <div class="lv-grid lv-mt-10">
-        <div style="grid-column: 1 / -1; max-width: 52rem;">
-          <Quote item={featured} variant="feature" logo={{ src: "/images/logos/volcano.webp", alt: "Volcano Summit", wide: true }} />
-        </div>
-      </div>
-      <div class="lv-quotes lv-quotes--3 lv-mt-12">
-        {withLogos.map(({ item, logo }) => <Quote item={item} variant="card" logo={logo} />)}
-      </div>
-      <div class="lv-quotes lv-quotes--2 lv-mt-6">
-        {plain.map((item) => <Quote item={item} variant="card" />)}
+      <div class="ld-host-quotes">
+        {hostQuotes.map((item) => <Quote item={item} variant="card" />)}
       </div>
     </div>
   </section>
@@ -137,16 +141,15 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
         </div>
       </div>
     </div>
-    <div class="lv-wrap lv-mt-16">
+    <div class="ld-wrap ld-selected">
       <h3 class="lv-h3">Selected stages</h3>
-      <ul class="lv-logos lv-mt-6">
+      <ul class="lv-logos">
         {
           SELECTED_STAGES.map((logo) => (
             <li>
               <img
                 src={publicUrl(logo.src)}
                 alt={logo.name}
-                style={`--logo-scale:${logo.scale}`}
                 loading="lazy"
                 decoding="async"
               />
@@ -161,50 +164,110 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
 </SiteLayout>
 
 <style>
-  .ld-session {
+  .ld-intro {
+    max-width: 60ch;
+    text-align: left;
+  }
+  .ld-intro p + p {
+    margin-top: 1.15em;
+  }
+  .ld-sessions-lead {
+    max-width: 60ch;
+    margin-top: 2.25rem;
     display: grid;
-    gap: 28px;
-    padding: 48px 0;
+    gap: 1.15em;
+  }
+  .ld-session {
+    --ld-session-gap: 1.35rem;
+    display: grid;
+    gap: 36px;
+    padding: 4.5rem 0;
     border-top: var(--ld-rule-heavy) solid var(--ld-ink);
   }
   .ld-session__text {
     min-width: 0;
     max-width: 68ch;
   }
+  .ld-session__text > * + * {
+    margin-top: var(--ld-session-gap);
+  }
+  .ld-session__text p + p {
+    margin-top: 1.2em;
+  }
+  .ld-session__text h3,
+  .ld-session__sub,
+  .ld-session__for {
+    margin-bottom: 0;
+  }
   .ld-session__text h4 {
-    margin: 28px 0 0;
+    margin-top: 2.5rem;
     font-size: 15px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
   .ld-session__sub {
-    margin: 8px 0 0;
     font-size: clamp(18px, 2vw, 24px);
     color: var(--ld-muted);
+  }
+  .ld-session .lv-leaves {
+    margin-top: 0.85rem;
+  }
+  .ld-session .lv-leaves li {
+    padding-top: 0.95rem;
+    padding-bottom: 0.95rem;
   }
   .ld-session__fig {
     margin: 0;
   }
   .ld-session__fig img {
-    width: 100%;
-    max-width: 280px;
+    width: min(100%, 28rem);
+    max-width: none;
     height: auto;
     display: block;
+    margin-inline: auto;
+    background: transparent;
+    mix-blend-mode: multiply;
   }
-  @media (max-width: 899px) {
-    .ld-session__fig {
-      order: -1;
-    }
+  .ld-host-quotes {
+    display: grid;
+    gap: 4.5rem;
+    margin-top: 3.5rem;
+    max-width: 66ch;
+  }
+  .ld-note {
+    margin-top: 3rem;
+    padding: 1.75rem 0 0.25rem;
+    border-top: var(--ld-rule-heavy) solid var(--ld-ink);
+    max-width: 36ch;
+  }
+  .ld-selected {
+    margin-top: 4.5rem;
+  }
+  .ld-selected h3 {
+    margin: 0 0 1.5rem;
   }
   @media (min-width: 900px) {
+    .ld-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.75fr);
+      gap: 3rem 4rem;
+      align-items: start;
+    }
+    .ld-note {
+      margin-top: 5.5rem;
+    }
     .ld-session {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       align-items: center;
-      column-gap: clamp(24px, 3vw, 48px);
+      column-gap: clamp(32px, 4vw, 64px);
+      padding: 5.5rem 0;
+    }
+    .ld-session--text {
+      grid-template-columns: minmax(0, 68ch);
     }
     .ld-session__fig img {
-      max-width: 420px;
       margin-left: auto;
+      margin-right: 0;
     }
   }
 </style>

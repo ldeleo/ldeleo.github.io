@@ -27,7 +27,7 @@ changelog:
 
 # Organization
 
-How people and agents divide the work: the roles, the size of the company, the people it hires and the rhythm of the days. In [Definition](/ai-native/definition#my-working-definition) I set out what I mean by an AI-native company: one hybrid system where humans and agents operate at the same level, and humans own the judgment. Here I look at what that system looks like from the inside of the company.
+How people and agents divide the work: the roles, the size of the company, the people it hires and the rhythm of the days. In [Definition](/ai-native/definition/#my-working-definition) I set out what I mean by an AI-native company: one hybrid system where humans and agents operate at the same level, and humans own the judgment. Here I look at what that system looks like from the inside of the company.
 
 Most of the org charts I see in startups were drawn for people. Each box is a role, each line says who reports to whom, and AI shows up as a tool inside the boxes. As agents take on a larger share of the execution, that drawing describes less and less of how the work actually moves.
 
@@ -119,7 +119,7 @@ Quality measures have two weaknesses. They lag, because a defect may surface mon
 
 The sixth rung measures change rather than level. Later in the same *Moonshots* episode, Salim described the question he asks the companies he works with: "How quickly does your system increase its own capability?" He went further, suggesting the benchmark should be "how quickly and how can you measure rate of improvement of your processes" rather than the process itself ([Moonshots #308, around 56:03](https://www.youtube.com/watch?v=x09f_BuJsoY)).
 
-I like this rung a lot, because it fits a company built as a system that learns, the kind I describe in [Definition](/ai-native/definition). A workflow where people and agents share one context should get better each time it runs, and a measure of that improvement rewards building the system rather than just using the tools. The weakness is that there is no common unit. One team's "rate of improvement" can't be compared with another's, which makes this rung easy to tell stories with and hard to check.
+I like this rung a lot, because it fits a company built as a system that learns, the kind I describe in [Definition](/ai-native/definition/). A workflow where people and agents share one context should get better each time it runs, and a measure of that improvement rewards building the system rather than just using the tools. The weakness is that there is no common unit. One team's "rate of improvement" can't be compared with another's, which makes this rung easy to tell stories with and hard to check.
 
 ### Revenue per employee
 
@@ -195,13 +195,13 @@ Putting the two kinds of function side by side suggests a practical order. A com
 
 ## Questions about the measurement
 
-These questions are not a second version of the [seven in Definition](/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer). Those ask how the company is built. These ask whether anyone running the company, or anyone looking at it, can see what the work of people and agents is worth.
+These questions are not a second version of the [seven in Definition](/ai-native/definition/#seven-questions-only-the-inside-of-a-company-can-answer). Those ask how the company is built. These ask whether anyone running the company, or anyone looking at it, can see what the work of people and agents is worth.
 
 A company's numbers rarely show how its work is done, so the useful move is to ask a few questions.
 
 The first is what the company spends on AI per person each month, and what that spending produced last quarter. Most people can answer the first half. Far fewer can answer the second, and how they handle that gap is the interesting part. The second is which workflow has been rebuilt around agents from start to finish, and what a finished outcome in that workflow costs now compared with before. The third is how they know the agents' work is right: who checks it, and how many mistakes got through last month. The fourth is what a top performer at the company looks like today that they would not have looked like two years ago.
 
-The third question is about whether quality shows up as a number. Who signs for the result is a different question. It is the fourth of the [seven in Definition](/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer).
+The third question is about whether quality shows up as a number. Who signs for the result is a different question. It is the fourth of the [seven in Definition](/ai-native/definition/#seven-questions-only-the-inside-of-a-company-can-answer).
 
 ## Written in the open
 

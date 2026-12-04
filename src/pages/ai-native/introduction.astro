@@ -1,13 +1,13 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import { BOOK_HREF, BOOK_TITLE, BOOK_TOPICS, SPINE } from "@/data/book";
+import { BOOK_TITLE, SPINE } from "@/data/book";
 import { peopleDiagramHtml } from "@/lib/diagrams.mjs";
 import { publicUrl } from "@/lib/public-url";
 import ShareSelection from "@/components/book/ShareSelection.astro";
 import { SITE_URL } from "@/lib/constants";
 import { canonicalUrl } from "@/lib/meta";
 
-const path = "/ai-native/introduction";
+const path = "/ai-native/introduction/";
 const title = `${BOOK_TITLE}, a living book, Lorenzo de Leo`;
 const description =
   "A living book about a kind of company that has only recently become possible: one built as a single hybrid system, where people and AI agents work at the same level and people own the judgment. Written in public.";
@@ -40,13 +40,10 @@ const jsonLd = {
           <span>Living book · written in public</span>
         </p>
         <div class="topic-prose">
-          <h1>{BOOK_TITLE}</h1>
           <p>
-            This is a living book about a kind of company that has only recently become possible: one built as a single
-            hybrid system, where people and AI agents work at the same level, each with a part of its own to play, and
-            people own the judgment. What that company looks like
-            from the inside is still an open question, at least for me, and this book is my attempt to work it out in
-            public, drawing on my own experience and on what others are building and writing.
+            People and agents work at the same level here, each with a part of its own to play, and people own the
+            judgment. What that company looks like from the inside is still an open question, at least for me, and
+            this is where I work it out, from my own experience and from what others are building and writing.
           </p>
           <p>
             Much of what I get to read about AI in business is about tools: which ones to buy, which tasks they take
@@ -97,7 +94,7 @@ const jsonLd = {
           <p>
             That difference is why I also say the advantage goes to whoever starts building that system first. A company
             that only adds tools mostly gets faster at what it already does. A company built as one system can also
-            learn from its own work, and that learning compounds. <mark class="book-mark">I hold that as a view to test, not as a law,</mark> and the <a href={publicUrl("/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer")}>Definition</a> chapter gives seven questions for seeing where a company
+            learn from its own work, and that learning compounds. I hold that as a view to test, not as a law, and the <a href={publicUrl("/ai-native/definition/#seven-questions-only-the-inside-of-a-company-can-answer")}>Definition</a> chapter gives seven questions for seeing where a company
             stands today.
           </p>
           <p>
@@ -121,79 +118,54 @@ const jsonLd = {
           <p>
             The outer band is that shared knowledge, and the diagram does not prescribe what it looks like. It can be a
             full second brain, as it is in my own setup, or the working memory of a single agent that a team talks to;
-            the <a href={publicUrl("/ai-native/technology")}>Technology</a> chapter compares the two. Each topic in this book takes one part of this picture and looks at
-            it closely, and the <a href={publicUrl("/ai-native/definition#my-working-definition")}>Definition</a> chapter explains the working definition behind it.
+            the <a href={publicUrl("/ai-native/technology/")}>Technology</a> chapter compares the two. Each topic in this book takes one part of this picture and looks at
+            it closely, and the <a href={publicUrl("/ai-native/definition/#my-working-definition")}>Definition</a> chapter explains the working definition behind it.
           </p>
           <p>
             This is a living book: each topic carries a version number and a public changelog, so when my view changes,
             you can see what I thought before and why it moved. Why I write it this way is in
             <a href="#written-in-public">Written in public</a>, at the end of this page.
           </p>
-          <h2 id="the-six-topics">The six topics</h2>
-          <p>
-            The book is organized in six topics. <a href={publicUrl("/ai-native/definition")}>Definition</a>, <a href={publicUrl("/ai-native/technology")}>Technology</a>, and <a href={publicUrl("/ai-native/organization")}>Organization</a> are in this edition. Judgment is the next chapter, and Building and Investing follow. They will appear here when they are published. Where I have written
-            about a topic before, you'll find a link to that earlier piece under it.
-          </p>
-          <p>
-            If you're a founder, start with the <a href={publicUrl("/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer")}>seven questions</a> in Definition and <a href={publicUrl("/ai-native/technology#if-you-want-to-try-one")}>"If you want to try one"</a> in Technology.
-          </p>
-          <!-- v1.0 edition: Definition, Technology, and Organization are published. Judgment, Building, and Investing stay on this list as planned chapters. -->
-          <ol class="book-topics">
-            {
-              BOOK_TOPICS.map((topic, index) => (
-                <li class:list={["book-topic", !topic.href && "is-soon"]}>
-                  <p class="book-topic-kicker">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <div class="book-topic-heading">
-                    {topic.href ? (
-                      <a class="book-topic-title" href={topic.href}>
-                        {topic.title}
-                      </a>
-                    ) : (
-                      <p class="book-topic-title" title="Coming soon">
-                        {topic.title}
-                      </p>
-                    )}
-                    {!topic.href && (
-                      <span class="soon" title="Coming soon">
-                        Coming soon
-                      </span>
-                    )}
-                  </div>
-                  <p class="book-topic-line">{topic.line}</p>
-                  {topic.source && (
-                    <p class="book-source">
-                      Earlier writing:{" "}
-                      <a href={topic.source.href} target="_blank" rel="noopener noreferrer">
-                        {topic.source.title}
-                        <span class="new-tab"> (opens in a new tab)</span>
-                      </a>
-                    </p>
-                  )}
-                </li>
-              ))
-            }
-          </ol>
           <h2 id="written-in-public">Written in public</h2>
           <p>
-            The picture I keep coming back to is learning to drive a car that is already on the road while it is still
-            being built around you. Writing about AI-native companies feels like that to me, so I write from the
-            driver's seat and say so. Each chapter keeps a version and a changelog, so when a view moves, the date stays with it.
+            This living book is being written in public, one topic at a time. I call it a living book because each
+            topic carries a version number and a changelog, and it keeps changing as I learn. When a view changes, I
+            won't quietly rewrite the page. Every change is recorded there with its date, so you can see what I thought
+            before and why it moved.
           </p>
-          <figure class="book-illustration">
-            <img
-              src={publicUrl("/images/book/car-still-being-built.webp")}
-              width="1280"
-              height="560"
-              alt="A hand-drawn car driving forward while its rear half is still a sketch and parts fly in to be attached"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption class="diagram-caption">Learning to drive a car that is still being built.</figcaption>
-          </figure>
+          <p>
+            I don't think of that as changing my mind so much as keeping up. The ground is moving: new tools and models
+            keep unlocking things that were not possible a few months earlier, and each one can change what a company
+            should do next. Staying open and attentive is more useful to me than defending an opinion I formed earlier.
+          </p>
+          <p>
+            The picture I keep coming back to is learning to drive a car that is already on the road while it is still
+            being built around you. You cannot pull over and wait for the finished model, and the wheels are being
+            fitted as you go, so part of learning to drive is learning how the car behaves as it changes. Writing about
+            AI-native companies feels like that to me, so I write from the driver's seat and say so.
+          </p>
+          <p>
+            For the same reason, I would not want to write a book about AI-native companies, print it and treat it as
+            if it will last. A web book that keeps its dates and its changes in view suits the subject better.
+          </p>
+          <p>
+            I am doing this in the open on purpose, so the changes stay visible. The value of this book lies at least
+            as much in the effort of writing and reading it, testing each idea against a company you know, as in
+            whatever truth it contains.
+          </p>
+          <p>
+            The same applies to AI more generally, and it is how I would suggest approaching it. You cannot wait for
+            the perfect tool to be built and shipped to you, so that all that is left is to download it and use it. The
+            value comes from getting your hands dirty: trying something, redoing it, learning what worked and
+            unlearning what did not.
+          </p>
+          <p>
+            There is a precedent I find encouraging. As I understand the history, "<a href={publicUrl("/ai-native/definition/#a-lesson-from-cloud-native")}>cloud-native</a>" was used in many
+            different ways until a community wrote a definition down and kept maintaining it in the open. This book is
+            one person keeping a set of pages, not a foundation, but the practice is the same.
+          </p>
           <nav class="topic-pager" aria-label="Chapters">
-            <a class="pager-next" href="/ai-native/definition">
+            <a class="pager-next" href="/ai-native/definition/">
               <span class="pager-kicker">Next</span>
               Definition
             </a>

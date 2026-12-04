@@ -1,6 +1,6 @@
 # lorenzodeleo.com
 
-Lorenzo de Leo's site. He speaks and writes about AI-native companies, and he is building ENYA Ventures, an emerging pre-seed fund focused on AI-native founders in Spanish-speaking Latin America. Speaking is the bookable action. This is not a services site.
+Lorenzo de Leo's site. He speaks and writes about AI-native companies, and he is building ENYA Ventures, a pre-seed fund focused on AI-native founders in Spanish-speaking Latin America. Speaking is the bookable action. This is not a services site.
 
 ## Stack
 

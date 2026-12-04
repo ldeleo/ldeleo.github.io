@@ -12,7 +12,7 @@ export default defineConfig({
   site: "https://lorenzodeleo.com",
   base: previewBase,
   output: "static",
-  trailingSlash: "never",
+  trailingSlash: "always",
   build: {
     // Keep CSS in the head. A stylesheet link after </body> paints the
     // page unstyled and shifts the whole viewport.

@@ -1,39 +1,20 @@
 ---
 import type { PraiseItem } from "@/data/praise";
-import { publicUrl } from "@/lib/public-url";
 
 type Props = {
   item: PraiseItem;
   variant?: "feature" | "card" | "plain";
-  logo?: { src: string; alt: string; wide?: boolean };
   class?: string;
 };
 
-const { item, variant = "card", logo, class: extra } = Astro.props;
+const { item, variant = "card", class: extra } = Astro.props;
 const who = [item.role, item.org].filter(Boolean).join(", ");
 ---
 
 <blockquote class:list={[variant === "feature" ? "ld-quote" : "ld-quote-card", extra]}>
-  {
-    logo && (
-      <img
-        src={publicUrl(logo.src)}
-        alt={logo.alt}
-        loading="lazy"
-        decoding="async"
-        style="height: 28px; width: auto; margin-bottom: 16px;"
-      />
-    )
-  }
-  <p>
-    <span class="ld-q">“</span>
-    {item.quote}
-    <span class="ld-q">”</span>
-  </p>
+  <p><span class="ld-q">“</span>{item.quote}<span class="ld-q">”</span></p>
   <footer class={variant === "feature" ? "ld-cite" : undefined}>
-    <b>{item.name}</b>
-    {who}
-    {item.event && <> · {item.event}</>}
+    <b>{item.name}</b>{who ? <>, {who}</> : null}{item.event && <> · {item.event}</>}
   </footer>
 </blockquote>
 
@@ -53,8 +34,17 @@ const who = [item.role, item.org].filter(Boolean).join(", ");
     color: var(--ld-muted);
   }
   .ld-quote-card footer b {
-    display: block;
+    display: inline;
     color: var(--ld-ink);
     font-size: 15px;
+    letter-spacing: 0;
+    font-stretch: normal;
+  }
+  .ld-cite,
+  .ld-quote footer,
+  .ld-quote-card footer {
+    letter-spacing: 0;
+    font-stretch: normal;
+    font-weight: 500;
   }
 </style>
