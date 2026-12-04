@@ -35,8 +35,7 @@ export const BOOK_TOPICS: BookTopic[] = [
   },
   {
     title: "Judgment",
-    line: "When an agent does the work, who signs for the result? And what does a company deliberately choose not to automate? From execution to criteria looks at how people's work moves from execution to criteria and supervision.",
-    href: "/ai-native/judgment",
+    line: "When an agent does the work, who signs for the result? And what does a company deliberately choose not to automate?",
     source: {
       title: "When building gets cheap, judgment is the company",
       href: ARTICLE_JUDGMENT_URL,
@@ -61,17 +60,23 @@ export const BOOK_TOPICS: BookTopic[] = [
   },
 ];
 
-/** Previous and next stops for a topic slug such as `ai-native/definition`. */
+/** Previous and next stops for a topic slug such as `ai-native/definition`. Unpublished topics are skipped when a published chapter is the real neighbor. */
 export function bookNeighbors(slug: string): { prev: BookLink; next?: BookLink } {
   const index = BOOK_TOPICS.findIndex((topic) => topic.href === `/${slug}`);
   const book: BookLink = { title: "The book", href: BOOK_HREF };
   if (index < 0) {
-    const first = BOOK_TOPICS[0];
-    return { prev: book, next: first.href ? { title: first.title, href: first.href } : undefined };
+    const first = BOOK_TOPICS.find((topic) => topic.href);
+    return { prev: book, next: first?.href ? { title: first.title, href: first.href } : undefined };
   }
-  const prevTopic = index === 0 ? book : toLink(BOOK_TOPICS[index - 1]);
-  const nextTopic = BOOK_TOPICS[index + 1];
-  return { prev: prevTopic, next: nextTopic ? toLink(nextTopic) : undefined };
+  const earlier = BOOK_TOPICS.slice(0, index).reverse();
+  const prevPublished = earlier.find((topic) => topic.href);
+  const later = BOOK_TOPICS.slice(index + 1);
+  const nextPublished = later.find((topic) => topic.href);
+  const nextTopic = nextPublished ?? later[0];
+  return {
+    prev: prevPublished ? toLink(prevPublished) : book,
+    next: nextTopic ? toLink(nextTopic) : undefined,
+  };
 }
 
 function toLink(topic: BookTopic): BookLink {

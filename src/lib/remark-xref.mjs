@@ -5,12 +5,11 @@
 import { diagramHtml } from "./diagrams.mjs";
 
 const XREF = /\[→\s*([^:\]]+?):\s*([^\]]+?)\]/g;
-const TOPIC_REF = /\[(Definition|Technology|Organization|Judgment|Building|Investing)\](?!\()/g;
+const TOPIC_REF = /\[(Definition|Technology|Organization|Building|Investing)\](?!\()/g;
 const TOPIC_HREF = {
   Definition: "/ai-native/definition",
   Technology: "/ai-native/technology",
   Organization: "/ai-native/organization",
-  Judgment: "/ai-native/judgment",
 };
 
 function escapeHtml(value) {
