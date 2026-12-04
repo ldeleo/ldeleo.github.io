@@ -25,7 +25,7 @@ export type BookTopic = {
 export const BOOK_TOPICS: BookTopic[] = [
   {
     title: "Definition",
-    line: 'What people mean when they say "AI-native", the definition this book uses, and seven questions that guide a conversation about how far along a company is.',
+    line: "The definition this book uses, three kinds of company, and seven questions about how a company is built. Other people's definitions are at the end, as a reference.",
     href: "/ai-native/definition",
   },
   {
@@ -35,7 +35,7 @@ export const BOOK_TOPICS: BookTopic[] = [
   },
   {
     title: "Judgment",
-    line: 'When an agent does the work, who signs for the result? And what does a company deliberately choose not to automate? The first section, "From execution to criteria", looks at how people\'s work moves from execution to criteria and supervision, and is ready to read.',
+    line: "When an agent does the work, who signs for the result? And what does a company deliberately choose not to automate? From execution to criteria looks at how people's work moves from execution to criteria and supervision.",
     href: "/ai-native/judgment",
     source: {
       title: "When building gets cheap, judgment is the company",
@@ -44,7 +44,7 @@ export const BOOK_TOPICS: BookTopic[] = [
   },
   {
     title: "Organization",
-    line: 'What a company can look like when it is designed around people and agents together, rather than keeping the old org chart and adding AI to each box. Its first section, on how to measure what the work of agents is worth, is ready to read.',
+    line: "What a company can look like when it is designed around people and agents together, rather than keeping the old org chart and adding AI to each box, and how to measure what the work of agents is worth.",
     href: "/ai-native/organization",
   },
   {

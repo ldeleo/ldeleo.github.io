@@ -8,13 +8,13 @@ import { SITE_URL } from "@/lib/constants";
 import { canonicalUrl } from "@/lib/meta";
 
 const path = BOOK_HREF;
-const title = `${BOOK_TITLE}, a living book — Lorenzo de Leo`;
+const title = `${BOOK_TITLE}, a living book, Lorenzo de Leo`;
 const description =
   "A living book about a kind of company that has only recently become possible: one built as a single hybrid system, where people and AI agents work at the same level and people own the judgment. Written in public.";
 const canonical = canonicalUrl(path);
 const previewBase = import.meta.env.BASE_URL.replace(/\/$/, "");
 const shareUrl = `${SITE_URL}${previewBase}${path}`;
-const shareText = `${BOOK_TITLE} — Lorenzo de Leo`;
+const shareText = `${BOOK_TITLE}, Lorenzo de Leo`;
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Book",
@@ -29,8 +29,9 @@ const jsonLd = {
 <SiteLayout title={title} description={description} path={path} author="Lorenzo de Leo" jsonLd={jsonLd} reading>
   <section class="ld-pagehead">
     <div class="ld-wrap">
-      <p class="ld-label">Living book · written in public</p>
+      <p class="ld-label">First public edition · v1.0</p>
       <h1 class="ld-display ld-xl">{BOOK_TITLE}</h1>
+      <p class="ld-pagehead__meta"><span>Last updated: December 4, 2026</span></p>
     </div>
   </section>
   <div class="topic-shell book-landing">
@@ -82,7 +83,7 @@ const jsonLd = {
           <p>
             The second is the AI-enabled company (some say AI-enhanced), where people use AI as a tool. The same
             person asks an assistant to draft the update, and it takes a fraction of
-            the time. That is a real improvement, and I think it is where many of the startups I meet are today. But
+            the time. That is a real improvement, and it is where many of the startups I meet are today. But
             the structure has not changed: the person still collects the numbers, remembers the context and sends the
             result, and the assistant often starts each task knowing only what it was just told.
           </p>
@@ -97,11 +98,11 @@ const jsonLd = {
           <p>
             That difference is why I also say the advantage goes to whoever starts building that system first. A company
             that only adds tools mostly gets faster at what it already does. A company built as one system can also
-            learn from its own work, and I think that learning compounds. <mark class="book-mark">I hold that as a view to test, not as a law,</mark> and the <a href={publicUrl("/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer")}>Definition</a> chapter gives seven questions for seeing where a company
+            learn from its own work, and that learning compounds. <mark class="book-mark">I hold that as a view to test, not as a law,</mark> and the <a href={publicUrl("/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer")}>Definition</a> chapter gives seven questions for seeing where a company
             stands today.
           </p>
           <p>
-            To draw that system, I start from a belief of mine: <mark class="book-mark">I don't think AI will replace people; I think it will
+            To draw that system, I start from a belief of mine: <mark class="book-mark">AI will not replace people. It will
             enhance them.</mark> So the diagram below puts people in the middle, because they supply the criteria that
             everything else is judged against. Around them, people and agents share one loop, each with a role of its
             own and both working from the same context.
@@ -132,14 +133,13 @@ const jsonLd = {
           </p>
           <h2 id="the-six-topics">The six topics</h2>
           <p>
-            The book is organized in six topics, and it is still early. <a href={publicUrl("/ai-native/definition")}>Definition</a> and <a href={publicUrl("/ai-native/technology")}>Technology</a> are ready to read now. <a href={publicUrl("/ai-native/judgment")}>Judgment</a> and <a href={publicUrl("/ai-native/organization")}>Organization</a> each have their first section live, and the rest of those two topics is still being
-            written. Building and Investing will appear here when they are published. Where I have written
+            The book is organized in six topics. <a href={publicUrl("/ai-native/definition")}>Definition</a>, <a href={publicUrl("/ai-native/technology")}>Technology</a>, <a href={publicUrl("/ai-native/judgment")}>Judgment</a> and <a href={publicUrl("/ai-native/organization")}>Organization</a> are in this edition. Building and Investing will appear here when they are published. Where I have written
             about a topic before, you'll find a link to that earlier piece under it.
           </p>
           <p>
             If you're a founder, start with the <a href={publicUrl("/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer")}>seven questions</a> in Definition and <a href={publicUrl("/ai-native/technology#if-you-want-to-try-one")}>"If you want to try one"</a> in Technology.
           </p>
-          <!-- REVIEW BEFORE LAUNCH: this paragraph describes the preview as of Dec 2, 2026 (Definition and Technology complete; Judgment and Organization each have their first section). Lorenzo expects more sections, perhaps a couple per topic, by launch. Re-check which topics and sections are live, the "coming soon" labels and the card descriptions, and update this paragraph before the book goes public. -->
+          <!-- v1.0 edition: Definition, Technology, Judgment and Organization are published. Building and Investing stay on this list as planned chapters. -->
           <ol class="book-topics">
             {
               BOOK_TOPICS.map((topic, index) => (
@@ -179,23 +179,9 @@ const jsonLd = {
           </ol>
           <h2 id="written-in-public">Written in public</h2>
           <p>
-            This living book is being written in public, one topic at a time. I call it a living book because each
-            topic carries a version number and a changelog, and it keeps changing as I learn. That has a consequence
-            worth stating plainly: some of my views will change as I learn, and that's okay. When one does, I
-            won't quietly rewrite the page. Every change is recorded there with its date, so you can see what I thought
-            before and why it moved.
-          </p>
-          <p>
-            I don't think of that as changing my mind so much as keeping up. The ground is moving: new tools and models
-            keep unlocking things that were not possible a few months earlier, and each one can change what a company
-            should do next. In that situation, staying open and attentive seems more useful to me than defending an
-            opinion I formed earlier.
-          </p>
-          <p>
             The picture I keep coming back to is learning to drive a car that is already on the road while it is still
-            being built around you. You cannot pull over and wait for the finished model, and the wheels are being
-            fitted as you go, so part of learning to drive is learning how the car behaves as it changes. Writing about
-            AI-native companies feels like that to me, so I write from the driver's seat and say so.
+            being built around you. Writing about AI-native companies feels like that to me, so I write from the
+            driver's seat and say so.
           </p>
           <figure class="book-illustration">
             <img
@@ -208,29 +194,6 @@ const jsonLd = {
             />
             <figcaption class="diagram-caption">Learning to drive a car that is still being built.</figcaption>
           </figure>
-          <p>
-            For the same reason, I would not want to write a book about AI-native companies, print it and treat it as
-            if it will last. I doubt a text on this subject would stay accurate for a year, and that includes this one.
-            A web book that keeps its dates and its changes in view suits the subject better.
-          </p>
-          <p>
-            I am also doing this in the open on purpose. I want to show that it is okay to evolve, and to do it where
-            others can watch. You do not have to agree with me, and that is fine too. I think the value of this book
-            lies at least as much in the effort of writing and reading it, testing each idea against a company you
-            know, as in whatever truth it contains.
-          </p>
-          <p>
-            The same applies to AI more generally, and it is how I would suggest approaching it. You cannot wait for
-            the perfect tool to be built and shipped to you, so that all that is left is to download it and use it. The
-            value comes from getting your hands dirty: trying something, redoing it, learning what worked and
-            unlearning what did not. If you take that habit away from these pages, I will be happy even if you leave
-            with different conclusions from mine.
-          </p>
-          <p>
-            There is a precedent I find encouraging. As I understand the history, "<a href={publicUrl("/ai-native/definition#a-lesson-from-cloud-native")}>cloud-native</a>" was used in many
-            different ways until a community wrote a definition down and kept maintaining it in the open. This book is
-            one person keeping a set of pages, not a foundation, but the practice is the same.
-          </p>
           <nav class="topic-pager" aria-label="Chapters">
             <a class="pager-next" href="/ai-native/definition">
               <span class="pager-kicker">Next</span>

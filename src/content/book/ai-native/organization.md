@@ -4,11 +4,11 @@ book: "The AI-Native Company"
 topic: "Organization"
 slug: "ai-native/organization"
 lang: "en"
-description: "How a company is structured when people and agents work at the same level, starting with the question of how to measure what that work is worth. The first section of the Organization chapter."
+description: "How a company is structured when people and agents work at the same level, starting with the question of how to measure what that work is worth."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-16"
-dateModified: "2026-12-02"
-version: "v0.4"
+dateModified: "2026-12-04"
+version: "v1.0"
 keyPoints:
   - "Most org charts I see were drawn for people, with AI added inside each box. I would design for people and agents together, at the same level, with a person who answers for each result, and build agents around a goal or a task rather than a job title."
   - "If AI does more and more of the work inside a company, the obvious next question is how to measure what that work is worth, especially per person. I don't have a good answer yet, and from what I can find, nobody has a settled one."
@@ -17,53 +17,31 @@ keyPoints:
   - "I propose a rough first measure. It works at the level of a workflow rather than a person, and it sits next to two simple records of human judgment. It has real flaws, which I list."
   - "Even a sensible formula may be too inaccurate or too expensive to apply, so I don't think there is one universal measure. The practical place to start is the functions where work is already measured, and I'd like readers to argue with all of it."
 changelog:
-  - version: "v0.4"
-    date: "2026-12-02"
-    note: "Updated the opening to quote the December 2 definition."
-  - version: "v0.4"
-    date: "2026-12-02"
-    note: "Added an introduction on what changes in the structure when people and agents work at the same level: designing for both, not adding an agent to each box of the old org chart. Linked Judgment for the shift from execution to criteria and supervision. Added a drawing to \"Tokens spent.\" Cross-linked \"What I'd ask a founder\" with the seven questions in Definition."
-  - version: "v0.3"
-    date: "2026-12-02"
-    note: "Line fixes. The workflow return sits in its own block, the invitation is a share box, and the upcoming section is about the memory of every relationship."
-  - version: "v0.3"
-    date: "2026-12-01"
-    note: "Moved into the Organization chapter as its first section."
-  - version: "v0.2"
+  - version: "v1.0"
+    date: "2026-12-04"
+    note: "First public edition. Edit: the list of sections still to come is out, and the questions at the end are framed as questions any operator can ask about the measurement. No change of view."
+  - version: "Pre-release"
     date: "2026-11-16"
-    note: "Draft of \"I haven't found the KPI,\" written as a standalone essay."
+    note: "Drafts from November 16 through December 2. The November draft was the essay \"I haven't found the KPI.\" Later drafts moved it into this topic, added the opening on designing for people and agents together, and quoted the December 2 definition. Those were edits around the same measurement question."
 ---
 
 # Organization
 
-This chapter is about how people and agents divide the work: the roles, the size of the company, the people it hires and the rhythm of the days. In [Definition](/ai-native/definition#my-working-definition) I set out what I mean by an AI-native company: one hybrid system where humans and agents operate at the same level, and humans own the judgment. Here I look at what that system looks like from the inside of the company.
+How people and agents divide the work: the roles, the size of the company, the people it hires and the rhythm of the days. In [Definition](/ai-native/definition#my-working-definition) I set out what I mean by an AI-native company: one hybrid system where humans and agents operate at the same level, and humans own the judgment. Here I look at what that system looks like from the inside of the company.
 
-Most of the org charts I see in startups were drawn for people. Each box is a role, each line says who reports to whom, and AI shows up as a tool inside the boxes. As agents take on a larger share of the execution, I think that drawing describes less and less of how the work actually moves.
+Most of the org charts I see in startups were drawn for people. Each box is a role, each line says who reports to whom, and AI shows up as a tool inside the boxes. As agents take on a larger share of the execution, that drawing describes less and less of how the work actually moves.
 
-What I would try instead is to design people and agents as parts of the same system, at the same level. <mark class="book-mark">I don't mean that an agent has the same authority as a person.</mark> A person still decides, and a person still answers for the result. I mean that an agent is not a tool sitting in someone's drawer, and a person is not a leftover waiting to be automated away. Both do work in the company. Both can be wrong. I think the company has to be designed for that pair, not for people first and AI second.
+What I would try instead is to design people and agents as parts of the same system, at the same level. <mark class="book-mark">I don't mean that an agent has the same authority as a person.</mark> A person still decides, and a person still answers for the result. I mean that an agent is not a tool sitting in someone's drawer, and a person is not a leftover waiting to be automated away. Both do work in the company. Both can be wrong. The company has to be designed for that pair, not for people first and AI second.
 
-The way I first approached it, and the way I still see it done, is to leave the old recipe alone and drop a new ingredient into it. You take the org chart you already have and put an agent in each box: a CFO agent, a CMO agent, a support agent where the support team used to sit. That copied the old structure, including the parts that were already awkward. I would rather build an agent around a goal or a task, such as handling invoices and payments, than around a human job title. It is less exciting, but in my experience it is easier to build, and easier to check whether the agent is doing that job, sometimes even with a number. A new ingredient usually changes the recipe. That is the design question of this chapter, and I will come back to it in "Don't clone the org chart," in the list below.
+The way I first approached it, and the way I still see it done, is to leave the old recipe alone and drop a new ingredient into it. You take the org chart you already have and put an agent in each box: a CFO agent, a CMO agent, a support agent where the support team used to sit. That copied the old structure, including the parts that were already awkward. I would rather build an agent around a goal or a task, such as handling invoices and payments, than around a human job title. It is less exciting, but it has been easier to build, and easier to check whether the agent is doing that job, sometimes even with a number. A new ingredient usually changes the recipe. That is the design question.
 
 How many agents to have is a smaller question than it looks. In my own setup I have gone from many to one and back to a few. Technically, one agent that can call on others is often enough. I still keep more than one, mostly because it helps me keep kinds of work apart in my own head. That is a need for order, a psychological one, more than a technical one, and I don't pretend otherwise.
 
 The shift underneath the structure, from doing the work to setting criteria and supervising it, is the subject of [Judgment]. Here I stay with the structure. What I say about it comes from the startups I meet and from my own setup, so I offer it as observation rather than a model.
 
-This first section is ready to read now. It takes up a question I have not been able to settle: if agents do more and more of the work, how do you measure what that work is worth, especially per person?
+The question I have not been able to settle is this: if agents do more and more of the work, how do you measure what that work is worth, especially per person?
 
-I start with measurement because roles, size, hiring and rhythm only mean something if you can tell whether the arrangement is working. The section ends with the questions I ask founders about it, in [What I'd ask a founder](#what-id-ask-a-founder).
-
-The other sections of this chapter are still coming:
-
-- Don't clone the org chart
-- Two hours of AI, six hours of humans
-- Individual brains, the group brain, and the validator
-- Compressed is not understaffed
-- Revenue per employee is a denominator problem
-- Every hire has a growth-rate price
-- AI can remove the apprenticeship before the profession
-- The first 20% is the AI-era interview
-- Coase, revisited: why the AI-native firm is smaller
-- AI as the memory of every relationship
+I start with measurement because roles, size, hiring and rhythm only mean something if you can tell whether the arrangement is working. It ends with [questions about the measurement](#what-id-ask-a-founder).
 
 ## The question, as I heard it
 
@@ -85,11 +63,11 @@ The question of what the spending produced is the subject of this section. I'll 
 
 ## The ladder
 
-I think of the possible measures as rungs on a ladder. The lowest rungs measure what goes into the work and are easy to count. The higher rungs measure what comes out of it and are much harder to count. Every rung tells you something true, and every rung breaks in a specific way. The way it breaks is what makes the next rung necessary.
+The possible measures sit as rungs on a ladder. The lowest rungs measure what goes into the work and are easy to count. The higher rungs measure what comes out of it and are much harder to count. Every rung tells you something true, and every rung breaks in a specific way. The way it breaks is what makes the next rung necessary.
 
 ### Tokens spent
 
-The first rung is the one in Huang's example: how much AI each person consumes. It is cheap to measure and hard to argue with, and it does catch one real problem, which is people who don't use the tools at all. The difference between companies here is enormous. In Ramp's data on more than 85,000 US businesses, the top 1% of companies paying for AI spent a median of $10,199 per employee per month on it in October 2026, while the median company spent $16.32 ([Ramp AI Index](https://ramp.com/data/ai-index)). That gap is also why I keep saying that most startups I meet are not AI-native yet. At most companies, AI is still a small line item rather than the way the work gets done.
+The first rung is the one in Huang's example: how much AI each person consumes. It is cheap to measure and hard to argue with, and it does catch one real problem, which is people who don't use the tools at all. The difference between companies here is enormous. In Ramp's data on more than 85,000 US businesses, the top 1% of companies paying for AI spent a median of $10,199 per employee per month on it in October 2026, while the median company spent $16.32 ([Ramp AI Index](https://ramp.com/data/ai-index)). At most companies, AI is still a small line item rather than the way the work gets done.
 
 The trouble starts when the count becomes a goal. Economists know this pattern as Goodhart's law, usually stated in Marilyn Strathern's words: "When a measure becomes a target, it ceases to be a good measure." In 2026 it happened in public, with a name: "tokenmaxxing." At Meta, an employee built an internal leaderboard that celebrated heavy users as "Token Legends." In September 2026 the company told engineers it "will not use AI adoption dashboards or token counts to evaluate impact," and rewrote its review guidance to say that outcomes "can be supported by AI or other means" ([WIRED, September 2026](https://www.wired.com/story/meta-pushes-its-new-ai-agent-on-employees-but-eases-off-on-tokenmaxxing/)). Amazon retired an informal leaderboard called KiroRank in May 2026, after reports that employees were inflating their usage to climb it ([Business Insider, May 29, 2026](https://www.businessinsider.com/amazon-ai-leaderboard-tokenmaxxing-2026-5)).
 
@@ -155,7 +133,7 @@ Climbing the ladder, I notice a pattern. The lower rungs are easy to measure and
 
 The gap between individuals and companies shows up in survey data too. In McKinsey's 2026 State of AI survey, 80% of respondents said AI had improved their own productivity, but only 37% said it had any effect on their company's operating profit, about the same share as a year earlier ([McKinsey, August 25, 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)). People feel faster, and the company doesn't see it in its results. Economists have seen this before. In 1987 Robert Solow wrote that "you can see the computer age everywhere but in the productivity statistics," and the gains from computers took years of reorganization to show up ([Federal Reserve, Vice Chair Jefferson, November 13, 2026](https://www.federalreserve.gov/newsevents/speech/jefferson20261113a.htm)).
 
-I think the deeper reason the ladder stops short is the one I keep returning to in this book. When agents do more of the execution, a person's value moves to two other places. The first is deciding what should exist: what to build, what is worth doing and what criteria the work has to meet. I wrote about criteria at more length in ["When building gets cheap, judgment is the company"](https://lorenzodeleo.substack.com/p/when-building-gets-cheap-judgment), because once cost stops filtering the options, criteria have to do that job. The second is catching what the agents miss. Sequoia's Julien Bek drew the same line from a different direction: "Writing code is mostly intelligence. Knowing what to build next is judgement" ([Sequoia, March 2026](https://sequoiacap.com/article/services-the-new-software)). The question of who decides, by what criteria and who answers for the result belongs in [Judgment].
+The deeper reason the ladder stops short is the one I keep returning to. When agents do more of the execution, a person's value moves to two other places. The first is deciding what should exist: what to build, what is worth doing and what criteria the work has to meet. I wrote about criteria at more length in ["When building gets cheap, judgment is the company"](https://lorenzodeleo.substack.com/p/when-building-gets-cheap-judgment), because once cost stops filtering the options, criteria have to do that job. The second is catching what the agents miss. Sequoia's Julien Bek drew the same line from a different direction: "Writing code is mostly intelligence. Knowing what to build next is judgement" ([Sequoia, March 2026](https://sequoiacap.com/article/services-the-new-software)). The question of who decides, by what criteria and who answers for the result belongs in [Judgment].
 
 Both kinds of human value are hard to see in the numbers, for the same reason. A good decision often shows up as work that was never done, such as the feature nobody built or the project that was stopped early. A good catch shows up as a failure that never reached a customer. Most measures count things that happened, and judgment mostly shows up in things that didn't.
 
@@ -195,17 +173,17 @@ Writing a formula down is the easy part. The harder question, and I think it app
 
 Start with accuracy. The denominator asks for all the human hours a workflow consumed, including review and supervision. Most knowledge workers don't track their time, and those who do track it in rough blocks that are filled in afterward from memory. Supervision is the hardest part to capture, because it happens in small pieces scattered through the day: a glance at an agent's draft, a correction in a chat thread, a decision made in a meeting about something else. METR ran into a version of this in its 2026 study, noting that its measurements of time spent "are unreliable for the fraction of developers who use multiple AI agents concurrently" ([METR, February 2026](https://metr.org/blog/2026-02-24-uplift-update/)). If a research team paying developers to log their work struggles to measure time, an ordinary company will struggle more.
 
-Loaded cost has its own problem. The cost of an hour depends on choices an accountant has to make, such as how much office space, management time and benefits to assign to each person. Different reasonable choices produce different numbers. The value in the numerator is softer still, as I said above. So even with good effort, the ratio will be an estimate built from other estimates, and I think it is more honest to treat it as a direction of travel than as a precise figure.
+Loaded cost has its own problem. The cost of an hour depends on choices an accountant has to make, such as how much office space, management time and benefits to assign to each person. Different reasonable choices produce different numbers. The value in the numerator is softer still, as I said above. So even with good effort, the ratio will be an estimate built from other estimates, and it is more honest to treat it as a direction of travel than as a precise figure.
 
 Then there is the cost of measuring. Getting accurate results would mean time tracking, tagging work to workflows, reviewing outcomes and keeping the data clean. All of that takes time from the same people whose time is being measured, and it often needs new tools as well. Past a certain point the measurement starts to consume a meaningful share of the efficiency it is trying to prove. A small team that is rebuilding itself around agents may simply not be able to afford a precise answer.
 
 Finally, measuring changes the work. People who know their hours are being counted start to manage the count, which is Goodhart's law again. They may stop logging supervision because it makes the ratio look worse, or they may log it generously because it makes their role look essential. The two opposite games I described earlier, inflating usage and depressing results, would simply move to the new number. Any metric has to be designed with the assumption that people will respond to it.
 
-None of these problems makes the measure pointless, but it does change what I think the goal should be. <mark class="book-mark">The goal shouldn't be one precise number for the whole company. It should be a measure that is good enough to show direction, cheap enough to keep running and hard enough to game that people don't bother.</mark>
+None of these problems makes the measure pointless, but it does change what the goal should be. <mark class="book-mark">The goal shouldn't be one precise number for the whole company. It should be a measure that is good enough to show direction, cheap enough to keep running and hard enough to game that people don't bother.</mark>
 
 ## Start where the work is already measured
 
-Accepting that a measure can only be good enough, rather than exact, leads me away from looking for a universal formula. I think the measures have to depend on the goal of each function, and that the sensible place to begin is where the work is already counted and where a record from before AI exists.
+Accepting that a measure can only be good enough, rather than exact, leads me away from looking for a universal formula. The measures have to depend on the goal of each function, and the sensible place to begin is where the work is already counted and where a record from before AI exists.
 
 Some functions have been measured for decades. A customer service team already logs tickets, resolution times, re-opened cases and customer satisfaction. A sales team already tracks pipeline, conversion rates, deal size and the cost of acquiring a customer. A collections team knows how much it recovered and what it spent to recover it. In these functions, the shape of workflow return almost fills itself in. The outcome is a resolved ticket, a closed deal or a recovered payment, and the human and AI costs can be attached to it without inventing a new measurement system. The history of the research supports this. The best-known study of AI at work, by Erik Brynjolfsson and colleagues, was done in a customer support operation, measuring issues resolved per hour, and it found that the number of issues resolved per hour rose by about 14 to 15% on average, with much larger gains for newer and less experienced agents ([Brynjolfsson, Li and Raymond, *Quarterly Journal of Economics*, 2025](https://academic.oup.com/qje/article/140/2/889/7990658)). Stanford's 2026 AI Index makes the general point: the gains so far are "largest in structured, measurable work where outputs are easy to monitor" ([Stanford HAI, 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report/economy)).
 
@@ -213,24 +191,22 @@ Other roles are not quantified by nature. Strategy, product direction, design, r
 
 Putting the two kinds of function side by side suggests a practical order. A company can apply workflow return first in the functions that already have the data and a baseline, learn from it what the measure gets wrong, and only then decide how far it can stretch into the work that resists counting. The shape stays the same everywhere: value delivered, set against everything it took to deliver it, with human judgment kept visible beside the number. What changes from one function to the next is how each part gets measured, and how much precision the company can honestly claim.
 
-## What I'd ask a founder
+<a id="what-id-ask-a-founder"></a>
 
-These questions are not a second version of the [seven in Definition](/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer). Those ask how the company is built. These ask whether the company can see what the work of people and agents is worth.
+## Questions about the measurement
 
-The measurement problem looks different from an investor's point of view. A company's numbers rarely show how its work is done, so I find it more useful to ask a few questions. Most of the startups I meet are not AI-native yet, and the answers make that clear quickly, which is useful in itself.
+These questions are not a second version of the [seven in Definition](/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer). Those ask how the company is built. These ask whether anyone running the company, or anyone looking at it, can see what the work of people and agents is worth.
 
-The first question I ask is what the company spends on AI per person each month, and what that spending produced last quarter. Most founders can answer the first half. Far fewer can answer the second, and how they handle that gap tells me a lot. The second question is which workflow they have rebuilt around agents from start to finish, and what a finished outcome in that workflow costs now compared with before. The third is how they know the agents' work is right: who checks it, and how many mistakes got through last month. The fourth is what a top performer at the company looks like today that they would not have looked like two years ago.
+A company's numbers rarely show how its work is done, so the useful move is to ask a few questions.
 
-The third question is about whether you can see quality as a number. Who signs for the result is a different question. It is the fourth of the [seven in Definition](/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer), and I come back to it in [Judgment].
+The first is what the company spends on AI per person each month, and what that spending produced last quarter. Most people can answer the first half. Far fewer can answer the second, and how they handle that gap is the interesting part. The second is which workflow has been rebuilt around agents from start to finish, and what a finished outcome in that workflow costs now compared with before. The third is how they know the agents' work is right: who checks it, and how many mistakes got through last month. The fourth is what a top performer at the company looks like today that they would not have looked like two years ago.
 
-I'll come back to those questions in [Investing], later in the book.
+The third question is about whether quality shows up as a number. Who signs for the result is a different question. It is the fourth of the [seven in Definition](/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer), and it comes back in [Judgment].
 
-## What's next
+## Written in the open
 
-I am writing this book in public, and this section is a good example of why. I have laid out the measures I tried, why each one breaks, a first version of my own and the practical reasons it may not survive contact with a real company. I expect all of it to change.
+I am writing this book in public, and the measurement question is a good example of why. I have laid out the measures I tried, why each one breaks, a first version of my own and the practical reasons it may not survive contact with a real company. I expect all of it to change.
 
 [[cta:measure]]
 
 When a reader changes my mind, I'll update this page, record the change and the date in the changelog, and credit the reader with their permission.
-
-The rest of this chapter is still ahead: how the work is divided, how large the company is, who gets hired and how the days run. I'll publish those sections here as they are ready.
