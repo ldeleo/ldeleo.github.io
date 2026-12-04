@@ -100,7 +100,7 @@ Put the four side by side and one thing stands out to me. In none of these cases
 
 ## Seven questions only the inside of a company can answer
 
-An angel investor who sees pitch decks in both New York and Bogotá told me something that frames this section. In New York, she said, it's visible in the pitch whether a company is AI-native. In Latin America, most pitches still say "we have this business model, and we use AI for this part of the process," which leaves the obvious question unanswered: what does that change? The difference she sees is real and worth noticing. I think it says more about how pitches are written than about what gets built, and the Latin American companies I look for may be built with less capital and closer to the customer. Either way, a pitch, however clear, can only show what a company means to be. The questions below are about what it has actually built.
+An angel investor who sees pitch decks in both New York and Bogotá told me something that frames this section. In New York, she said, it's visible in the pitch whether a company is AI-native. In Latin America, most pitches still say "we have this business model, and we use AI for this part of the process," which leaves the obvious question unanswered: what does that change? The difference she sees is real and worth noticing. I think it says more about how pitches are written than about what gets built, and the Latin American companies I look for may reach the next proof point with fewer people and more flexible spend, closer to the customer. Compute can be cut without firing anyone. From what I see, that is not the same thing as a smaller total bill. Either way, a pitch, however clear, can only show what a company means to be. The questions below are about what it has actually built.
 
 That is the practical problem. You can't see how a company is built from its website or its product, and companies rarely publish their internal setup. Most startups I meet are not AI-native yet, and even the ones that describe themselves that way are usually only part of the way there. So the questions have to be asked in conversation, and they have to ask for evidence. <mark class="book-mark">The useful answer is not the company's policy but the last time something actually happened.</mark>
 
@@ -232,7 +232,7 @@ All three views are useful, and I use each of them when I look at a company. The
 
 I expect the label to fade. What will be left is the design question: how do people and agents work as one hybrid system, and who builds that system first?
 
-The Latin American companies I look for will probably look different from the US examples on this page. I expect them to be built with less capital, closer to the customer and with less room for fake progress. The questions are the same.
+The Latin American companies I look for will probably look different from the US examples on this page. I expect them to learn more per dollar, closer to the customer and with less room for fake progress. That doesn't always mean a smaller total bill: as they scale, part of the cost can move from people to models, the same way a company can look lean on headcount while giving most of each dollar to the models ([Organization](/ai-native/organization#revenue-per-employee)). The advantage I care about is a faster learning loop per dollar, and less risk of dying while waiting for a scarce follow-on round. The questions are the same.
 
 ## Sources
 
