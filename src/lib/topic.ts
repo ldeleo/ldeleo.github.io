@@ -28,14 +28,34 @@ export function topicHeadings(markdown: string): { text: string; id: string; lev
   return headings;
 }
 
-/** "2026-11-13" → "Nov 13, 2026", without a timezone shift. */
-export function formatTopicDate(iso: string): string {
+/**
+ * Book dates are America/New_York calendar dates, stored as YYYY-MM-DD.
+ * Noon UTC is still that same calendar day in New York year-round.
+ */
+function newYorkInstant(iso: string): Date {
   const [year, month, day] = iso.split("-").map(Number);
-  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-US", {
+  return new Date(Date.UTC(year, month - 1, day, 12));
+}
+
+const NEW_YORK = "America/New_York";
+
+/** "2026-12-03" → "Dec 3, 2026". */
+export function formatTopicDate(iso: string): string {
+  return newYorkInstant(iso).toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
     year: "numeric",
-    timeZone: "UTC",
+    timeZone: NEW_YORK,
+  });
+}
+
+/** "2026-12-03" → "December 3, 2026". */
+export function formatTopicDateLong(iso: string): string {
+  return newYorkInstant(iso).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: NEW_YORK,
   });
 }
 

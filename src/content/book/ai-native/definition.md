@@ -7,7 +7,7 @@ lang: "en"
 description: "An AI-native company is one hybrid system where humans and agents operate at the same level and humans own the judgment. Seven questions for seeing that from the inside, and other people's definitions as a reference."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-13"
-dateModified: "2026-12-04"
+dateModified: "2026-12-03"
 version: "v1.0"
 keyPoints:
   - "An AI-native company is built as one hybrid system where humans and agents operate at the same level, and humans own the judgment. AI sits in how the company itself is built, not only in what it sells."
@@ -16,7 +16,7 @@ keyPoints:
   - "Other people use the phrase for a product, a market, a growth pattern, an operating model, a network or a start date. Each source answers a different question, and none of them is wrong."
 changelog:
   - version: "v1.0"
-    date: "2026-12-04"
+    date: "2026-12-03"
     note: "First public edition. Change of view: the December 2 definition stands. An AI-native company is one hybrid system where humans and agents operate at the same level, humans own the judgment, and AI is used at the level of infrastructure. Edit: the chapter opens on that definition and the three kinds of company, then the seven questions with question zero, then why the build of the company is the question. Other people's definitions are a reference at the end. The history of the sentence is one paragraph."
   - version: "Pre-release"
     date: "2026-11-13"

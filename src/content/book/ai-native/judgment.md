@@ -7,7 +7,7 @@ lang: "en"
 description: "Who signs for the result when an agent does the work, what a company chooses not to automate, and how people's work moves from execution to criteria and supervision."
 author: "Lorenzo de Leo"
 datePublished: "2026-12-02"
-dateModified: "2026-12-04"
+dateModified: "2026-12-03"
 version: "v1.0"
 keyPoints:
   - "AI does not replace the people in a company. Agents take on more of the execution, and the people move toward setting criteria and supervising the work."
@@ -16,7 +16,7 @@ keyPoints:
   - "These are observations from the startups I meet, not a law. The shift is uneven across functions, and most of those startups are not organized this way yet."
 changelog:
   - version: "v1.0"
-    date: "2026-12-04"
+    date: "2026-12-03"
     note: "First public edition. Edit: the list of sections still to come is out. No change of view. The argument is the one in \"From execution to criteria.\""
   - version: "Pre-release"
     date: "2026-12-02"

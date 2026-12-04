@@ -6,6 +6,7 @@ import { publicUrl } from "@/lib/public-url";
 import ShareSelection from "@/components/book/ShareSelection.astro";
 import { SITE_URL } from "@/lib/constants";
 import { canonicalUrl } from "@/lib/meta";
+import { formatTopicDateLong } from "@/lib/topic";
 
 const path = BOOK_HREF;
 const title = `${BOOK_TITLE}, a living book, Lorenzo de Leo`;
@@ -31,7 +32,7 @@ const jsonLd = {
     <div class="ld-wrap">
       <p class="ld-label">First public edition · v1.0</p>
       <h1 class="ld-display ld-xl">{BOOK_TITLE}</h1>
-      <p class="ld-pagehead__meta"><span>Last updated: December 4, 2026</span></p>
+      <p class="ld-pagehead__meta"><span>Last updated: {formatTopicDateLong("2026-12-03")}</span></p>
     </div>
   </section>
   <div class="topic-shell book-landing">

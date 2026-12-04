@@ -7,7 +7,7 @@ lang: "en"
 description: "How a company is structured when people and agents work at the same level, starting with the question of how to measure what that work is worth."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-16"
-dateModified: "2026-12-04"
+dateModified: "2026-12-03"
 version: "v1.0"
 keyPoints:
   - "Most org charts I see were drawn for people, with AI added inside each box. I would design for people and agents together, at the same level, with a person who answers for each result, and build agents around a goal or a task rather than a job title."
@@ -18,7 +18,7 @@ keyPoints:
   - "Even a sensible formula may be too inaccurate or too expensive to apply, so I don't think there is one universal measure. The practical place to start is the functions where work is already measured, and I'd like readers to argue with all of it."
 changelog:
   - version: "v1.0"
-    date: "2026-12-04"
+    date: "2026-12-03"
     note: "First public edition. Edit: the list of sections still to come is out, and the questions at the end are framed as questions any operator can ask about the measurement. No change of view."
   - version: "Pre-release"
     date: "2026-11-16"

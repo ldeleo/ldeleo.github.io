@@ -7,7 +7,7 @@ lang: "en"
 description: "How an AI-native company remembers and acts: where memory lives, who can read and write it, and how agents connect. It starts with my own setup, a second brain, and ends with a team that works well without one."
 author: "Lorenzo de Leo"
 datePublished: "2026-12-01"
-dateModified: "2026-12-04"
+dateModified: "2026-12-03"
 version: "v1.0"
 keyPoints:
   - "In my setup the agents are the part I can swap. One shared memory ends the broken telephone: I explain something once, and every agent, including one I connect next year, starts from it."
@@ -17,7 +17,7 @@ keyPoints:
   - "The container is not the point. I work alone, which makes my setup simpler than most. With more than one person, one agent that sits in the team's channels can be the easier path."
 changelog:
   - version: "v1.0"
-    date: "2026-12-04"
+    date: "2026-12-03"
     note: "First public edition. Edit: the named products sit under My stack as of December 2026. The personal-finance detail and the unfinished offsite backup are out. Gathering messages, email and the calendar is stated as a capability. Change of role: Claude Code was the agent for most of the daily work, and Grok Bot is the agent I talk to most now."
   - version: "Pre-release"
     date: "2026-12-01"
