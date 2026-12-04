@@ -11,24 +11,29 @@ import { CTA_BOOK_HREF, ENYA_URL, PAGE_DESCRIPTIONS, PAGE_TITLES } from "@/lib/c
    of these change. */
 const chapters = [
   {
+    year: "2003",
     title: "Mathematics",
     body: "He taught in the math faculty at Universidad Complutense de Madrid from 2003 to 2007, alongside the doctorate. The habit from those years is the one he still trusts: reduce a problem to what it actually is before touching it.",
   },
   {
-    title: "Deep tech",
+    year: "",
+    title: "ARQUIMEA",
     body: "At ARQUIMEA, an aerospace spin-off of Universidad Carlos III, he led technology-transfer programs across space, robotics, defense, and health. It was the first job turning research into products, and he was responsible for securing the funding to do it.",
   },
   {
-    title: "Company building",
-    body: "A decade as Managing Partner of Rokk3r, the Miami venture builder, with more than 40 portfolio companies. There he created 10xU, its education platform for founders, with more than 30,000 learners in the region.",
+    year: "2014",
+    title: "Rokk3r",
+    body: "A decade at Rokk3r, the last seven years as Managing Partner, with more than 40 portfolio companies. There he created 10xU, its education platform for founders, with more than 30,000 learners in the region.",
   },
   {
-    title: "Emerging tech",
-    body: "Through the blockchain years he collaborated with the Algorand and Moonbeam foundations and was a partner at Rayo Capital. That stretch taught him to tell a real technology shift from a loud one, a distinction he uses daily now.",
+    year: "2021",
+    title: "Accelerators and emerging tech",
+    body: "From 2021 he designed and ran accelerator programs for the Algorand Foundation, Polygon, Moonbeam (Polkadot), Banco Davivienda and Bridge for Billions, and mentored founders at Techstars, the Founder Institute, Parallel18 and eMerge Americas. Those years taught him to tell a real technology shift from a loud one, a distinction he uses now.",
   },
   {
-    title: "Now",
-    body: "He has designed and led accelerator programs across Latin America and the US, and mentors at Techstars and the Founder Institute. He runs ENYA Ventures and writes The AI-Native Company in public. Based in Miami.",
+    year: "2025",
+    title: "ENYA Ventures",
+    body: "",
   },
 ];
 ---
@@ -37,7 +42,7 @@ const chapters = [
   <section class="ld-pagehead">
     <div class="ld-wrap">
       <p class="ld-label">About</p>
-      <h1 class="ld-display ld-xl">Lorenzo de Leo</h1>
+      <h1 class="ld-display ld-xl">Lorenzo de&nbsp;Leo</h1>
     </div>
   </section>
 
@@ -56,10 +61,10 @@ const chapters = [
       </figure>
       <div class="ld-prose" style="max-width: 62ch;">
         <p>
-          Lorenzo de Leo is Managing Director of <a href={ENYA_URL} target="_blank" rel="noopener noreferrer">ENYA Ventures</a>, a pre-seed fund in Miami that invests in AI-native founders in Spanish-speaking Latin America.
+          Lorenzo de Leo is Managing Director of <a href={ENYA_URL} target="_blank" rel="noopener noreferrer">ENYA Ventures</a>, an emerging pre-seed fund focused on AI-native founders in Spanish-speaking Latin America.
         </p>
         <p>
-          He started in pure mathematics, with a PhD from Universidad Complutense de Madrid. He then spent a decade as Managing Partner of Rokk3r, a venture builder with more than 40 portfolio companies, where he created 10xU, its education platform for founders, with more than 30,000 learners in the region. Since then he has designed and led accelerator programs across Latin America and the US.
+          He started in pure mathematics, with a PhD from Universidad Complutense de Madrid. He then spent a decade at Rokk3r, the last seven years as Managing Partner, with more than 40 portfolio companies, where he created 10xU, its education platform for founders, with more than 30,000 learners in the region.
         </p>
         <p>
           He runs ENYA Ventures as its only human, with AI agents that make it possible for one person to run a full fund.
@@ -73,28 +78,19 @@ const chapters = [
 
   <section class="ld-section ld-section--grey">
     <div class="ld-wrap">
-      <ol class="ld-path">
+      <ol class="ld-timeline">
         {
-          chapters.map((chapter, index) => (
-              <li>
-                <p class="ld-label"><b>{String(index + 1).padStart(2, "0")}</b></p>
-                <h2 class="ld-display" style="font-size: clamp(32px, 4vw, 56px);">{chapter.title}</h2>
-                <p>{chapter.body}</p>
-              </li>
+          chapters.map((chapter) => (
+            <li>
+              <p class="ld-timeline__year">{chapter.year}</p>
+              <div>
+                <h2>{chapter.title}</h2>
+                {chapter.body && <p>{chapter.body}</p>}
+              </div>
+            </li>
           ))
         }
       </ol>
-      <figure class="ld-about-photo">
-        <Img
-          name="lv-agora"
-          alt="Lorenzo de Leo seated on a stool with a microphone, talking with his hands, at a fireside session at Visa."
-          width={1200}
-          height={1500}
-          widths={[480, 800, 1200]}
-          sizes="(min-width: 900px) 26rem, 100vw"
-        />
-        <figcaption>Fireside, Agora at Visa, 2023.</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -117,29 +113,31 @@ const chapters = [
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     }
   }
-  .ld-path {
+  .ld-timeline {
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+  .ld-timeline li {
     display: grid;
-    gap: 56px;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 16px 28px;
+    padding: 28px 0;
+    border-top: 1px solid var(--ld-line, #d8d4cc);
   }
-  .ld-path p {
+  .ld-timeline li:last-child {
+    border-bottom: 1px solid var(--ld-line, #d8d4cc);
+  }
+  .ld-timeline__year {
+    margin: 0;
+    font-weight: 800;
+  }
+  .ld-timeline h2 {
+    margin: 0;
+    font-size: clamp(28px, 3vw, 40px);
+  }
+  .ld-timeline p {
     max-width: 66ch;
-    margin-top: 16px;
-  }
-  .ld-about-photo {
-    margin-top: 56px;
-    max-width: 26rem;
-  }
-  .ld-about-photo img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-  }
-  .ld-about-photo figcaption {
-    margin-top: 10px;
-    color: var(--ld-muted);
-    font-size: 14px;
+    margin: 10px 0 0;
   }
 </style>

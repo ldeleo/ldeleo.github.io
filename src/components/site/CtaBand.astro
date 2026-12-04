@@ -7,15 +7,13 @@ type Props = {
 };
 
 const {
-  line = "Tell me about the event and the audience. I'll suggest the session that fits.",
+  line = "Every room is different: founders or boards, technical or not, curious or already building. Tell me who's coming and what you want them to leave with, and we'll shape the session together.",
 } = Astro.props;
 ---
 
 <section class="ld-cta">
   <div class="ld-wrap">
-    <h2 class="ld-display">
-      Bring the <span class="ld-pen ld-pen--under">redesign<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M4 15 C 70 7, 160 5, 296 9 M 40 20 C 120 15, 210 14, 276 17" /></svg></span> to your room.
-    </h2>
+    <h2 class="ld-statement">Start with your audience.</h2>
     <p>{line}</p>
     <div class="ld-actions">
       <a class="ld-btn ld-btn--ink ld-btn--lg" href={CTA_HREF}>{CTA_FULL}</a>

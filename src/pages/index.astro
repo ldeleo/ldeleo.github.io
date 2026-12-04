@@ -3,7 +3,7 @@ import SiteLayout from "@/layouts/SiteLayout.astro";
 import StagesList from "@/components/site/StagesList.astro";
 import CtaBand from "@/components/site/CtaBand.astro";
 import { publicUrl } from "@/lib/public-url";
-import { CLAIMS, TALKS } from "@/data/content";
+import { LESSONS, TALKS } from "@/data/content";
 import { praiseById } from "@/data/praise";
 import { personJsonLd } from "@/lib/structured-data";
 import {
@@ -26,9 +26,6 @@ const stageTall = [480, 720, 1200]
   .join(", ");
 const roomWide = [800, 1200, 1600, 2400]
   .map((w) => `${publicUrl(`/images/room/lv-room-wide-${w}.jpg`)} ${w}w`)
-  .join(", ");
-const fireside = [480, 800, 1200]
-  .map((w) => `${publicUrl(`/images/room/lv-fireside-${w}.jpg`)} ${w}w`)
   .join(", ");
 const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
 ---
@@ -54,17 +51,18 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
     </picture>
     <div class="ld-wrap">
       <div class="ld-hero__copy">
-        <p class="ld-kicker">Adding AI to your company is an upgrade.</p>
-        <h1 id="h1" class="ld-display ld-xl">
-          Being AI‑native is a <span class="ld-pen ld-pen--ring">redesign.<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M162 10 C 236 6, 294 30, 291 62 C 288 98, 208 114, 138 111 C 66 108, 9 90, 11 58 C 13 26, 84 8, 170 11 C 204 12, 232 18, 252 27" /></svg></span>
+        <p class="ld-kicker">AI-native, as I live it</p>
+        <h1 id="h1" class="ld-statement ld-xl ld-hero__title">
+          People and agents.<br />
+          <span class="ld-pen ld-pen--ring">Same<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M162 10 C 236 6, 294 30, 291 62 C 288 98, 208 114, 138 111 C 66 108, 9 90, 11 58 C 13 26, 84 8, 170 11 C 204 12, 232 18, 252 27" /></svg></span> team, different jobs.
         </h1>
         <p class="ld-lede">{IDENTITY_FIRST}</p>
         <div class="ld-actions">
           <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
           <a class="ld-btn ld-btn--ghost" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
         </div>
-        <p class="ld-hero__credit">Volcano Innovation Summit, Antigua Guatemala, 2026. Photo: Volcano Summit.</p>
       </div>
+      <p class="ld-hero__credit">Volcano Innovation Summit, Antigua Guatemala, 2026. Photo: Volcano Summit.</p>
     </div>
   </section>
 
@@ -73,14 +71,14 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
       <p class="ld-label"><b>01</b> Stages</p>
       <h2 class="ld-display">Recent and upcoming stages</h2>
       <StagesList limit={7} />
-      <p style="margin-top: 28px;"><a class="ld-link" href="/speaking#stages">All stages</a></p>
     </div>
   </section>
 
   <section class="ld-section ld-section--grey" id="sessions">
     <div class="ld-wrap">
       <p class="ld-label"><b>02</b> Speaking</p>
-      <h2 class="ld-statement">One idea. Three ways into the room.</h2>
+      <h2 class="ld-statement">No two rooms get the same talk.</h2>
+      <p class="ld-lede">AI is too much for one hour, so each session starts with who's in the room. Three recent ones:</p>
       <div class="ld-cards">
         {
           TALKS.map((talk) => (
@@ -102,13 +100,11 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
 
   <section class="ld-section ld-dark" id="idea">
     <div class="ld-wrap">
-      <p class="ld-label"><b>03</b> The idea</p>
-      <h2 class="ld-statement ld-xl">
-        When building gets cheap, <span class="ld-pen ld-pen--under">judgment<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M4 15 C 70 7, 160 5, 296 9 M 40 20 C 120 15, 210 14, 276 17" /></svg></span> is the company.
-      </h2>
-      <p class="ld-lede" style="color: var(--ld-soft-dark); margin-top: 28px;">
-        I don't think AI will replace people; I think it will enhance them. When agents execute, a person's value moves to deciding what should exist and catching what the agents miss.
-      </p>
+      <p class="ld-label"><b>03</b> What I learned</p>
+      <h2 class="ld-statement ld-xl">I rebuilt my org chart with agents. It didn't work.</h2>
+      <div class="ld-story" style="margin-top: 28px;">
+        <p>When agents you could run on an ordinary computer arrived at the start of 2026, I built a CMO agent, a CFO agent and an analyst agent, one in every seat. I was using a new tool to rebuild an old model. So I started over, and what I learned is what I talk about now:</p>
+      </div>
     </div>
     <figure class="ld-band">
       <img
@@ -117,21 +113,28 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
         sizes="100vw"
         alt="A full auditorium facing a screen with a snow-capped volcano, two people seated on stage at the Volcano Innovation Summit."
         width="1600"
-        height="900"
+        height="686"
         loading="lazy"
         decoding="async"
       />
       <figcaption>Volcano Innovation Summit, Antigua Guatemala, 2026. Photo: Volcano Summit.</figcaption>
     </figure>
     <div class="ld-wrap">
-      <ul class="ld-claims">
-        {CLAIMS.map((claim) => <li>{claim}</li>)}
-      </ul>
-      <div class="ld-story-row">
-        <div class="ld-story">
-          <p><strong>The mistake I made first.</strong> When agents you could run on an ordinary computer arrived at the start of 2026, I built a CMO agent, a CFO agent and an analyst agent, and recreated my org chart with an agent in every seat.</p>
-          <p>It didn't work. I was using a new tool to rebuild an old model.</p>
-        </div>
+      <ol class="ld-lessons">
+        {
+          LESSONS.map((lesson) => (
+            <li>
+              <span>{lesson.index}</span>
+              <div>
+                <strong>{lesson.title}</strong>
+                {lesson.body && <p>{lesson.body}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="ld-lede">The first factories to get electric motors swapped them in for the steam engine and kept the old layout. The big gains came decades later, when the plant itself was redesigned around electricity. Most of what I see is still the swap.</p>
+      <div class="ld-actions">
         <a class="ld-btn ld-btn--ghost" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
       </div>
     </div>
@@ -140,32 +143,17 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
   <section class="ld-section" id="praise">
     <div class="ld-wrap">
       <p class="ld-label"><b>04</b> From the hosts</p>
-      <h2 class="ld-statement">What rooms say afterward.</h2>
-      <div class="ld-feature" style="margin-top: 48px;">
-        <blockquote>
-          <p class="ld-quote"><span class="ld-q">“</span>{featured.quote}<span class="ld-q">”</span></p>
-          <p class="ld-cite"><b>{featured.name}</b>{featuredWho && <>, {featuredWho}</>}</p>
-        </blockquote>
-        <figure>
-          <img
-            src={publicUrl("/images/room/lv-fireside-800.jpg")}
-            srcset={fireside}
-            sizes="(min-width: 1000px) 40vw, 100vw"
-            alt="Lorenzo de Leo seated on stage in conversation at the Volcano Innovation Summit, a volcano on the screen behind him."
-            width="800"
-            height="1000"
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
-      </div>
+      <blockquote class="ld-feature" style="margin-top: 28px;">
+        <p class="ld-quote"><span class="ld-q">“</span>{featured.quote}<span class="ld-q">”</span></p>
+        <p class="ld-cite"><b>{featured.name}</b>{featuredWho && <>, {featuredWho}</>}</p>
+      </blockquote>
       <div class="ld-quotes">
         {
           more.map((item) => {
             const who = [item.role, item.org].filter(Boolean).join(", ");
             return (
               <blockquote>
-                {item.quote}
+                <p>“{item.quote}”</p>
                 <footer>
                   <b>{item.name}</b>
                   {who}
@@ -183,10 +171,39 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
 </SiteLayout>
 
 <style>
+  .ld-hero__title {
+    max-width: 22em;
+  }
   .ld-hero__credit {
-    margin-top: 28px;
-    color: var(--ld-muted-dark);
-    font-size: 13px;
+    position: absolute;
+    right: var(--ld-gutter);
+    bottom: 18px;
+    z-index: 1;
+    margin: 0;
+    color: #e4e1dc;
+    font-size: 12px;
+    max-width: 28ch;
+    text-align: right;
+  }
+  .ld-lessons {
+    list-style: none;
+    margin: 36px 0;
+    padding: 0;
+    display: grid;
+    gap: 28px;
+  }
+  .ld-lessons li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 16px;
+    max-width: 68ch;
+  }
+  .ld-lessons span {
+    font-weight: 800;
+    color: var(--ld-coral);
+  }
+  .ld-lessons p {
+    margin: 8px 0 0;
   }
   .ld-story p + p {
     margin-top: 1em;

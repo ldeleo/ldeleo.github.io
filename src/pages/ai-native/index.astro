@@ -1,7 +1,7 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import { BOOK_HREF, BOOK_TITLE, BOOK_TOPICS, SPINE } from "@/data/book";
-import { peopleDiagramHtml } from "@/lib/diagrams.mjs";
+import { BOOK_HREF, BOOK_TITLE, BOOK_TOPICS } from "@/data/book";
+import { SUBSTACK_SUBSCRIBE_URL } from "@/lib/constants";
 import { publicUrl } from "@/lib/public-url";
 import ShareSelection from "@/components/book/ShareSelection.astro";
 import { SITE_URL } from "@/lib/constants";
@@ -43,95 +43,28 @@ const jsonLd = {
         </p>
         <div class="topic-prose">
           <h1>{BOOK_TITLE}</h1>
+          <p class="book-cover-sub">One hybrid system. People and agents. Humans own the judgment.</p>
           <p>
-            This is a living book about a kind of company that has only recently become possible: one built as a single
-            hybrid system, where people and AI agents work at the same level, each with a part of its own to play, and
-            people own the judgment. What that company looks like
-            from the inside is still an open question, at least for me, and this book is my attempt to work it out in
-            public, drawing on my own experience and on what others are building and writing.
+            This is a living book about a kind of company that has only recently become possible. AI-native, here, means
+            people and agents on the same team, with different jobs. The ground is still moving, so the book is written
+            while the car is already on the road.
           </p>
           <p>
-            Much of what I get to read about AI in business is about tools: which ones to buy, which tasks they take
-            over, and which companies have "added AI". That work is useful, and I draw on some of it, but it is not
-            what this book is about. The question I care about is how a company is put together.
+            <a href="/ai-native/introduction">Start with the Introduction</a>
           </p>
           <p>
-            Tools matter, because they are what makes this kind of company possible. They are not enough, because a
-            tool tells you what can be done without telling you how the work is organized around it. History has a
-            comparison. When factories first adopted electric motors, many of them swapped the steam engine for a motor
-            and kept the old layout of shafts and belts. The economic historian Paul David argued that the large gains
-            arrived only after factories were redesigned around what electricity made possible, about four decades
-            after the first power stations opened (<a href="https://www.jstor.org/stable/2006600" target="_blank" rel="noopener noreferrer">David, 1990<span class="new-tab"> (opens in a new tab)</span></a>). My question sits one level above the tools for that reason: I suspect the design of the company is where much of the difference gets made.
+            <a href={SUBSTACK_SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer">Get new chapters by email</a>
+            <span class="new-tab"> (opens in a new tab)</span>
           </p>
-          <p>
-            That design raises three questions about the company, and the book returns to them throughout. Where does
-            its memory live, so that people and agents work from the same knowledge? How does the work move in loops
-            that close quickly, so that what the company learns this week changes what it does next week? And where,
-            inside all of that, does a person still make the call?
-          </p>
-          <h2 class="spine-title" id="spine">{SPINE}</h2>
-          <p>
-            That claim is mine, and it is easier to understand next to the alternatives. I find it useful
-            to think of three kinds of company. They are simplifications, and real companies sit somewhere between
-            them.
-          </p>
-          <p>
-            The first is the traditional company, where people do all the work. Take something ordinary, like the
-            monthly update a startup sends its investors. Someone collects the numbers from a few places, writes the
-            update, checks it and sends it. What the company knows lives in people's heads and in scattered files, and
-            some of it leaves when they do.
-          </p>
-          <p>
-            The second is the AI-enabled company (some say AI-enhanced), where people use AI as a tool. The same
-            person asks an assistant to draft the update, and it takes a fraction of
-            the time. That is a real improvement, and it is where many of the startups I meet are today. But
-            the structure has not changed: the person still collects the numbers, remembers the context and sends the
-            result, and the assistant often starts each task knowing only what it was just told.
-          </p>
-          <p>
-            The third is the hybrid company, which is what this book calls AI-native. People and agents work as one
-            system. Agents draw on the company's shared knowledge as the month closes, so the draft arrives with the
-            numbers, the context and the open questions already in place. A person decides what the update should say
-            and what it should leave out, agents send it, and a person reviews how it landed. What the company learned
-            goes back into its shared knowledge, so next month starts from a better place. The person's job is no
-            longer the old one done faster: it has become setting the criteria and making the calls.
-          </p>
-          <p>
-            That difference is why I also say the advantage goes to whoever starts building that system first. A company
-            that only adds tools mostly gets faster at what it already does. A company built as one system can also
-            learn from its own work, and that learning compounds. <mark class="book-mark">I hold that as a view to test, not as a law,</mark> and the <a href={publicUrl("/ai-native/definition#seven-questions-only-the-inside-of-a-company-can-answer")}>Definition</a> chapter gives seven questions for seeing where a company
-            stands today.
-          </p>
-          <p>
-            To draw that system, I start from a belief of mine: <mark class="book-mark">AI will not replace people. It will
-            enhance them.</mark> So the diagram below puts people in the middle, because they supply the criteria that
-            everything else is judged against. Around them, people and agents share one loop, each with a role of its
-            own and both working from the same context.
-          </p>
-          <Fragment set:html={peopleDiagramHtml()} />
-          <p>
-            Read from the center outward, the diagram has three parts. In the middle are the criteria, which are what
-            people bring: what is true, what is worth doing and what good work looks like. The loop is how the work
-            moves: agents prepare, a person decides, agents carry it out, a person reviews, and the result becomes the
-            starting point of the next round.
-          </p>
-          <p>
-            People and agents sit at the same distance from the center because neither is an accessory of the other.
-            They do different jobs inside the same system, and both read and write the same knowledge. People appear
-            twice, once as the criteria in the middle and once at the two points on the loop where a person decides or
-            reviews.
-          </p>
-          <p>
-            The outer band is that shared knowledge, and the diagram does not prescribe what it looks like. It can be a
-            full second brain, as it is in my own setup, or the working memory of a single agent that a team talks to;
-            the <a href={publicUrl("/ai-native/technology")}>Technology</a> chapter compares the two. Each topic in this book takes one part of this picture and looks at
-            it closely, and the <a href={publicUrl("/ai-native/definition#my-working-definition")}>Definition</a> chapter explains the working definition behind it.
-          </p>
-          <p>
-            This is a living book: each topic carries a version number and a public changelog, so when my view changes,
-            you can see what I thought before and why it moved. Why I write it this way is in
-            <a href="#written-in-public">Written in public</a>, at the end of this page.
-          </p>
+          <figure class="book-illustration">
+            <img
+              src={publicUrl("/images/book/car-still-being-built.webp")}
+              width="1280"
+              height="560"
+              alt="A hand-drawn car driving forward while its rear half is still a sketch and parts fly in to be attached"
+            />
+            <figcaption class="diagram-caption">Learning to drive a car that is still being built.</figcaption>
+          </figure>
           <h2 id="the-six-topics">The six topics</h2>
           <p>
             The book is organized in six topics. <a href={publicUrl("/ai-native/definition")}>Definition</a>, <a href={publicUrl("/ai-native/technology")}>Technology</a>, and <a href={publicUrl("/ai-native/organization")}>Organization</a> are in this edition. Judgment is the next chapter, and Building and Investing follow. They will appear here when they are published. Where I have written
@@ -178,27 +111,10 @@ const jsonLd = {
               ))
             }
           </ol>
-          <h2 id="written-in-public">Written in public</h2>
-          <p>
-            The picture I keep coming back to is learning to drive a car that is already on the road while it is still
-            being built around you. Writing about AI-native companies feels like that to me, so I write from the
-            driver's seat and say so.
-          </p>
-          <figure class="book-illustration">
-            <img
-              src={publicUrl("/images/book/car-still-being-built.webp")}
-              width="1280"
-              height="560"
-              alt="A hand-drawn car driving forward while its rear half is still a sketch and parts fly in to be attached"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption class="diagram-caption">Learning to drive a car that is still being built.</figcaption>
-          </figure>
           <nav class="topic-pager" aria-label="Chapters">
-            <a class="pager-next" href="/ai-native/definition">
+            <a class="pager-next" href="/ai-native/introduction">
               <span class="pager-kicker">Next</span>
-              Definition
+              Introduction
             </a>
           </nav>
         </div>

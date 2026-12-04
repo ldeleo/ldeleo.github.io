@@ -1,14 +1,13 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import Img from "@/components/site/Img.astro";
 import Quote from "@/components/site/Quote.astro";
 import StagesList from "@/components/site/StagesList.astro";
 import CtaBand from "@/components/site/CtaBand.astro";
-import { EARLIER_STAGES, TALKS } from "@/data/content";
+import { SELECTED_STAGES, TALKS } from "@/data/content";
 import { praiseById } from "@/data/praise";
 import { eventsJsonLd } from "@/lib/structured-data";
 import { publicUrl } from "@/lib/public-url";
-import { CTA_FULL, CTA_HREF, PAGE_DESCRIPTIONS, PAGE_TITLES, SPEAKING_EMAIL } from "@/lib/constants";
+import { CTA_FULL, CTA_HREF, PAGE_DESCRIPTIONS, PAGE_TITLES } from "@/lib/constants";
 
 const featured = praiseById("volcano");
 const withLogos = [
@@ -28,106 +27,59 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
   <section class="ld-pagehead">
     <div class="ld-wrap">
       <p class="ld-label">Speaking</p>
-      <h1 class="ld-statement ld-xl">Rooms come in thinking about tools. They leave thinking about the company.</h1>
+      <h1 class="ld-statement ld-xl">I teach what I run.</h1>
     </div>
   </section>
 
   <section class="ld-section">
-    <div class="ld-wrap ld-split">
-      <div>
-        <p class="ld-lede" style="margin-top: 0;">
-          I teach from my own work: the fund I run as its only human, and the book I write in public. I show what runs, what broke and what I'd do differently, in plain language.
-        </p>
-        <p style="margin-top: 1em;">
-          Before ENYA Ventures I spent a decade at Rokk3r, where I created 10xU, its education platform for founders, with more than 30,000 learners in the region.
-        </p>
-        <div class="ld-actions">
-          <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
-          <a class="ld-link" href="#sessions">See the three sessions</a>
-        </div>
+    <div class="ld-wrap" style="max-width: 68ch;">
+      <p class="ld-lede" style="margin-top: 0;">
+        I teach from my own work: the fund I run as its only human, and the book I write in public. I show what runs, what broke and what I'd do differently, in plain language, in English, Spanish or Italian.
+      </p>
+      <p style="margin-top: 1em;">
+        Before this, I was part of launching more than 40 startups in the US and Latin America, including my own education platform, and I've mentored hundreds of startups through the accelerator programs I designed and ran. Now AI sits at the level of infrastructure, not features, and a lot of that is changing. That's what I talk about: how organizations, roles and pace change, and how to get ahead of it instead of being dragged by it.
+      </p>
+      <div class="ld-actions">
+        <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
       </div>
-      <figure class="lv-intro-photo">
-        <Img
-          name="lv-closeup"
-          alt="Lorenzo de Leo mid-sentence, holding a microphone and gesturing with one hand."
-          width={1600}
-          height={1067}
-          widths={[800, 1200, 1600]}
-          sizes="(min-width: 900px) 40vw, 100vw"
-          priority
-        />
-      </figure>
     </div>
   </section>
 
   <section id="sessions" class="ld-section ld-section--grey" aria-labelledby="sessions-title">
     <div class="ld-wrap">
       <p class="ld-label"><b>01</b> Sessions</p>
-      <h2 id="sessions-title" class="ld-display">Pick the version for your room.</h2>
+      <h2 id="sessions-title" class="ld-display">Recent sessions.</h2>
+      <p>Three sessions I give now. Each is shaped for its audience, and yours will be too.</p>
 
       <div class="lv-mt-12">
         {
           TALKS.map((talk) => (
             <article class="ld-session" id={talk.id}>
-              <div class="lv-session__main lv-stack">
-                <p class="lv-meta">{talk.index} · {talk.format}</p>
-                <h3 class="lv-h2" style="font-size: var(--text-d3);">{talk.title}</h3>
-                <ul class="lv-session__facts" aria-label="Session details">
-                  <li>{talk.length}</li>
-                  <li>{talk.delivery}</li>
-                  <li>{talk.languages}</li>
-                </ul>
-                <p class="lv-body"><strong style="color: var(--color-ink);">For {talk.audience}.</strong> {talk.idea}</p>
+              <div class="ld-session__text">
+                <p class="lv-meta">{talk.index} · {talk.format} · {talk.length}</p>
+                <h3 class="ld-statement" style="font-size: clamp(32px, 4vw, 52px); max-width: 18ch;">{talk.title}</h3>
+                {talk.subtitle && <p class="ld-session__sub">{talk.subtitle}</p>}
+                <p><strong>For {talk.audience}.</strong> {talk.idea}</p>
                 {talk.extra && <p class="lv-small">{talk.extra}</p>}
-              </div>
-              <div class="lv-session__side lv-stack">
-                <figure class="lv-session__sketch">
-                  <img
-                    src={publicUrl(talk.sketch.src)}
-                    alt={talk.sketch.alt}
-                    width="1280"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
-                <p class="lv-eyebrow">The room leaves with</p>
+                <h4>What the room leaves with</h4>
                 <ul class="lv-leaves">
                   {talk.takeaways.map((item) => <li>{item}</li>)}
                 </ul>
               </div>
+              <figure class="ld-session__fig">
+                <img
+                  src={publicUrl(talk.sketch.src)}
+                  alt={talk.sketch.alt}
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
             </article>
           ))
         }
       </div>
-    </div>
-  </section>
-
-  <!-- Rooms, in pictures -->
-  <section class="ld-section" aria-label="Photos from past sessions">
-    <div class="lv-wrap lv-grid">
-      <figure class="lv-photo" style="grid-column: 1 / -1;" data-span="7">
-        <Img
-          name="lv-room"
-          alt="Lorenzo de Leo speaking to a full room of founders seated in rows, in a bright converted warehouse."
-          width={1600}
-          height={1066}
-          widths={[800, 1200, 1600]}
-          sizes="(min-width: 900px) 56vw, 100vw"
-        />
-        <figcaption>Startupyer, Medellín, 2023.</figcaption>
-      </figure>
-      <figure class="lv-photo" style="grid-column: 1 / -1;" data-span="5">
-        <Img
-          name="lv-panel"
-          alt="Lorenzo de Leo speaking on a four-person panel on the Volcano Innovation Summit stage."
-          width={1600}
-          height={1067}
-          widths={[800, 1200, 1600]}
-          sizes="(min-width: 900px) 40vw, 100vw"
-        />
-        <figcaption>Panel, Volcano Innovation Summit, 2025.</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -147,11 +99,10 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
         </dl>
       </div>
       <div class="lv-session__side" style="align-self: end;">
-        <p class="lv-body">Tell me the date, the audience and what you want the room to leave with. I'll suggest the session that fits.</p>
+        <p>Tell me the event, the date and who's coming, and we'll take it from there.</p>
         <div class="ld-actions">
           <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
         </div>
-        <p style="margin-top: 16px;">Or write to <a href={`mailto:${SPEAKING_EMAIL}`}>{SPEAKING_EMAIL}</a></p>
       </div>
     </div>
   </section>
@@ -187,11 +138,10 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
       </div>
     </div>
     <div class="lv-wrap lv-mt-16">
-      <h3 class="lv-h3">Earlier stages, over the years</h3>
-      <p class="lv-small lv-mt-2">Before the AI-native work: talks on innovation, venture building and emerging technology.</p>
+      <h3 class="lv-h3">Selected stages</h3>
       <ul class="lv-logos lv-mt-6">
         {
-          EARLIER_STAGES.map((logo) => (
+          SELECTED_STAGES.map((logo) => (
             <li>
               <img
                 src={publicUrl(logo.src)}
@@ -211,45 +161,50 @@ const plain = ["search-club-roberto", "andrea-arnau"].map(praiseById);
 </SiteLayout>
 
 <style>
-  .ld-split {
-    display: grid;
-    gap: 40px;
-    align-items: center;
-  }
-  @media (min-width: 1000px) {
-    .ld-split {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    }
-  }
   .ld-session {
     display: grid;
-    gap: 32px;
+    gap: 28px;
     padding: 48px 0;
     border-top: var(--ld-rule-heavy) solid var(--ld-ink);
   }
-  @media (min-width: 1000px) {
+  .ld-session__text {
+    min-width: 0;
+    max-width: 68ch;
+  }
+  .ld-session__text h4 {
+    margin: 28px 0 0;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ld-session__sub {
+    margin: 8px 0 0;
+    font-size: clamp(18px, 2vw, 24px);
+    color: var(--ld-muted);
+  }
+  .ld-session__fig {
+    margin: 0;
+  }
+  .ld-session__fig img {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    display: block;
+  }
+  @media (max-width: 899px) {
+    .ld-session__fig {
+      order: -1;
+    }
+  }
+  @media (min-width: 900px) {
     .ld-session {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+      column-gap: clamp(24px, 3vw, 48px);
     }
-  }
-  .lv-intro-photo :global(img) {
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: 58% 45%;
-  }
-  @media (min-width: 900px) {
-    .lv-intro-photo {
-      grid-column: 8 / -1 !important;
-      align-self: center;
-    }
-  }
-  @media (min-width: 900px) {
-    figure[data-span="7"] {
-      grid-column: 1 / span 7 !important;
-    }
-    figure[data-span="5"] {
-      grid-column: 8 / -1 !important;
-      align-self: end;
+    .ld-session__fig img {
+      max-width: 420px;
+      margin-left: auto;
     }
   }
 </style>

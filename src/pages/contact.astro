@@ -1,45 +1,20 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import {
-  ENYA_URL,
-  LINKEDIN_URL,
-  PAGE_DESCRIPTIONS,
-  PAGE_TITLES,
-  SPEAKING_EMAIL,
-  SUBSTACK_URL,
-  WEB3FORMS_ACCESS_KEY,
-  X_URL,
-} from "@/lib/constants";
+import { PAGE_DESCRIPTIONS, PAGE_TITLES, WEB3FORMS_ACCESS_KEY } from "@/lib/constants";
 ---
 
 <SiteLayout title={PAGE_TITLES.contact} description={PAGE_DESCRIPTIONS.contact} path="/contact">
   <section class="ld-pagehead">
     <div class="ld-wrap">
       <p class="ld-label">Get in touch</p>
-      <h1 class="ld-display ld-xl">Invite Lorenzo to speak.</h1>
+      <h1 class="ld-display ld-xl contact-h1">Invite<br />Lorenzo<br />to&nbsp;speak.</h1>
       <p class="ld-lede">
-        Tell me about the event, the audience and what you want the room to leave with. I'll suggest the session that fits.
+        Tell me the event, the date and who's coming, and we'll take it from there.
       </p>
-      <p class="ld-pagehead__meta"><span>For anything else, use the same form.</span></p>
     </div>
   </section>
   <section class="ld-section">
     <div class="ld-wrap">
-      <div>
-        <p class="lv-small">
-          Prefer email? <a class="lv-inline" href={`mailto:${SPEAKING_EMAIL}?subject=${encodeURIComponent("Speaking inquiry")}`}>{SPEAKING_EMAIL}</a>
-        </p>
-        <ul class="ld-channels" aria-label="Elsewhere">
-          <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href={X_URL} target="_blank" rel="noopener noreferrer">X</a></li>
-          <li><a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">Substack</a></li>
-        </ul>
-        <p class="lv-small lv-prose">
-          Building a company in Spanish-speaking Latin America? The fund is at
-          <a href={ENYA_URL} target="_blank" rel="noopener noreferrer">enya.vc</a>.
-        </p>
-      </div>
-
       <form
         id="booking-form"
         class="ld-form"
@@ -139,6 +114,11 @@ import {
 </SiteLayout>
 
 <style>
+  @media (max-width: 700px) {
+    .contact-h1 br {
+      display: none;
+    }
+  }
   .ld-status.is-error {
     color: var(--ld-coral-text);
   }
@@ -159,7 +139,7 @@ import {
 <script>
   const form = document.getElementById("booking-form") as HTMLFormElement | null;
   const status = document.getElementById("booking-status");
-  const fallback = "Something went wrong. Please email speaking@lorenzodeleo.com.";
+  const fallback = "Something went wrong. Please try the form again.";
 
   function show(message: string, ok: boolean) {
     if (!status) return;

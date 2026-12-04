@@ -54,6 +54,8 @@ export type Talk = {
   /** The one format line. No durations, no run of show. */
   format: string;
   title: string;
+  /** Optional second line under the title, smaller. */
+  subtitle?: string;
   audience: string;
   idea: string;
   takeaways: string[];
@@ -78,9 +80,10 @@ export const TALKS: Talk[] = [
     id: "org-chart",
     index: "01",
     format: "Keynote",
-    title: "Don't rebuild your org chart with agents",
-    audience: "C-level teams and family businesses",
-    short: "Most companies add AI to the structure they already have. This keynote is about the redesign.",
+    title: "The new motor in the old factory",
+    subtitle: "What electricity can teach us about AI",
+    audience: "leadership teams, family businesses, founders and investors",
+    short: "What I see most often is AI added to the org chart a company already has. This keynote is about the redesign.",
     length: "30 to 60 minutes",
     delivery: "In person or virtual",
     languages: "English, Spanish or Italian",
@@ -88,11 +91,11 @@ export const TALKS: Talk[] = [
       src: "/images/book/technology/broken-telephone.webp",
       alt: "Hand-drawn org chart with a small robot in every seat, passing a message down the line by tin-can telephone.",
     },
-    idea: "Most companies are adding AI to the structure they already have, and getting an upgrade. This keynote is about the redesign: what a company looks like when it's drawn around AI from the start, and what that means for leaders who can't start from zero.",
+    idea: "What I see most often is AI added to the org chart a company already has. More than a century ago, factories did the same with electricity: they swapped the steam engine for an electric motor and kept the old layout. The large gains came only when the plant was redesigned around what electricity made possible. Organizations are becoming hybrid, people and agents in different roles, and that changes the pace, how work flows and what each role is for. This keynote is about that redesign, and what it asks of the people leading it.",
     takeaways: [
-      "The difference between adding AI and being AI‑native, and why one assistant per seat is the old org chart again.",
-      "Where the broken telephone is costing them, and which processes to hand to AI first.",
-      "Why output per person is a better measure than headcount, and where human approval has to stay.",
+      "Why one assistant per seat keeps the old org chart, and what to design around instead: goals, shared context, and the places where a person makes the call.",
+      "What happens to pace and roles when execution gets cheap.",
+      "How to tell an upgrade from a redesign, in any company they look at.",
     ],
   },
   {
@@ -121,15 +124,15 @@ export const TALKS: Talk[] = [
     id: "fertile-ground",
     index: "03",
     format: "Fireside or panel",
-    title: "Fertile ground: AI‑native companies from Latin America",
-    audience: "investors, LPs, corporate venture, and ecosystem builders",
+    title: "Fertile ground: where the next AI-native companies come from",
+    audience: "investors, LPs, corporate venture teams and ecosystem builders",
     short: "Why building cheap favors the founders constrained markets have trained, and what that makes possible.",
     length: "30 to 45 minutes",
     delivery: "In person or virtual",
     languages: "English or Spanish",
     sketch: {
-      src: "/images/book/car-still-being-built.webp",
-      alt: "Hand-drawn small car driving forward while its doors and wheels are still being attached.",
+      src: "/images/book/fertile-ground.svg",
+      alt: "A hand-drawn seedling pushing through a crack in the pavement.",
     },
     idea: "AI‑native company-building rewards what constrained markets train founders to do: learn fast, spend little, and don't mistake motion for progress. This conversation is about why that makes Latin America fertile ground, and what kinds of companies it makes possible when building gets cheap.",
     takeaways: [
@@ -188,27 +191,58 @@ export const DATED_STAGES: DatedStage[] = [
  * tech, before the AI-native work. Never describe these as AI-native talks.
  * Up to 12, one color, sized by visual weight.
  */
-export const EARLIER_STAGES = [
+/** One grid. 2026 hosts are mixed in, not listed first. Ordered by recognition. */
+export const SELECTED_STAGES = [
   { name: "SXSW", src: "/images/logos/sxsw.svg", scale: 0.9 },
   { name: "London Business School", src: "/images/logos/lbs.svg", scale: 1.6 },
   { name: "Visa", src: "/images/logos/visa.svg", scale: 0.85 },
   { name: "Forbes México", src: "/images/logos/forbes-mx.svg", scale: 0.95 },
   { name: "YPO", src: "/images/logos/ypo.webp", scale: 1 },
+  { name: "Volcano Innovation Summit", src: "/images/logos/volcano.webp", scale: 1 },
   { name: "FGV", src: "/images/logos/fgv.webp", scale: 0.9 },
   { name: "Geneva Business School", src: "/images/logos/geneva.svg", scale: 1.1 },
   { name: "Florida International University", src: "/images/logos/fiu.webp", scale: 1.25 },
   { name: "University of Florida", src: "/images/logos/uf.svg", scale: 0.75 },
+  { name: "Banco Davivienda", src: "/images/logos/davivienda.webp", scale: 1 },
   { name: "Startup Grind", src: "/images/logos/startup-grind.webp", scale: 0.85 },
+  { name: "BTG Pactual", src: "/images/logos/btg.svg", scale: 0.9 },
   { name: "OpenExO", src: "/images/logos/openexo.webp", scale: 0.85 },
   { name: "TradeHub Summit", src: "/images/logos/tradehub.svg", scale: 1 },
+  { name: "Mexico Tech Week", src: "/images/logos/mxtw.svg", scale: 1 },
+  { name: "ISDI", src: "/images/logos/isdi.webp", scale: 1 },
+  { name: "Uniandinos", src: "/images/logos/uniandinos.svg", scale: 1 },
+  { name: "CAAAREM", src: "/images/logos/caaarem.webp", scale: 1 },
+  { name: "ASEA", src: "/images/logos/asea.webp", scale: 1 },
+  { name: "LIDE", src: "/images/logos/lide.webp", scale: 1 },
+  { name: "Cámara de Comercio de Cali", src: "/images/logos/cali.svg", scale: 1 },
+  { name: "D3 Bahamas", src: "/images/logos/d3.svg", scale: 1 },
+  { name: "EspacioTec", src: "/images/logos/espaciotec.webp", scale: 1 },
 ] as const;
 
-/** Home: three short claims beside the loop. Sharp, not the book. */
-export const CLAIMS = [
-  "One assistant per seat is the old org chart with a new tool.",
-  "The number to watch isn't headcount. It's what each person achieves with AI.",
-  "AI amplifies what each person brings. It doesn't fill the gaps a team has.",
+/** @deprecated Use SELECTED_STAGES. Kept so older imports do not break. */
+export const EARLIER_STAGES = SELECTED_STAGES;
+
+/** Home: three lessons from the org-chart mistake. */
+export const LESSONS = [
+  {
+    index: "01",
+    title: "Design around goals, not job titles.",
+    body: "One assistant per seat is the old org chart with a new tool.",
+  },
+  {
+    index: "02",
+    title: "The old measures break.",
+    body: "Headcount, hours and output volume each miss something once agents do the work. I'm working out better ones in public, in the book.",
+  },
+  {
+    index: "03",
+    title: "In an AI-native company, agents take the execution and people keep the judgment.",
+    body: "",
+  },
 ];
+
+/** Home: three short claims beside the loop. Sharp, not the book. */
+export const CLAIMS = LESSONS.map((lesson) => lesson.title);
 
 export type Essay = {
   href: string;

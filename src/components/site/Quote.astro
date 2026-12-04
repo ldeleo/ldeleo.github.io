@@ -26,9 +26,9 @@ const who = [item.role, item.org].filter(Boolean).join(", ");
     )
   }
   <p>
-    {variant === "feature" && <span class="ld-q">“</span>}
+    <span class="ld-q">“</span>
     {item.quote}
-    {variant === "feature" && <span class="ld-q">”</span>}
+    <span class="ld-q">”</span>
   </p>
   <footer class={variant === "feature" ? "ld-cite" : undefined}>
     <b>{item.name}</b>

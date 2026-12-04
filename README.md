@@ -1,6 +1,6 @@
 # lorenzodeleo.com
 
-Lorenzo de Leo's site. The page is built around the AI-native thesis: he invests in it (ENYA Ventures), speaks about it, and writes about it. Speaking is the bookable action. This is not a services site.
+Lorenzo de Leo's site. He speaks and writes about AI-native companies, and he is building ENYA Ventures, an emerging pre-seed fund focused on AI-native founders in Spanish-speaking Latin America. Speaking is the bookable action. This is not a services site.
 
 ## Stack
 
@@ -45,6 +45,6 @@ The design source is `design/README.md`.
 
 ## Notes
 
-- Booking form: Web3Forms, plus a mailto to `lorenzodeleo.usa@gmail.com`. No fees, no packages.
+- Booking form: Web3Forms. It delivers to brutalpip@gmail.com. speaking@lorenzodeleo.com forwards through ImprovMX, and it stays off the site until an outside test arrives. No fees, no packages.
 - "Managing Director", never "GP".
 - Deploy workflow and `public/CNAME` are production. Don't change them from a preview branch.

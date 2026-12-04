@@ -15,7 +15,7 @@ export function personJsonLd() {
     jobTitle: "Managing Director",
     worksFor: { "@type": "Organization", name: "ENYA Ventures", url: ENYA_URL },
     description:
-      "Managing Director of ENYA Ventures, a pre-seed fund in Miami that invests in AI-native founders in Spanish-speaking Latin America. Speaker and author of The AI-Native Company.",
+      "Managing Director of ENYA Ventures, an emerging pre-seed fund focused on AI-native founders in Spanish-speaking Latin America. Speaker and author of The AI-Native Company.",
     homeLocation: { "@type": "Place", name: "Miami, Florida" },
     knowsLanguage: ["en", "es", "it"],
     alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Complutense de Madrid" },

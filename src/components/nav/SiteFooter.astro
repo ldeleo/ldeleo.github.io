@@ -1,8 +1,10 @@
 ---
 import {
+  CTA_FULL,
+  CTA_HREF,
   ENYA_URL,
   FOOTER_LINKS,
-  FOOTER_TAGLINE,
+  FOOTER_ROLE,
   LINKEDIN_URL,
   SUBSTACK_URL,
   X_URL,
@@ -11,18 +13,21 @@ import {
 
 <footer class="ld-footer">
   <div class="ld-wrap">
-    <a class="ld-mark" href="/">Lorenzo de Leo</a>
-    <p class="ld-footer__line">{FOOTER_TAGLINE}</p>
-    <p class="ld-footer__line">
-      Author of <a href="/ai-native">The AI-Native Company</a>, a living book written in public.
-    </p>
+    <div class="ld-footer__id">
+      <a class="ld-mark" href="/">Lorenzo de Leo</a>
+      <p class="ld-footer__line">{FOOTER_ROLE}</p>
+      <p class="ld-footer__line">
+        Author of <a href="/ai-native">The AI-Native Company</a>
+      </p>
+    </div>
     <nav aria-label="Footer" class="ld-footer__links">
+      <a href={CTA_HREF}>{CTA_FULL}</a>
+      <a href={ENYA_URL} target="_blank" rel="noopener noreferrer">Founders: enya.vc</a>
       {
         FOOTER_LINKS.map((item) => (
           <a href={item.href}>{item.label}</a>
         ))
       }
-      <a href={ENYA_URL} target="_blank" rel="noopener noreferrer">ENYA Ventures</a>
       <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href={X_URL} target="_blank" rel="noopener noreferrer">X</a>
       <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">Substack</a>
@@ -31,8 +36,12 @@ import {
 </footer>
 
 <style>
-  .ld-footer__line {
+  .ld-footer__id {
     flex-basis: 100%;
+    display: grid;
+    gap: 6px;
+  }
+  .ld-footer__line {
     margin: 0;
     max-width: 62ch;
   }
@@ -40,5 +49,7 @@ import {
     display: flex;
     flex-wrap: wrap;
     gap: 12px 28px;
+    flex-basis: 100%;
+    padding-top: 8px;
   }
 </style>
