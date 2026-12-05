@@ -61,9 +61,11 @@ const hostQuotes = [
         {
           TALKS.map((talk) => (
             <article class="ld-chapter" id={talk.id}>
-              <div class="ld-chapter__top">
+              <div class="ld-chapter__lead">
                 <p class="ld-chapter__num">{talk.index}</p>
                 <p class="ld-chapter__meta">{talk.format} · {talk.length}</p>
+              </div>
+              <div class="ld-chapter__top">
                 <h3>{talk.title}</h3>
                 {talk.subtitle && <p class="ld-chapter__sub">{talk.subtitle}</p>}
               </div>
