@@ -4,8 +4,6 @@
  * Colors are the reading-theme variables, so light and dark follow the page.
  */
 
-import { PEOPLE_WIDE, PEOPLE_STACK } from "./people-diagram-svg.mjs";
-
 function asset(path) {
   const base = process.env.PREVIEW_BASE === "/preview" ? "/preview" : "";
   return `${base}${path}`;
@@ -38,8 +36,8 @@ function systemPicture(kind) {
   const width = wide ? 1280 : 864;
   const height = wide ? 720 : 1152;
   const alt = wide
-    ? "A hand-drawn loop of people and agents working as one hybrid system, with a person who decides and a person who reviews. Below, two equal alternatives connected by dashed lines: a stack of notebooks labeled second brain, or a person talking to one agent labeled team agent."
-    : "The same diagram, stacked for a narrow screen: the one-system loop above, then a second brain of notebooks, or a person talking to a team agent.";
+    ? "A hand-drawn loop. Agents prepare, a person decides, agents carry it out, and a person reviews. Below the loop, a notebook and a folder are labeled shared context."
+    : "The same diagram, stacked for a narrow screen: the loop of people and agents, then a notebook and a folder labeled shared context.";
   return `<picture class="diagram-${kind}">
   <source srcset="${asset(`/images/book/definition/${file}.webp`)}" type="image/webp" />
   <img src="${asset(`/images/book/definition/${file}.jpg`)}" width="${width}" height="${height}" alt="${alt}" loading="lazy" decoding="async" />
@@ -108,9 +106,9 @@ const FIGURES = {
   system: {
     title: "One hybrid system",
     description:
-      "People and agents work as one hybrid system, at the same level, in a loop. Rust marks the points where a person decides and reviews, because people own the judgment. Shared context can come from a second brain of files, or from one team agent that people message.",
+      "People and agents work as one hybrid system, at the same level, in a loop. A person decides and a person reviews, because people own the judgment. Under the loop, shared context is drawn as a notebook and a folder: whatever people and agents both read and write.",
     caption:
-      "One hybrid system: people and agents work around the same loop, and a person decides and reviews. The shared context can be a second brain, or one agent a team talks to.",
+      "One hybrid system: people and agents share one loop. A person decides and a person reviews. Shared context is whatever they both read and write.",
     wide: systemWide,
     stack: systemStack,
   },
@@ -135,14 +133,20 @@ export function peopleDiagramHtml() {
   const id = "diagram-people";
   const title = "One system, built around people";
   const description =
-    "A circle labeled People, with criteria underneath, sits at the center. Around it, one loop runs clockwise through four steps: agents prepare, a person decides, agents carry it out, a person reviews. The result starts the next round. A dashed band around the loop is labeled shared context, which can take different forms, such as a second brain or the working memory of one agent.";
+    "A circle labeled People, with criteria underneath, sits at the center. Around it, one loop runs clockwise through four steps: agents prepare, a person decides, agents carry it out, a person reviews. A dashed band around the loop is labeled shared context.";
   const caption =
-    "People sit in the middle and supply the criteria. People and agents take turns around one loop, each with a role of its own. The shared context around the loop can be a second brain, one agent's memory or shared notes.";
+    "People sit in the middle and supply the criteria. Agents prepare and carry the work out. A person decides and a person reviews. The dashed band is the shared context.";
+  const alt =
+    "A hand-drawn circle. People and criteria sit in the center. Around them, clockwise: robots labeled agents prepare, people labeled a person decides, robots labeled agents carry it out, and people labeled a person reviews. A dashed ring is labeled shared context.";
+  const picture = (kind) => `<picture class="diagram-${kind}">
+  <source srcset="${asset("/images/book/people-system.webp")}" type="image/webp" />
+  <img src="${asset("/images/book/people-system.jpg")}" width="1280" height="720" alt="${alt}" loading="lazy" decoding="async" />
+</picture>`;
   return `<figure class="diagram diagram-people" id="${id}">
   <p class="diagram-title" id="${id}-title">${title}</p>
   <p class="diagram-desc" id="${id}-desc">${description}</p>
-  ${PEOPLE_WIDE}
-  ${PEOPLE_STACK}
+  ${picture("wide")}
+  ${picture("stack")}
   <p class="diagram-caption">${caption}</p>
 </figure>`;
 }

@@ -26,7 +26,7 @@ changelog:
 
 # Technology
 
-The plumbing of an AI-native company is where its memory lives, who can read and write that memory, and how the agents connect to it. What follows has three parts. The first is my own setup: how I got to it, what is inside it and what it gives me. The second is a handful of ideas for anyone who wants to try something similar. The third is a setup that works well without a second brain, which I learned about on November 30 and which changed how I frame the topic.
+The plumbing of an AI-native company is where its memory lives, who can read and write that memory, and how the agents connect to it. What follows has three parts. The first is my own setup: how I got to it, what is inside it and what it gives me. The second is a handful of ideas for anyone who wants to try something similar. The third is a setup that works well without a second brain.
 
 I'm an investor, and this is the setup I use to find, research and follow founders. It is also where I learned much of what I now ask founders about how their own company runs.
 

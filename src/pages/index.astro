@@ -59,7 +59,6 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
           <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
           <a class="ld-btn ld-btn--ghost" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
         </div>
-        <p class="ld-hero__more"><a href="#speaking">See the sessions</a></p>
         <p class="ld-hero__credit">Volcano Innovation Summit, 2026</p>
       </div>
     </div>
@@ -82,13 +81,13 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
         </div>
         <div class="ld-story">
           <p>I tried to rebuild the organization I already had. I put an agent where each person would have been. It didn't work. I was using a new tool to copy an old model.</p>
-          <p>When agents you could run on an ordinary computer arrived, I started over. What I learned is what I talk about now. You cannot just add AI. You redesign the whole organization around a new ingredient.</p>
+          <p>When agents you could run on an ordinary computer arrived, I started over. What I learned is what I talk about now. You cannot just add AI. <em class="ld-em">You redesign the whole organization around a new ingredient.</em></p>
           <p>An AI-native company, as I use the words, is one hybrid system where humans and agents work at the same level, with different jobs, and humans own the judgment.</p>
           <p>That changes the work. People move from execution toward judgment: what is worth doing, what good looks like, and who answers for the result. Roles, workloads, skill sets and pace all change.</p>
           <ul class="ld-points">
+            <li>Redesign the workflows so people and agents share one context.</li>
             <li>Design agents around a goal or a task, not a job title.</li>
             <li>Rethink how the work is measured. Easy counts, tokens or volume, break once they become the target. I look at a workflow, and the judgment in it, not a person.</li>
-            <li>Redesign the workflows so people and agents share one context.</li>
           </ul>
         </div>
       </div>
@@ -100,7 +99,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
       <p class="ld-label">Speaking</p>
       <div class="ld-sessions-lead ld-sessions-lead--home">
         <p>AI-native is a vast subject: the infrastructure, the technology and the organization built around them, from the most technical side to the most human one. It can be intimidating, hard to navigate and especially hard to implement.</p>
-        <p>I take it apart and explain it so people can put it to use. People new to it leave with a clear picture. People who already know a lot leave with something new to try. And the big questions, like the future of work, become concrete.</p>
+        <p>I take it apart and explain it so people can put it to use. People new to it leave with a clear picture. People who already know a lot leave with something new to try. And the big questions, like how to live and work in the AI era, become concrete.</p>
       </div>
       <div class="ld-cards">
         {
@@ -169,14 +168,31 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
   .ld-sessions-lead--home {
     margin-top: 0;
   }
-  .ld-hero__more {
-    margin: 22px 0 0;
+  .ld-em {
+    color: var(--ld-coral);
+    font-style: normal;
+    font-weight: 600;
+    text-decoration: none;
   }
-  .ld-hero__more a {
-    color: #fff;
+  .ld-points {
+    list-style: none;
+    margin: 0.6rem 0 0;
+    padding: 0 0 0 28px;
+    display: grid;
+    gap: 0;
+    border-left: 2px solid var(--ld-coral);
+  }
+  .ld-points li {
+    margin: 0;
+    padding: 0.85rem 0 0.85rem 4px;
+    border-top: 0;
     font-family: var(--ld-font);
-    font-size: 16px;
-    text-underline-offset: 3px;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  .ld-points li + li {
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
   }
   .ld-story {
     display: flex;
@@ -186,20 +202,5 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
   }
   .ld-story p {
     margin: 0;
-  }
-  .ld-points {
-    list-style: none;
-    margin: 0.4rem 0 0;
-    padding: 0;
-    display: grid;
-    gap: 0;
-  }
-  .ld-points li {
-    margin: 0;
-    padding: 1.05rem 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.28);
-    font-family: var(--ld-font);
-    font-size: 18px;
-    line-height: 1.5;
   }
 </style>

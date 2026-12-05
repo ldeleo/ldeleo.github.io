@@ -31,7 +31,7 @@ A venture firm uses "AI-native" to name a market category, a research team to de
 
 ## My working definition
 
-Here is the definition I use, as of December 2026:
+Here is the definition I use:
 
 > **An AI-native company is built as one hybrid system where humans and agents operate at the same level, and humans own the judgment.**
 
@@ -39,11 +39,11 @@ Put another way, AI sits at the level of infrastructure: it is part of how the c
 
 Each part of the sentence is doing a job. *One hybrid system* means people and agents are built into the same structure from the ground up, rather than AI being added to a structure designed for people. *At the same level* means an agent is not a tool on the side of someone's work, and a person is not a leftover waiting to be automated away. Both do work in the company, each with a role of its own, and both work from the same context. It doesn't mean an agent has a person's authority, and that is what the last part of the sentence is for. *Humans own the judgment* means people set the criteria for what is worth doing and what good looks like, make the calls that matter and answer for the result, and the company knows in advance where those calls sit.
 
-The sentence no longer names fast loops, but they haven't left the book. A loop that closes fast, where what the company learns from a customer, a mistake or a result flows back into what it does next in days rather than quarters, is what a hybrid system makes possible. So I treat it as a result to look for, in question three of the seven, rather than as part of the definition.
+[[diagram:system|One hybrid system: people and agents share one loop. A person decides and a person reviews. Shared context is whatever they both read and write.]]
 
-The sentence also doesn't say what form the shared context takes, and since December it doesn't name any form of memory at all. For most of this year I treated a second brain, a memory of files that every person and every agent reads and writes, as a requirement. It is still how I work. A team can also hold its context in the working memory of one agent that everyone talks to, and the [Technology] chapter compares the two.
+A loop that closes fast, where what the company learns from a customer, a mistake or a result flows back into what it does next in days rather than quarters, is what a hybrid system makes possible. I treat that speed as a result to look for, in question three of the seven, rather than as part of the definition.
 
-[[diagram:system|One hybrid system: people and agents work around the same loop, and a person decides and reviews. The shared context can be a second brain, or one agent a team talks to.]]
+The definition does not say what form the shared context takes. It can be a memory of files that every person and every agent reads and writes. That is how I work. A team can also hold its context in the working memory of one agent that everyone talks to, and the [Technology] chapter compares the two.
 
 One caution comes with this definition: <mark class="book-mark">it isn't a yes-or-no label.</mark> Companies sit at different points along the way, and the direction a company is moving in matters as much as where it stands today.
 
@@ -118,7 +118,7 @@ Then:
 6. **What breaks first if volume goes 10x tomorrow?** I want a specific bottleneck, usually a point of judgment or trust. "We'd hire in every function" tells me the structure hasn't changed.
 7. **If your models switched off for a month, what would stop? And if you changed provider next week, what would you lose?** If only a feature stops, AI sits on top of the company. If changing provider would cost everything, the intelligence is borrowed.
 
-**Why there is no score.** An earlier version of this page scored each question and added the points into a percentage. I took that out. I don't use a score myself: when I talk with founders, I read the answers together, as a conversation. A score would also look more precise than it is. Nobody has applied these questions to enough companies to know what a one or a two means, so the number would be a subjective call presented as a measurement, closer to a horoscope than to a data-driven test. A scored version would need KPIs underneath it, and from what I see, very few companies measure a loop like the one in question three. That measurement problem is what I take up in [Organization](/ai-native/organization/#the-question-as-i-heard-it). If it gets solved, a scored version may become possible.
+**Why there is no score.** I don't score these questions or add them into a percentage. I don't use a score myself: when I talk with founders, I read the answers together, as a conversation. A score would also look more precise than it is. Nobody has applied these questions to enough companies to know what a one or a two means, so the number would be a subjective call presented as a measurement, closer to a horoscope than to a data-driven test. A scored version would need KPIs underneath it, and from what I see, very few companies measure a loop like the one in question three. That measurement problem is what I take up in [Organization](/ai-native/organization/#the-question-as-i-heard-it). If it gets solved, a scored version may become possible.
 
 [[cta:questions]]
 
