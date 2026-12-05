@@ -1,0 +1,33 @@
+---
+import { publicUrl } from "@/lib/public-url";
+
+/** Responsive photo from /images/room/<name>-<width>.jpg (the graded lv- set). */
+type Props = {
+  name: string;
+  alt: string;
+  /** Intrinsic size of the largest file, for layout. */
+  width: number;
+  height: number;
+  widths: number[];
+  sizes: string;
+  priority?: boolean;
+  class?: string;
+};
+
+const { name, alt, width, height, widths, sizes, priority = false, class: className } = Astro.props;
+const srcset = widths.map((w) => `${publicUrl(`/images/room/${name}-${w}.jpg`)} ${w}w`).join(", ");
+const src = publicUrl(`/images/room/${name}-${widths[widths.length - 1]}.jpg`);
+---
+
+<img
+  class={className}
+  src={src}
+  srcset={srcset}
+  sizes={sizes}
+  width={width}
+  height={height}
+  alt={alt}
+  loading={priority ? "eager" : "lazy"}
+  fetchpriority={priority ? "high" : "auto"}
+  decoding="async"
+/>

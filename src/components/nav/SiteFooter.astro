@@ -1,76 +1,84 @@
 ---
-import Container from "@/components/primitives/Container.astro";
-import Wordmark from "@/components/brand/Wordmark.astro";
-import Rule from "@/components/primitives/Rule.astro";
-import CtaSecondary from "@/components/primitives/CtaSecondary.astro";
 import {
-  NAV_LINKS,
-  FOOTER_TAGLINE,
-  LINKEDIN_URL,
-  X_URL,
-  SUBSTACK_URL,
+  CTA_FULL,
+  CTA_HREF,
   ENYA_URL,
+  FOOTER_ROLE,
+  LINKEDIN_URL,
+  SUBSTACK_URL,
+  X_URL,
 } from "@/lib/constants";
-
-const year = new Date().getFullYear();
 ---
 
-<footer
-  class="border-t"
-  style="border-color: var(--color-rule); background: color-mix(in srgb, var(--color-paper-deep) 45%, var(--color-paper));"
->
-  <Container as="div" class="py-14 md:py-20">
-    <!-- Row 1: wordmark + tagline -->
-    <div class="max-w-4xl">
-      <Wordmark variant="footer" responsiveShort={false} />
-      <p
-        class="mt-6 text-base leading-relaxed md:text-lg"
-        style="color: var(--color-muted);"
-      >
-        {FOOTER_TAGLINE}
+<footer class="ld-footer">
+  <div class="ld-wrap">
+    <div class="ld-footer__id">
+      <a class="ld-mark" href="/">Lorenzo de Leo</a>
+      <p class="ld-footer__line">{FOOTER_ROLE}</p>
+      <p class="ld-footer__line">
+        Author of <a href="/ai-native/">The AI-Native Company</a>
       </p>
     </div>
-
-    <!-- Divider -->
-    <Rule class="mt-12 md:mt-16" />
-
-    <!-- Row 2: nav + social + © -->
-    <div class="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 md:mt-8">
-      <nav
-        aria-label="Footer"
-        class="flex flex-wrap gap-x-6 gap-y-2 text-sm"
-        style="color: var(--color-muted-strong);"
-      >
-        <a
-          href="/"
-          class="transition-colors hover:text-[color:var(--color-electric-purple)]"
-        >
-          Home
-        </a>
-        {
-          NAV_LINKS.map((item) => (
-            <a
-              href={item.href}
-              class="transition-colors hover:text-[color:var(--color-electric-purple)]"
-            >
-              {item.label}
-            </a>
-          ))
-        }
-        <a
-          href="/contact"
-          class="transition-colors hover:text-[color:var(--color-electric-purple)]"
-        >
-          Contact
-        </a>
-      </nav>
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <CtaSecondary href={ENYA_URL} external>ENYA Ventures</CtaSecondary>
-        <CtaSecondary href={LINKEDIN_URL} external>LinkedIn</CtaSecondary>
-        <CtaSecondary href={X_URL} external>X</CtaSecondary>
-        <CtaSecondary href={SUBSTACK_URL} external>Substack</CtaSecondary>
-        <p class="text-sm" style="color: var(--color-muted);">© {year}</p>
+    <nav aria-label="Footer" class="ld-footer__cols">
+      <div>
+        <a href="/speaking/">Speaking</a>
+        <a href="/about/">About</a>
+        <a href="/ai-native/">The Book</a>
+        <a href={CTA_HREF}>{CTA_FULL}</a>
       </div>
-    </div>
-  </Container>
+      <div>
+        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href={X_URL} target="_blank" rel="noopener noreferrer">X</a>
+        <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">Substack</a>
+        <a href={ENYA_URL} target="_blank" rel="noopener noreferrer">enya.vc</a>
+      </div>
+    </nav>
+  </div>
 </footer>
+
+<style>
+  .ld-footer__id {
+    display: grid;
+    gap: 4px;
+    flex: 0 1 22rem;
+  }
+  .ld-footer__line {
+    margin: 0;
+    font-family: var(--ld-font);
+    color: var(--ld-muted-dark);
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  .ld-footer__cols {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) minmax(8rem, 1fr);
+    gap: 8px 40px;
+    flex: 1 1 22rem;
+    margin-left: auto;
+    max-width: 36rem;
+    color: var(--ld-muted-dark);
+  }
+  .ld-footer__cols a {
+    display: block;
+    width: fit-content;
+    padding: 6px 0;
+    background-image: linear-gradient(var(--ld-coral), var(--ld-coral));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+    transition: background-size 0.32s ease-out, color 0.2s ease-out;
+  }
+  .ld-footer__cols a:hover {
+    background-size: 100% 1px;
+  }
+  @media (max-width: 800px) {
+    .ld-footer__id {
+      flex-basis: 100%;
+    }
+    .ld-footer__cols {
+      margin-left: 0;
+      max-width: none;
+      width: 100%;
+    }
+  }
+</style>

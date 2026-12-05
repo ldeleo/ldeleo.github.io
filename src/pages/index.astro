@@ -1,200 +1,206 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import Section from "@/components/primitives/Section.astro";
-import Container from "@/components/primitives/Container.astro";
-import Eyebrow from "@/components/primitives/Eyebrow.astro";
-import BodyLarge from "@/components/primitives/BodyLarge.astro";
-import CtaPrimary from "@/components/primitives/CtaPrimary.astro";
-import CtaSecondary from "@/components/primitives/CtaSecondary.astro";
-import Rule from "@/components/primitives/Rule.astro";
-import { PAGE_TITLES, PAGE_DESCRIPTIONS, STAGES, ENYA_URL } from "@/lib/constants";
+import StagesList from "@/components/site/StagesList.astro";
+import CtaBand from "@/components/site/CtaBand.astro";
+import { publicUrl } from "@/lib/public-url";
+import { TALKS } from "@/data/content";
+import { praiseById } from "@/data/praise";
+import { personJsonLd } from "@/lib/structured-data";
+import {
+  CTA_BOOK,
+  CTA_BOOK_HREF,
+  CTA_FULL,
+  CTA_HREF,
+  IDENTITY_FIRST,
+  PAGE_DESCRIPTIONS,
+  PAGE_TITLES,
+} from "@/lib/constants";
 
-const routes = [
-  {
-    href: "/speaking",
-    label: "Speaking",
-    cta: "Go to speaking",
-    body: "Keynotes, workshops, and courses on AI-native organizations, startups, and corporations. Grounded in a system that runs every day, not in slides.",
-  },
-  {
-    href: "/writing",
-    label: "Writing",
-    cta: "Go to writing",
-    body: "Long-form essays on Substack. Short-form thinking, most days, on LinkedIn and X.",
-  },
-  {
-    href: ENYA_URL,
-    label: "Investing",
-    cta: "Visit enya.vc",
-    external: true,
-    body: "ENYA Ventures backs AI-native, venture-scale founders across Spanish-speaking Latin America at pre-seed.",
-  },
-];
+const featured = praiseById("volcano");
+const more = ["davivienda", "btg-pactual", "eduardo-hernandez"].map(praiseById);
+const stageTall = [480, 720, 1200]
+  .map((w) => `${publicUrl(`/images/room/lv-stage-tall-${w}.jpg`)} ${w}w`)
+  .join(", ");
+const roomWide = [800, 1200, 1600, 2400]
+  .map((w) => `${publicUrl(`/images/room/lv-room-wide-${w}.jpg`)} ${w}w`)
+  .join(", ");
+const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
 ---
 
 <SiteLayout
   title={PAGE_TITLES.home}
   description={PAGE_DESCRIPTIONS.home}
   path="/"
+  jsonLd={personJsonLd()}
 >
-  <!-- Hero -->
-  <Section compact={false} class="pb-8 md:pb-10">
-    <header class="max-w-5xl">
-      <div data-reveal>
-        <Eyebrow>Operator-investor</Eyebrow>
-      </div>
-      <h1
-        class="text-d1 mt-6"
-        style="color: var(--color-ink);"
-        data-reveal-lines
-      >
-        I back AI-native founders and run my own fund the same way.
-      </h1>
-      <div data-reveal style="--reveal-i: 2;">
-        <BodyLarge class="mt-8 md:mt-10">
-          Managing Director at <a href={ENYA_URL} target="_blank" rel="noopener noreferrer" class="enya-mark">ENYA Ventures</a>,
-          a pre-seed fund for Spanish-speaking Latin America. Before investing:
-          a PhD in pure mathematics, aerospace tech transfer, and nine years
-          building startups at Rokk3r in Miami. I speak and write about
-          AI-native companies — the thing I am building myself.
-        </BodyLarge>
-      </div>
-      <div
-        class="mt-10 flex flex-wrap items-baseline gap-x-8 gap-y-4 md:mt-12"
-        data-reveal
-        style="--reveal-i: 3;"
-      >
-        <CtaPrimary href="/contact">Invite me to speak</CtaPrimary>
-        <CtaSecondary href="/writing">Read my writing</CtaSecondary>
-      </div>
-    </header>
-  </Section>
-
-  <!-- Hero image -->
-  <Container>
-    <figure class="ldl-hero-figure" data-reveal>
+  <section class="ld-hero" aria-labelledby="h1">
+    <picture>
+      <source media="(max-width: 700px)" srcset={stageTall} sizes="100vw" />
       <img
-        src="/images/hero.jpg"
-        alt="Lorenzo de Leo teaching a workshop, pointing at a screen"
-        loading="eager"
+        src={publicUrl("/images/room/lv-stage-wide-2400.jpg")}
+        srcset={`${publicUrl("/images/room/lv-stage-wide-2400.jpg")} 2400w`}
+        sizes="(min-width: 701px) 2400px, 100vw"
+        alt="Lorenzo de Leo speaking on stage at the Volcano Innovation Summit, 2026."
+        width="2400"
+        height="1500"
         fetchpriority="high"
       />
+    </picture>
+    <div class="ld-wrap">
+      <div class="ld-hero__copy">
+        <p class="ld-kicker">AI-native, as I live it</p>
+        <h1 id="h1" class="ld-statement ld-xl ld-hero__title">
+          <span class="ld-nowrap">People and agents.</span><br />
+          <span class="ld-nowrap">Same team,</span><br />
+          <span class="ld-nowrap">different jobs.</span>
+        </h1>
+        <p class="ld-lede">{IDENTITY_FIRST}</p>
+        <div class="ld-actions">
+          <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
+          <a class="ld-btn ld-btn--ghost" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
+        </div>
+        <p class="ld-hero__credit">Volcano Innovation Summit, 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ld-section ld-section--paper" id="stages">
+    <div class="ld-wrap">
+      <p class="ld-label">Stages</p>
+      <h2 class="ld-display">Recent and upcoming stages</h2>
+      <StagesList limit={8} />
+    </div>
+  </section>
+
+  <section class="ld-section ld-dark" id="idea">
+    <div class="ld-wrap">
+      <div class="ld-split">
+        <div>
+          <p class="ld-label">What I learned</p>
+          <h2 class="ld-statement">I rebuilt my org chart with agents. It didn't work.</h2>
+        </div>
+        <div class="ld-story">
+          <p>I tried to rebuild the organization I already had. I put an agent where each person would have been. It didn't work. I was using a new tool to copy an old model.</p>
+          <p>When agents you could run on an ordinary computer arrived, I started over. What I learned is what I talk about now. You cannot just add AI. <em class="ld-em">You redesign the whole organization around a new ingredient.</em></p>
+          <p>An AI-native company, as I use the words, is one hybrid system where humans and agents work at the same level, with different jobs, and humans own the judgment.</p>
+          <p>That changes the work. People move from execution toward judgment: what is worth doing, what good looks like, and who answers for the result. Roles, workloads, skill sets and pace all change.</p>
+          <ul class="ld-points">
+            <li>Redesign the workflows so people and agents share one context.</li>
+            <li>Design agents around a goal or a task, not a job title.</li>
+            <li>Rethink how the work is measured. Easy counts, tokens or volume, break once they become the target. I look at a workflow, and the judgment in it, not a person.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ld-section" id="speaking">
+    <div class="ld-wrap">
+      <p class="ld-label">Speaking</p>
+      <div class="ld-sessions-lead ld-sessions-lead--home">
+        <p>AI-native is a vast subject: the infrastructure, the technology and the organization built around them, from the most technical side to the most human one. It can be intimidating, hard to navigate and especially hard to implement.</p>
+        <p>I take it apart and explain it so people can put it to use. People new to it leave with a clear picture. People who already know a lot leave with something new to try. And the big questions, like how to live and work in the AI era, become concrete.</p>
+      </div>
+      <div class="ld-cards">
+        {
+          TALKS.map((talk) => (
+            <a class="ld-card" href={`/speaking/#${talk.id}`}>
+              <span class="ld-card__n">{talk.index}</span>
+              {talk.sketch && (
+                <div class="ld-card__sk">
+                  <img src={publicUrl(talk.sketch.src)} alt="" loading="lazy" decoding="async" />
+                </div>
+              )}
+              <span class="ld-card__meta">{talk.format} · {talk.length}</span>
+              <h3>{talk.title}</h3>
+              <p>{talk.short}</p>
+              <span class="ld-link">See the session</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <figure class="ld-band">
+      <img
+        src={publicUrl("/images/room/lv-room-wide-1600.jpg")}
+        srcset={roomWide}
+        sizes="100vw"
+        alt="A full auditorium facing a screen with a snow-capped volcano, two people seated on stage at the Volcano Innovation Summit."
+        width="1600"
+        height="686"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>Volcano Innovation Summit, Antigua Guatemala, 2026. Photo: Volcano Summit.</figcaption>
     </figure>
-  </Container>
 
-  <!-- Routes -->
-  <Section>
-    <div class="grid gap-10 md:grid-cols-3 md:gap-8">
-      {
-        routes.map((r, i) => (
-          <article data-reveal style={`--reveal-i: ${i};`}>
-            <Rule strong class="mb-6" />
-            <h2 class="text-title" style="color: var(--color-ink);">
-              {r.label}
-            </h2>
-            <p class="mt-3 leading-relaxed" style="color: var(--color-muted-strong);">
-              {r.body}
-            </p>
-            <CtaSecondary
-              href={r.href}
-              external={Boolean(r.external)}
-              class="mt-5 text-base"
-            >
-              {r.cta}
-            </CtaSecondary>
-          </article>
-        ))
-      }
-    </div>
-  </Section>
-
-  <!-- Proof: the live system -->
-  <Section
-    class="border-y"
-    style="border-color: var(--color-rule); background: color-mix(in srgb, var(--color-paper-deep) 55%, var(--color-paper));"
-  >
-    <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-      <div>
-        <div data-reveal>
-          <Eyebrow>Why me on this topic</Eyebrow>
-        </div>
-        <h2 class="text-d2 mt-6" style="color: var(--color-ink);" data-reveal-lines>
-          Most AI talks describe other people's companies. I show mine.
-        </h2>
-        <div data-reveal style="--reveal-i: 2;">
-          <p class="mt-8 max-w-2xl text-lg leading-relaxed" style="color: var(--color-muted-strong);">
-            ENYA's research, meeting prep, relationship memory, and first drafts
-            run on AI agents I direct. The system isn't finished — I'm building
-            it in public, which is exactly what makes it a useful case study.
-            In every talk I show what works today, what's still manual, and what
-            broke on the way here.
-          </p>
-        </div>
-      </div>
-      <figure class="ldl-photo" data-reveal style="--reveal-i: 1;">
-        <img
-          src="/images/stage.jpg"
-          alt="Lorenzo de Leo speaking on stage with a microphone"
-          loading="lazy"
-        />
-      </figure>
-    </div>
-  </Section>
-
-  <!-- Stages -->
-  <Section compact>
-    <div data-reveal>
-      <Eyebrow>Some of the stages so far</Eyebrow>
-    </div>
-    <ul class="mt-8 flex max-w-5xl flex-wrap gap-x-8 gap-y-3" data-reveal style="--reveal-i: 1;">
-      {
-        STAGES.map((s) => (
-          <li class="text-lg font-medium md:text-xl" style="color: var(--color-muted-strong);">
-            {s}
-          </li>
-        ))
-      }
-    </ul>
-  </Section>
-
-  <!-- Final CTA -->
-  <Section style="background: var(--color-ink); color: var(--color-paper);">
-    <div class="max-w-4xl">
-      <div data-reveal>
-        <Eyebrow inverted>Planning an event?</Eyebrow>
-      </div>
-      <h2 class="text-d2 mt-6" style="color: var(--color-paper);" data-reveal-lines>
-        Tell me about your audience, and I'll tell you what I'd bring them.
-      </h2>
-      <div class="mt-10" data-reveal style="--reveal-i: 2;">
-        <CtaPrimary href="/contact" inverted>Get in touch</CtaPrimary>
+  <section class="ld-section" id="praise">
+    <div class="ld-wrap">
+      <p class="ld-label">From the hosts</p>
+      <blockquote class="ld-feature" style="margin-top: 28px;">
+        <p class="ld-quote"><span class="ld-q">“</span>{featured.quote}<span class="ld-q">”</span></p>
+        <p class="ld-cite"><b>{featured.name}</b>{featuredWho && <>, {featuredWho}</>}</p>
+      </blockquote>
+      <div class="ld-quotes">
+        {
+          more.map((item) => {
+            const who = [item.role, item.org].filter(Boolean).join(", ");
+            return (
+              <blockquote>
+                <p>“{item.quote}”</p>
+                <footer class="ld-cite">
+                  <b>{item.name}</b>{who ? <>, {who}</> : null}{item.event && <> · {item.event}</>}
+                </footer>
+              </blockquote>
+            );
+          })
+        }
       </div>
     </div>
-  </Section>
+  </section>
+
+  <CtaBand />
 </SiteLayout>
 
 <style>
-  .ldl-hero-figure {
+  .ld-sessions-lead--home {
+    margin-top: 0;
+  }
+  .ld-em {
+    color: var(--ld-coral);
+    font-style: normal;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .ld-points {
+    list-style: none;
+    margin: 0.6rem 0 0;
+    padding: 0 0 0 28px;
+    display: grid;
+    gap: 0;
+    border-left: 2px solid var(--ld-coral);
+  }
+  .ld-points li {
     margin: 0;
-    overflow: hidden;
-    border-radius: 16px;
-    border: 1px solid var(--color-rule-strong);
+    padding: 0.85rem 0 0.85rem 4px;
+    border-top: 0;
+    font-family: var(--ld-font);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.45;
   }
-  .ldl-hero-figure img {
-    width: 100%;
-    max-height: 62vh;
-    object-fit: cover;
-    object-position: 50% 30%;
+  .ld-points li + li {
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
   }
-  .ldl-photo {
+  .ld-story {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+    max-width: 62ch;
+  }
+  .ld-story p {
     margin: 0;
-    overflow: hidden;
-    border-radius: 14px;
-    border: 1px solid var(--color-rule-strong);
-  }
-  .ldl-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
   }
 </style>

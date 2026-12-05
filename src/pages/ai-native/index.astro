@@ -1,0 +1,209 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { BOOK_HREF, BOOK_TITLE, BOOK_TOPICS } from "@/data/book";
+import { SUBSTACK_SUBSCRIBE_URL } from "@/lib/constants";
+import { publicUrl } from "@/lib/public-url";
+import ShareSelection from "@/components/book/ShareSelection.astro";
+import TopicRail from "@/components/book/TopicRail.astro";
+import { SITE_URL } from "@/lib/constants";
+import { canonicalUrl } from "@/lib/meta";
+import { formatTopicDateLong } from "@/lib/topic";
+
+const path = BOOK_HREF;
+const title = `${BOOK_TITLE}, a living book, Lorenzo de Leo`;
+const description =
+  "A living book about a kind of company that has only recently become possible: one built as a single hybrid system, where people and AI agents work at the same level and people own the judgment. Written in public.";
+const canonical = canonicalUrl(path);
+const previewBase = import.meta.env.BASE_URL.replace(/\/$/, "");
+const shareUrl = `${SITE_URL}${previewBase}${path}`;
+const shareText = `${BOOK_TITLE}, Lorenzo de Leo`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Book",
+  name: BOOK_TITLE,
+  author: { "@type": "Person", name: "Lorenzo de Leo" },
+  inLanguage: "en",
+  url: canonical,
+  description,
+};
+---
+
+<SiteLayout title={title} description={description} path={path} author="Lorenzo de Leo" jsonLd={jsonLd} reading>
+  <section class="book-cover">
+    <div class="ld-wrap book-cover__grid">
+      <div>
+        <p class="book-cover__kicker">First public edition · v1.0</p>
+        <h1 class="ld-display ld-xl">{BOOK_TITLE}</h1>
+        <p class="book-cover__sub">One hybrid system. People and agents. Humans own the judgment.</p>
+        <p class="book-cover__dek">
+          This is a living book about a kind of company that has only recently become possible. AI-native, here, means
+          people and agents on the same team, with different jobs.
+        </p>
+        <p class="book-cover__dek">
+          The ground is still moving, so the book is written while the car is already on the road.
+        </p>
+        <div class="ld-actions">
+          <a class="ld-btn" href="/ai-native/introduction/">Start with the Introduction</a>
+          <a class="ld-btn ld-btn--outline" href={SUBSTACK_SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer">
+            Get updates by email<span class="new-tab"> (opens in a new tab)</span>
+          </a>
+        </div>
+        <p class="book-cover__meta">Last updated: {formatTopicDateLong("2026-12-03")}</p>
+      </div>
+      <figure class="book-cover__fig">
+        <img
+          src={publicUrl("/images/book/cover-building-the-book.png")}
+          width="1280"
+          height="720"
+          alt="Robots build a giant book: one runs the crane, one places a page. A person points at a plan, a person reviews a sheet, and a person stands apart drinking espresso. The left page is revised handwriting. The right page is structured like code."
+        />
+      </figure>
+    </div>
+  </section>
+  <div class="topic-shell book-landing">
+    <div class="topic-layout">
+      <article>
+        <p class="topic-kicker">
+          <span>Living book · written in public</span>
+        </p>
+        <div class="topic-prose">
+          <h2 id="the-six-topics">Six lenses</h2>
+          <!-- v1.0 edition: Definition, Technology, and Organization are published. Judgment, Building, and Investing stay on this list as planned chapters. -->
+          <ol class="book-topics">
+            {
+              BOOK_TOPICS.map((topic, index) => (
+                <li id={`book-topic-${index}`} class:list={["book-topic", !topic.href && "is-soon"]}>
+                  <p class="book-topic-kicker">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <div class="book-topic-heading">
+                    {topic.href ? (
+                      <a class="book-topic-title" href={topic.href}>
+                        {topic.title}
+                      </a>
+                    ) : (
+                      <p class="book-topic-title" title="Coming soon">
+                        {topic.title}
+                      </p>
+                    )}
+                    {!topic.href && (
+                      <span class="soon" title="Coming soon">
+                        Coming soon
+                      </span>
+                    )}
+                  </div>
+                  <p class="book-topic-line">{topic.line}</p>
+                  {topic.source && (
+                    <p class="book-source">
+                      Earlier writing:{" "}
+                      <a href={topic.source.href} target="_blank" rel="noopener noreferrer">
+                        {topic.source.title}
+                        <span class="new-tab"> (opens in a new tab)</span>
+                      </a>
+                    </p>
+                  )}
+                </li>
+              ))
+            }
+          </ol>
+          <nav class="topic-pager" aria-label="Chapters">
+            <a class="pager-next" href="/ai-native/introduction/">
+              <span class="pager-kicker">Next</span>
+              Introduction
+            </a>
+          </nav>
+        </div>
+      </article>
+      <TopicRail shareText={shareText} shareUrl={shareUrl} />
+    </div>
+  </div>
+  <script is:inline>
+    const payloadFor = (text, url) => text + " " + url;
+    const intent = (kind, text, url) => {
+      const payload = encodeURIComponent(payloadFor(text, url));
+      return kind === "x"
+        ? "https://x.com/intent/post?text=" + payload
+        : "https://www.linkedin.com/feed/?shareActive=true&text=" + payload;
+    };
+    const pageUrl = () => location.origin + location.pathname;
+    for (const link of document.querySelectorAll("[data-share]")) {
+      const text = link.getAttribute("data-share-text") || document.title;
+      link.href = intent(link.getAttribute("data-share"), text, pageUrl());
+    }
+    const copy = document.querySelector("[data-copy]");
+    if (copy) {
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pageUrl());
+          copy.textContent = "Copied";
+        } catch (error) {
+          copy.textContent = "Copy the URL";
+        }
+        setTimeout(() => {
+          copy.textContent = "Copy link";
+        }, 1600);
+      });
+    }
+  </script>
+  <ShareSelection />
+</SiteLayout>
+
+<style>
+  .book-cover {
+    background: var(--ld-paper);
+    padding: clamp(28px, 4vw, 64px) 0 clamp(36px, 5vw, 80px);
+  }
+  .book-cover__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(240px, 0.95fr);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: center;
+  }
+  .book-cover .ld-display.ld-xl {
+    font-size: clamp(46px, 5.4vw, 80px);
+    max-width: 13ch;
+    margin-top: 0.2em;
+  }
+  .book-cover__kicker {
+    margin: 0;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .book-cover__sub {
+    margin: 1.1rem 0 0;
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    max-width: 28ch;
+  }
+  .book-cover__dek {
+    margin: 1rem 0 0;
+    max-width: 46ch;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  .book-cover__meta {
+    margin: 1.35rem 0 0;
+    color: var(--ld-muted);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .book-cover__fig {
+    margin: 0;
+  }
+  .book-cover__fig img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: transparent;
+    mix-blend-mode: multiply;
+  }
+  @media (max-width: 800px) {
+    .book-cover__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

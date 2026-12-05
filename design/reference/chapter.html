@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reference book chapter · lorenzodeleo.com design system v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Reference only. The site self-hosts the same font: @fontsource-variable/archivo/wdth.css + wdth-italic.css -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<!-- REFERENCE BOOK CHAPTER, design system v1.0. Words: the opening of the Judgment chapter, v0.1, from
+     src/content/book/ai-native/judgment.md. Template: PageHeader on black, then the Reading column on white,
+     then the next-chapter link on grey. The drawing is a placeholder from the book's set. -->
+</head>
+<body class="ld-page">
+<header class="ld-header">
+  <div class="ld-wrap">
+    <a class="ld-mark" href="index.html">Lorenzo de Leo</a>
+    <nav class="ld-nav" aria-label="Main"><a href="index.html#sessions">Speaking</a><a href="#" aria-current="page">The Book</a><a href="#">About</a></nav>
+    <a class="ld-btn ld-btn--sm" href="contact.html">Invite Lorenzo<span class="hide-s">&nbsp;to speak</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="ld-pagehead" aria-labelledby="title">
+    <div class="ld-wrap">
+      <p class="ld-label">The AI-Native Company</p>
+      <h1 id="title" class="ld-display ld-xl">Judgment</h1>
+      <p class="ld-lede">Who signs for the result when an agent does the work, what a company chooses not to automate, and how people's work moves from execution to criteria and supervision.</p>
+      <p class="ld-pagehead__meta"><span>Version 0.1</span><span>Updated 2 December 2026</span><span>By Lorenzo de Leo</span></p>
+    </div>
+  </section>
+
+  <section class="ld-section">
+    <div class="ld-wrap ld-reading">
+      <nav class="ld-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#top" aria-current="true">Judgment</a></li>
+          <li><a href="#criteria">From execution to criteria</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+        </ol>
+      </nav>
+      <article class="ld-prose" id="top">
+        <div class="ld-keypoints">
+          <p>In short</p>
+          <ul>
+            <li>I don't think AI replaces the people in a company. Agents take on more of the execution, and the people move toward setting criteria and supervising the work.</li>
+            <li>When building gets cheap, cost stops filtering the options, so the team has to supply its own criteria. The scarce decision is what is worth doing at all.</li>
+          </ul>
+        </div>
+        <p>This chapter is about the part of the work that stays with people as agents take on more of it: who signs for the result, what a company chooses not to automate, and how people's work moves from execution to setting criteria and supervising. The <a href="#">definition</a> this book uses ends with "humans own the judgment."</p>
+        <p>By judgment I mean deciding what is worth doing, deciding what "good" looks like, noticing when an agent's output isn't good enough to use, and answering for the result.</p>
+        <p>The other sections of this chapter are still coming:</p>
+        <ul>
+          <li>Who signs for the result</li>
+          <li>Trust before autonomy</li>
+          <li>What a company chooses not to automate</li>
+        </ul>
+        <h2 id="criteria">From execution to criteria</h2>
+        <p>I don't think AI replaces the people in a company. What I keep seeing is that it changes what those people spend their time on, and where their value sits now. Agents take on more of the execution: the drafts, the first versions, the work that used to fill a day.</p>
+        <figure>
+          <img src="img/sk-agent-anatomy.webp" alt="" loading="lazy">
+          <figcaption>Drawing placeholder: the chapter's own drawings sit here, inside the reading column.</figcaption>
+        </figure>
+        <p>The second shift is what the days are for. For a long time, building filled the hours. A team can now spend the time it got back building more, or spend it deciding better. <mark>The scarce decision is what is worth doing at all.</mark></p>
+        <blockquote>The problem is less "can we get this done" than "of everything we could do, and of everything the agents just produced, what should we keep?"</blockquote>
+        <p class="ld-sources" id="changelog">Changelog. v0.1, 2 December 2026: first section published.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="ld-section ld-section--grey">
+    <div class="ld-wrap">
+      <p class="ld-label">Next chapter</p>
+      <a class="ld-link" href="#" style="font-size:var(--ld-size-title)">Organization</a>
+    </div>
+  </section>
+</main>
+
+<footer class="ld-footer">
+  <div class="ld-wrap"><a class="ld-mark" href="index.html" style="margin-right:auto">Lorenzo de Leo</a><a href="#">LinkedIn</a><a href="#">X</a><a href="#">Substack</a><a href="#">ENYA Ventures</a></div>
+</footer>
+<script>
+{
+  const hide = document.querySelector(".hide-s");
+  const mq = matchMedia("(max-width:600px)");
+  const fit = () => { if (hide) hide.style.display = mq.matches ? "none" : ""; };
+  mq.addEventListener("change", fit); fit();
+}
+</script>
+</body>
+</html>

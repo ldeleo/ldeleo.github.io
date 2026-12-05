@@ -16,10 +16,14 @@ const totalMetrics = METRICS.reduce(
   path="/espaciotec/metricas"
   lang="es"
 >
+  <section class="ld-pagehead">
+    <div class="ld-wrap">
+      <p class="ld-label">EspacioTec 2026 · Masterclass 4</p>
+      <h1 class="ld-display ld-xl">Catálogo de métricas</h1>
+    </div>
+  </section>
   <Container>
     <div class="py-20 md:py-28">
-      <p class="eyebrow">EspacioTec 2026 · Masterclass 4</p>
-      <h1 class="cat-h1">Catálogo de métricas</h1>
       <p class="cat-lede">
         Qué mirar según <b>qué tipo de negocio tienes</b> y <b>en qué etapa estás</b>.
         No para medirlo todo — para tener de dónde escoger las <b>una, dos o tres</b>
@@ -166,8 +170,8 @@ const totalMetrics = METRICS.reduce(
     line-height: 1.55;
     color: var(--color-muted-strong);
     background: var(--color-paper-deep);
-    border-left: 3px solid var(--color-electric-magenta);
-    border-radius: 0 0.625rem 0.625rem 0;
+    border-top: 3px solid var(--ld-coral-text);
+    border-radius: 0;
   }
   .cat-disc b {
     color: var(--color-ink);
@@ -224,9 +228,10 @@ const totalMetrics = METRICS.reduce(
   }
 
   .cat-scroll {
+    max-width: 100%;
     overflow-x: auto;
     border: 1px solid var(--color-rule);
-    border-radius: 0.875rem;
+    border-radius: 0;
     background: var(--color-paper);
     -webkit-overflow-scrolling: touch;
   }
