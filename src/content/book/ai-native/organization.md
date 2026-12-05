@@ -4,7 +4,7 @@ book: "The AI-Native Company"
 topic: "Organization"
 slug: "ai-native/organization"
 lang: "en"
-description: "How a company is structured when people and agents work at the same level, starting with the question of how to measure what that work is worth."
+description: "How a company looks when it is designed for people and agents together, and how to measure what their work is worth."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-16"
 dateModified: "2026-12-05"
@@ -19,6 +19,9 @@ keyPoints:
 changelog:
   - version: "v1.0"
     date: "2026-12-05"
+    note: "Tightened the opening."
+  - version: "v1.0"
+    date: "2026-12-05"
     note: "Wording and clarity fixes."
   - version: "v1.0"
     date: "2026-12-03"
@@ -30,7 +33,7 @@ changelog:
 
 # Organization
 
-How people and agents divide the work: the roles, the size of the company, the people it hires and the rhythm of the days. In [Definition](/ai-native/definition/#my-working-definition) I set out what I mean by an AI-native company: one hybrid system where humans and agents operate at the same level, and humans own the judgment. Here I look at what that system looks like from the inside of the company.
+How a company looks when it is designed for people and agents together, and how to measure what their work is worth. In [Definition](/ai-native/definition/#my-working-definition) I set out what I mean by an AI-native company: one hybrid system where humans and agents operate at the same level, and humans own the judgment. Here I look at what that system looks like from the inside of the company.
 
 Most of the org charts I see in startups were drawn for people. Each box is a role, each line says who reports to whom, and AI shows up as a tool inside the boxes. As agents take on a larger share of the execution, that drawing describes less and less of how the work actually moves.
 

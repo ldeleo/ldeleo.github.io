@@ -18,6 +18,9 @@ keyPoints:
 changelog:
   - version: "v1.0"
     date: "2026-12-05"
+    note: "Tightened the team-agent opening."
+  - version: "v1.0"
+    date: "2026-12-05"
     note: "Wording and clarity fixes."
   - version: "v1.0"
     date: "2026-12-03"
@@ -288,7 +291,7 @@ A last idea. Don't expect the value on the first day. For me it showed up after 
 
 ## It's not only about the second brain
 
-For most of 2026 I thought a second brain was the core of an AI-native company. I understood it as one memory of people, conversations, decisions and content that every person and every agent reads and writes. It is how I work. That is why "shared memory" ended up in the definition in the [Definition](/ai-native/definition/) lens for a while, and I assumed a company without something like it would have some AI tools and not much else.
+For most of 2026 I thought a second brain was the core of an AI-native company. I understood it as one memory of people, conversations, decisions and content that every person and every agent reads and writes. It is how I work. I assumed a company without something like it would have some AI tools and not much else.
 
 A conversation changed my mind, or at least widened it. On November 30 I asked a small startup team how they use AI to run the company day to day. I expected a version of my own setup. They have no second brain. They have one agent, and they treat it as a member of the team. It is connected to the company's shared inbox and its group chats, and it isn't connected to anyone's personal email. People talk to it the way they would talk to a colleague: they send it requests, and it either does the work or passes it to specialist agents behind the scenes. A person only ever talks to the one agent. When an invoice arrives in the shared inbox, for example, the agent recognizes it and queues it for payment, and when a client conversation ends it turns the thread into notes for whoever has to act. I haven't tried a setup like theirs, but I suspect this is the direction products are taking. Grok Bot, for example, has introduced shared team agents that a whole team works with from the same context ([Grok, "Team Bots," Sep 28, 2026](https://grok.com/news/team-bots)).
 

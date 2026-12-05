@@ -43,7 +43,7 @@ export const BOOK_TOPICS: BookTopic[] = [
   },
   {
     title: "Organization",
-    line: "What a company can look like when it is designed around people and agents together, rather than keeping the old org chart and adding AI to each box, and how to measure what the work of agents is worth.",
+    line: "How a company looks when it is designed for people and agents together, and how to measure what their work is worth.",
     href: "/ai-native/organization/",
   },
   {
