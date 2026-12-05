@@ -1209,7 +1209,7 @@ body.is-reading .enya-header {
 /* Design system v1.0: the book wears the reading column, not the old paper. */
 body.is-reading {
   background: var(--ld-white);
-  font-family: var(--ld-serif);
+  font-family: var(--ld-font);
 }
 .topic-shell {
   width: 100%;

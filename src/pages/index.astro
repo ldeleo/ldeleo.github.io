@@ -18,6 +18,9 @@ import {
 
 const featured = praiseById("volcano");
 const more = ["davivienda", "btg-pactual", "eduardo-hernandez"].map(praiseById);
+const stageWide = [800, 1200, 1600, 2400]
+  .map((w) => `${publicUrl(`/images/room/lv-stage-wide-${w}.jpg`)} ${w}w`)
+  .join(", ");
 const stageTall = [480, 720, 1200]
   .map((w) => `${publicUrl(`/images/room/lv-stage-tall-${w}.jpg`)} ${w}w`)
   .join(", ");
@@ -34,7 +37,19 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
   jsonLd={personJsonLd()}
 >
   <section class="ld-hero" aria-labelledby="h1">
-    <div class="ld-wrap ld-hero__grid">
+    <picture>
+      <source media="(max-width: 700px)" srcset={stageTall} sizes="100vw" />
+      <img
+        src={publicUrl("/images/room/lv-stage-wide-2400.jpg")}
+        srcset={stageWide}
+        sizes="100vw"
+        alt="Lorenzo de Leo speaking on the main stage of the Volcano Innovation Summit, with his name on the screen behind him."
+        width="2400"
+        height="1350"
+        fetchpriority="high"
+      />
+    </picture>
+    <div class="ld-wrap">
       <div class="ld-hero__copy">
         <p class="ld-kicker">AI-native, as I live it</p>
         <h1 id="h1" class="ld-statement ld-xl ld-hero__title">
@@ -45,21 +60,10 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
         <p class="ld-lede">{IDENTITY_FIRST}</p>
         <div class="ld-actions">
           <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
-          <a class="ld-btn ld-btn--outline" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
+          <a class="ld-btn ld-btn--ghost" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
         </div>
+        <p class="ld-hero__credit">Volcano Innovation Summit, 2026</p>
       </div>
-      <figure class="ld-hero__photo">
-        <img
-          src={publicUrl("/images/room/lv-stage-tall-1200.jpg")}
-          srcset={stageTall}
-          sizes="(min-width: 960px) 34vw, 100vw"
-          alt="Lorenzo de Leo speaking on the main stage of the Volcano Innovation Summit, with his name on the screen behind him."
-          width="1200"
-          height="1500"
-          fetchpriority="high"
-        />
-        <figcaption class="ld-hero__credit">Volcano Innovation Summit, 2026</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -100,7 +104,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
     </div>
   </section>
 
-  <section class="ld-section ld-section--paper" id="idea">
+  <section class="ld-section ld-dark" id="idea">
     <div class="ld-wrap">
       <div class="ld-split">
       <div>
@@ -191,7 +195,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
   .ld-lessons span {
     font-family: var(--ld-font);
     font-weight: 700;
-    color: var(--ld-muted);
+    color: var(--ld-coral);
   }
   .ld-lessons p {
     margin: 8px 0 0;
@@ -199,7 +203,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
   .ld-after-lessons {
     margin-top: 3.25rem;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--ld-line);
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
     max-width: 62ch;
   }
   .ld-story p + p {

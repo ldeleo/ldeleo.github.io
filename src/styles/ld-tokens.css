@@ -21,8 +21,8 @@
   /* Colour: four grounds and one accent */
   --ld-ink:         #0b0b0c;  /* text on light; the black ground */
   --ld-white:       #ffffff;  /* the main ground */
-  --ld-grey:        #f6f4ef;  /* the quiet paper band */
-  --ld-paper:       #f1efe8;
+  --ld-grey:        #efefed;  /* the quiet ground */
+  --ld-paper:       #efefed;
   --ld-muted:       #6a6a6a;  /* secondary text on white or grey */
   --ld-muted-dark:  #a3a3a3;  /* secondary text on black */
   --ld-soft-dark:   #d6d6d6;  /* body copy on black */
