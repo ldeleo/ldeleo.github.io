@@ -146,7 +146,18 @@ const chapters: Chapter[] = [
   }
   .ld-timeline h2 {
     margin: 0;
+    font-family: var(--ld-font);
+    font-stretch: 72%;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     font-size: clamp(28px, 3vw, 40px);
+    line-height: 0.95;
+  }
+  .ld-timeline__year {
+    font-family: var(--ld-font);
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    color: var(--ld-muted);
   }
   .ld-timeline p {
     max-width: 66ch;

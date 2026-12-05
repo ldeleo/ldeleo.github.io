@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
 @import "@fontsource-variable/archivo/wdth-italic.css";
+@import "@fontsource-variable/source-serif-4/wght.css";
 @import "./tokens.css";
 @import "./ld-tokens.css";
 @import "./ld-components.css";
@@ -29,7 +30,7 @@ html {
 body {
   min-width: 320px;
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: "Source Serif 4 Variable", Georgia, serif;
   font-size: 1.0625rem;
   line-height: 1.5;
   letter-spacing: -0.006em;

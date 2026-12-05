@@ -36,7 +36,8 @@ function isActive(href: string) {
       }
     </nav>
     <a class="ld-btn ld-btn--sm" href={CTA_HREF} aria-label={CTA_FULL}>
-      Invite Lorenzo<span class="hide-s">&nbsp;to speak</span>
+      <span class="hide-s">Invite Lorenzo to speak</span>
+      <span class="show-s">Invite</span>
     </a>
   </div>
 </header>
@@ -112,11 +113,11 @@ function isActive(href: string) {
   .nav-toggle[aria-expanded="true"] .nav-toggle__bars::after {
     transform: translateY(-6px) rotate(-45deg);
   }
-  @media (max-width: 1000px) {
-    .nav-toggle {
-      display: inline-flex;
-      order: 2;
-    }
+  .show-s { display: none; }
+  @media (max-width: 960px) {
+    .hide-s { display: none; }
+    .show-s { display: inline; }
+    .nav-toggle { display: none; }
     .ld-header.is-open {
       background: var(--ld-ink);
     }

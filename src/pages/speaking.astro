@@ -25,15 +25,12 @@ const hostQuotes = [
   path="/speaking/"
   jsonLd={eventsJsonLd()}
 >
-  <section class="ld-pagehead">
-    <div class="ld-wrap">
-      <p class="ld-label">Speaking</p>
-      <h1 class="ld-statement ld-xl">I teach what I run.</h1>
-    </div>
-  </section>
-
-  <section class="ld-section">
-    <div class="ld-wrap">
+  <section class="ld-section ld-section--paper">
+    <div class="ld-wrap ld-split">
+      <div>
+        <p class="ld-label">Speaking</p>
+        <h1 class="ld-statement ld-xl">I teach what I run.</h1>
+      </div>
       <div class="ld-intro">
         <p class="ld-lede" style="margin-top: 0;">
           I teach from my own work: the fund I run as its only human, and the book I write in public. I show what runs, what broke and what I'd do differently, in plain language.
@@ -51,7 +48,7 @@ const hostQuotes = [
     </div>
   </section>
 
-  <section id="sessions" class="ld-section ld-section--grey" aria-labelledby="sessions-title">
+  <section id="sessions" class="ld-section" aria-labelledby="sessions-title">
     <div class="ld-wrap">
       <p class="ld-label"><b>01</b> Sessions</p>
       <h2 id="sessions-title" class="ld-display">Three sessions.</h2>
@@ -63,21 +60,26 @@ const hostQuotes = [
       <div class="lv-mt-12">
         {
           TALKS.map((talk) => (
-            <article class:list={["ld-session", !talk.sketch && "ld-session--text"]} id={talk.id}>
-              <div class="ld-session__text">
-                <p class="lv-meta">{talk.index} · {talk.format} · {talk.length}</p>
-                <h3 class="ld-statement" style="font-size: clamp(32px, 4vw, 52px); max-width: 18ch;">{talk.title}</h3>
-                {talk.subtitle && <p class="ld-session__sub">{talk.subtitle}</p>}
-                <p class="ld-session__for"><strong>For {talk.audience}.</strong></p>
-                {talk.idea.map((paragraph) => <p>{paragraph}</p>)}
-                {talk.extra && <p class="lv-small">{talk.extra}</p>}
-                <h4>What the room leaves with</h4>
-                <ul class="lv-leaves">
-                  {talk.takeaways.map((item) => <li>{item}</li>)}
-                </ul>
+            <article class="ld-chapter" id={talk.id}>
+              <div class="ld-chapter__grid">
+                <p class="ld-chapter__num" aria-hidden="true">{talk.index}</p>
+                <div class="ld-chapter__text">
+                  <p class="ld-chapter__meta">{talk.format} · {talk.length}</p>
+                  <h3>{talk.title}</h3>
+                  {talk.subtitle && <p class="ld-chapter__sub">{talk.subtitle}</p>}
+                  <p class="ld-chapter__for">For {talk.audience}.</p>
+                  <div class="ld-paras">
+                    {talk.idea.map((paragraph) => <p>{paragraph}</p>)}
+                  </div>
+                  {talk.extra && <p>{talk.extra}</p>}
+                  <h4>What the room leaves with</h4>
+                  <ul class="lv-leaves">
+                    {talk.takeaways.map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
               </div>
               {talk.sketch && (
-                <figure class="ld-session__fig">
+                <figure class="ld-chapter__fig">
                   <img
                     src={publicUrl(talk.sketch.src)}
                     alt={talk.sketch.alt}
@@ -125,7 +127,10 @@ const hostQuotes = [
       <p class="ld-label"><b>03</b> From the hosts</p>
       <h2 id="praise-title" class="ld-display">In their words.</h2>
       <div class="ld-host-quotes">
-        {hostQuotes.map((item) => <Quote item={item} variant="card" />)}
+        <div class="is-feature">
+          <Quote item={hostQuotes[0]} variant="feature" />
+        </div>
+        {hostQuotes.slice(1).map((item) => <Quote item={item} variant="card" />)}
       </div>
     </div>
   </section>

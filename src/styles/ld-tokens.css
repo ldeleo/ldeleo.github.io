@@ -21,7 +21,8 @@
   /* Colour: four grounds and one accent */
   --ld-ink:         #0b0b0c;  /* text on light; the black ground */
   --ld-white:       #ffffff;  /* the main ground */
-  --ld-grey:        #efefed;  /* the quiet ground */
+  --ld-grey:        #f6f4ef;  /* the quiet paper band */
+  --ld-paper:       #f1efe8;
   --ld-muted:       #6a6a6a;  /* secondary text on white or grey */
   --ld-muted-dark:  #a3a3a3;  /* secondary text on black */
   --ld-soft-dark:   #d6d6d6;  /* body copy on black */
@@ -33,6 +34,7 @@
 
   /* Type: one family */
   --ld-font: "Archivo Variable", "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ld-serif: "Source Serif 4 Variable", Georgia, serif;
   --ld-stretch-display: 72%;   /* condensed, for caps display lines */
   --ld-stretch-statement: 84%; /* semi-condensed, for long sentence-case headlines */
   --ld-stretch-text: 100%;     /* everything people read */
@@ -58,7 +60,7 @@
   /* Layout */
   --ld-max:      1360px;                    /* content width */
   --ld-gutter:   clamp(18px, 4vw, 56px);    /* side padding */
-  --ld-section:  clamp(80px, 10vw, 140px);  /* vertical padding of a section */
+  --ld-section:  clamp(96px, 12vw, 160px);  /* vertical padding of a section */
   --ld-measure:  66ch;                      /* reading column */
 
   /* Rules: the structure is drawn with lines, not boxes */

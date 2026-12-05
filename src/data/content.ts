@@ -89,8 +89,8 @@ export const TALKS: Talk[] = [
     delivery: "In person or virtual",
     languages: "English, Spanish or Italian",
     sketch: {
-      src: "/images/book/technology/broken-telephone.webp",
-      alt: "Hand-drawn org chart with a small robot in every seat, passing a message down the line by tin-can telephone.",
+      src: "/images/book/new-motor-old-factory.png",
+      alt: "A hand-drawn steam engine belted to an electric motor, with a small robot hanging from the same line of pulleys.",
     },
     idea: [
       "What I see most often is AI added to the org chart a company already has. More than a century ago, factories did the same with electricity: they swapped the steam engine for an electric motor and kept the old layout. The large gains came only when the plant was redesigned around what electricity made possible.",
@@ -138,6 +138,10 @@ export const TALKS: Talk[] = [
     length: "30 to 45 minutes",
     delivery: "In person or virtual",
     languages: "English or Spanish",
+    sketch: {
+      src: "/images/book/fertile-ground.png",
+      alt: "A hand-drawn room where seedlings push through cracks in the floor, beside a window.",
+    },
     idea: [
       "AI‑native company-building rewards what constrained markets train founders to do: learn fast, spend little, and don't mistake motion for progress.",
       "This conversation is about why that makes Latin America fertile ground, and what kinds of companies it makes possible when building gets cheap.",

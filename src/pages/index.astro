@@ -18,9 +18,6 @@ import {
 
 const featured = praiseById("volcano");
 const more = ["davivienda", "btg-pactual", "eduardo-hernandez"].map(praiseById);
-const stageWide = [800, 1200, 1600, 2400]
-  .map((w) => `${publicUrl(`/images/room/lv-stage-wide-${w}.jpg`)} ${w}w`)
-  .join(", ");
 const stageTall = [480, 720, 1200]
   .map((w) => `${publicUrl(`/images/room/lv-stage-tall-${w}.jpg`)} ${w}w`)
   .join(", ");
@@ -37,19 +34,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
   jsonLd={personJsonLd()}
 >
   <section class="ld-hero" aria-labelledby="h1">
-    <picture>
-      <source media="(max-width: 700px)" srcset={stageTall} sizes="100vw" />
-      <img
-        src={publicUrl("/images/room/lv-stage-wide-2400.jpg")}
-        srcset={stageWide}
-        sizes="100vw"
-        alt="Lorenzo de Leo speaking on the main stage of the Volcano Innovation Summit, with his name on the screen behind him."
-        width="2400"
-        height="1350"
-        fetchpriority="high"
-      />
-    </picture>
-    <div class="ld-wrap">
+    <div class="ld-wrap ld-hero__grid">
       <div class="ld-hero__copy">
         <p class="ld-kicker">AI-native, as I live it</p>
         <h1 id="h1" class="ld-statement ld-xl ld-hero__title">
@@ -60,14 +45,25 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
         <p class="ld-lede">{IDENTITY_FIRST}</p>
         <div class="ld-actions">
           <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
-          <a class="ld-btn ld-btn--ghost" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
+          <a class="ld-btn ld-btn--outline" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
         </div>
-        <p class="ld-hero__credit">Volcano Innovation Summit, 2026</p>
       </div>
+      <figure class="ld-hero__photo">
+        <img
+          src={publicUrl("/images/room/lv-stage-tall-1200.jpg")}
+          srcset={stageTall}
+          sizes="(min-width: 960px) 34vw, 100vw"
+          alt="Lorenzo de Leo speaking on the main stage of the Volcano Innovation Summit, with his name on the screen behind him."
+          width="1200"
+          height="1500"
+          fetchpriority="high"
+        />
+        <figcaption class="ld-hero__credit">Volcano Innovation Summit, 2026</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="ld-section" id="stages">
+  <section class="ld-section ld-section--paper" id="stages">
     <div class="ld-wrap">
       <p class="ld-label"><b>01</b> Stages</p>
       <h2 class="ld-display">Recent and upcoming stages</h2>
@@ -75,11 +71,14 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
     </div>
   </section>
 
-  <section class="ld-section ld-section--grey" id="sessions">
+  <section class="ld-section" id="sessions">
     <div class="ld-wrap">
       <p class="ld-label"><b>02</b> Speaking</p>
-      <h2 class="ld-statement">No two rooms get the same talk.</h2>
-      <p class="ld-lede">AI is too much for one hour, so each session starts with who's in the room. Three I give now:</p>
+      <h2 class="ld-statement">Three sessions.</h2>
+      <div class="ld-sessions-lead">
+        <p>AI-native is a vast subject: the infrastructure, the technology and the organization built around them, from the most technical side to the most human one. It can be intimidating, hard to navigate and especially hard to implement.</p>
+        <p>I take it apart and explain it so people can put it to use. People new to it leave with a clear picture. People who already know a lot leave with something new to try. And the big questions, like the future of work, become concrete.</p>
+      </div>
       <div class="ld-cards">
         {
           TALKS.map((talk) => (
@@ -101,11 +100,15 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
     </div>
   </section>
 
-  <section class="ld-section ld-dark" id="idea">
+  <section class="ld-section ld-section--paper" id="idea">
     <div class="ld-wrap">
-      <p class="ld-label"><b>03</b> What I learned</p>
-      <h2 class="ld-statement ld-xl">I rebuilt my org chart with agents. It didn't work.</h2>
-      <div class="ld-story" style="margin-top: 28px;">
+      <div class="ld-split">
+      <div>
+        <p class="ld-label"><b>03</b> What I learned</p>
+        <h2 class="ld-statement">I rebuilt my org chart with agents. It didn't work.</h2>
+      </div>
+      <div>
+      <div class="ld-story">
         <p>When agents you could run on an ordinary computer arrived at the start of 2026, I built a CMO agent, a CFO agent and an analyst agent, one in every seat. I was using a new tool to rebuild an old model. So I started over, and what I learned is what I talk about now:</p>
       </div>
       <ol class="ld-lessons">
@@ -123,7 +126,9 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
       </ol>
       <p class="ld-lede ld-after-lessons">The first factories to get electric motors swapped them in for the steam engine and kept the old layout. The big gains came decades later, when the plant itself was redesigned around electricity. Most of what I see is still the swap.</p>
       <div class="ld-actions">
-        <a class="ld-btn ld-btn--ghost" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
+        <a class="ld-btn" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
+      </div>
+      </div>
       </div>
     </div>
     <figure class="ld-band">
@@ -170,30 +175,12 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
 </SiteLayout>
 
 <style>
-  .ld-hero__credit {
-    margin: 22px 0 0;
-    color: #e4e1dc;
-    font-size: 13px;
-    line-height: 1.4;
-  }
-  @media (min-width: 768px) {
-    .ld-hero__credit {
-      position: absolute;
-      right: var(--ld-gutter);
-      bottom: 18px;
-      z-index: 1;
-      margin: 0;
-      font-size: 12px;
-      white-space: nowrap;
-      text-align: right;
-    }
-  }
   .ld-lessons {
     list-style: none;
     margin: 36px 0;
     padding: 0;
     display: grid;
-    gap: 28px;
+    gap: 48px;
   }
   .ld-lessons li {
     display: grid;
@@ -202,8 +189,9 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
     max-width: 68ch;
   }
   .ld-lessons span {
-    font-weight: 800;
-    color: var(--ld-coral);
+    font-family: var(--ld-font);
+    font-weight: 700;
+    color: var(--ld-muted);
   }
   .ld-lessons p {
     margin: 8px 0 0;
@@ -211,7 +199,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
   .ld-after-lessons {
     margin-top: 3.25rem;
     padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.28);
+    border-top: 1px solid var(--ld-line);
     max-width: 62ch;
   }
   .ld-story p + p {
