@@ -147,7 +147,7 @@ export const TALKS: Talk[] = [
       "This conversation is about why that makes Latin America fertile ground, and what kinds of companies it makes possible when building gets cheap.",
     ],
     takeaways: [
-      "Why constrained markets may favor AI‑native founders more than capital-rich ones do.",
+      "Why founders trained in constrained markets may have an edge over capital-rich ones when building AI-native.",
       "Where defensibility moves once software is cheap to build: workflows, distribution, operational data, and trust in regulated processes.",
       "Why cheap building means more founders and more companies, and what a small founding team needs most: shared criteria, alignment, and coverage of the business.",
     ],

@@ -7,7 +7,7 @@ lang: "en"
 description: "How a company is structured when people and agents work at the same level, starting with the question of how to measure what that work is worth."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-16"
-dateModified: "2026-12-03"
+dateModified: "2026-12-05"
 version: "v1.0"
 keyPoints:
   - "Most org charts I see were drawn for people, with AI added inside each box. I would design for people and agents together, at the same level, with a person who answers for each result, and build agents around a goal or a task rather than a job title."
@@ -17,6 +17,9 @@ keyPoints:
   - "I propose a rough first measure. It works at the level of a workflow rather than a person, and it sits next to two simple records of human judgment. It has real flaws, which I list."
   - "Even a sensible formula may be too inaccurate or too expensive to apply, so I don't think there is one universal measure. The practical place to start is the functions where work is already measured, and I'd like readers to argue with all of it."
 changelog:
+  - version: "v1.0"
+    date: "2026-12-05"
+    note: "Wording and clarity fixes."
   - version: "v1.0"
     date: "2026-12-03"
     note: "First public edition. Edit: the list of sections still to come is out, and the questions at the end are framed as questions any operator can ask about the measurement. No change of view."
@@ -33,12 +36,12 @@ Most of the org charts I see in startups were drawn for people. Each box is a ro
 
 What I would try instead is to design people and agents as parts of the same system, at the same level. <mark class="book-mark">I don't mean that an agent has the same authority as a person.</mark> A person still decides, and a person still answers for the result. I mean that an agent is not a tool sitting in someone's drawer, and a person is not a leftover waiting to be automated away. Both do work in the company. Both can be wrong. The company has to be designed for that pair, not for people first and AI second.
 
-The way I first approached it, and the way I still see it done, is to leave the old recipe alone and drop a new ingredient into it. You take the org chart you already have and put an agent in each box: a CFO agent, a CMO agent, a support agent where the support team used to sit. That copied the old structure, including the parts that were already awkward. I would rather build an agent around a goal or a task, such as handling invoices and payments, than around a human job title. It is less exciting, but it has been easier to build, and easier to check whether the agent is doing that job, sometimes even with a number. A new ingredient usually changes the recipe. That is the design question.
+The way I first approached it, and the way I still see it done, is to leave the old recipe alone and drop a new ingredient into it. You take the org chart you already have and put an agent in each box: a CFO agent, a CMO agent, a support agent where the support team used to sit. That copied the old structure, including the parts that were already awkward. I would rather build an agent around a goal or a task, such as handling invoices and payments, than around a human job title. It is less exciting, but an agent built around one goal is simpler to build, measure and improve. A new ingredient usually changes the recipe. That is the design question.
 
 <figure class="book-illustration">
   <picture>
     <source srcset="/images/book/organization/org-or-task.webp" type="image/webp" />
-    <img src="/images/book/organization/org-or-task.png" width="1280" height="720" alt="Left, an agent in every box of the old chart. Right, one agent built around a goal: getting the invoices paid." loading="lazy" decoding="async" />
+    <img src="/images/book/organization/org-or-task.png" width="1280" height="488" alt="Left, an agent in every box of the old chart. Right, one agent built around a goal: getting the invoices paid." loading="lazy" decoding="async" />
   </picture>
   <figcaption class="diagram-caption">Left, an agent in every box of the old chart. Right, one agent built around a goal: getting the invoices paid.</figcaption>
 </figure>
@@ -63,7 +66,7 @@ The wording of Anthropic's sentence matters, so here is what it says and what it
 
 ## The version I had been carrying
 
-The podcast didn't give me a new idea so much as bring back an old one I had never finished. Earlier this year, Jensen Huang described a thought experiment on the *All-In* podcast. He imagined an Nvidia engineer paid $500,000 a year and said: "If that $500,000 engineer did not consume at least $250,000 worth of tokens, I am going to be deeply alarmed" ([Business Insider, March 20, 2026](https://www.businessinsider.com/jensen-huang-500k-engineers-250k-ai-tokens-nvidia-compute-2026-3)). He compared an engineer who doesn't use AI to a chip designer who refuses design software and works with paper and pencil.
+The podcast didn't give me a new idea so much as bring back an old one I had never finished. In March 2026, Jensen Huang described a thought experiment on the *All-In* podcast. He imagined an Nvidia engineer paid $500,000 a year and said: "If that $500,000 engineer did not consume at least $250,000 worth of tokens, I am going to be deeply alarmed" ([Business Insider, March 20, 2026](https://www.businessinsider.com/jensen-huang-500k-engineers-250k-ai-tokens-nvidia-compute-2026-3)). He compared an engineer who doesn't use AI to a chip designer who refuses design software and works with paper and pencil.
 
 I had been using a version of that example in workshops and talks, because it makes a point people feel right away. A token budget turns AI from an optional tool into a resource the company expects you to spend, the way it expects you to use the software it pays for. But whenever I told the story, the same question followed it, and I didn't have a good answer. If the company gives you that budget and you spend it, how does anyone know what the spending produced?
 
@@ -101,7 +104,7 @@ What Lütke said eighteen months later is the most useful part of that story. As
 
 ### Output volume
 
-The third rung counts what comes out: lines of code, pull requests, documents, tickets closed. Here the numbers become dramatic. In the same filing, Anthropic reports that over 90% of the contributions to its codebase in September 2026 were written by Claude. It also reports that the average daily volume of code contributed per engineer was over 45 times the 2024 average ([Anthropic S-1/A](https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm)).
+The third rung counts what comes out: lines of code, pull requests, documents, tickets closed. Here the numbers become dramatic. In its amended S-1, Anthropic reports that over 90% of the contributions to its codebase in September 2026 were written by Claude. It also reports that the average daily volume of code contributed per engineer was over 45 times the 2024 average ([Anthropic S-1/A](https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm)).
 
 Volume, though, is not value, and the best research on software teams shows how the two come apart. Google's 2025 DORA report found that AI adoption is now associated with teams shipping more changes, but also with more instability in what they ship ([DORA 2025](https://dora.dev/research/2025/dora-report/)). More code reaches production, and more of it breaks. A measure that rewards volume rewards both halves of that finding equally.
 
@@ -141,7 +144,7 @@ Climbing the ladder, I notice a pattern. The lower rungs are easy to measure and
 
 The gap between individuals and companies shows up in survey data too. In McKinsey's 2026 State of AI survey, 80% of respondents said AI had improved their own productivity, but only 37% said it had any effect on their company's operating profit, about the same share as a year earlier ([McKinsey, August 25, 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)). People feel faster, and the company doesn't see it in its results. Economists have seen this before. In 1987 Robert Solow wrote that "you can see the computer age everywhere but in the productivity statistics," and the gains from computers took years of reorganization to show up ([Federal Reserve, Vice Chair Jefferson, November 13, 2026](https://www.federalreserve.gov/newsevents/speech/jefferson20261113a.htm)).
 
-The deeper reason the ladder stops short is the one I keep returning to. When agents do more of the execution, a person's value moves to two other places. The first is deciding what should exist: what to build, what is worth doing and what criteria the work has to meet. I wrote about criteria at more length in ["When building gets cheap, judgment is the company"](https://lorenzodeleo.substack.com/p/when-building-gets-cheap-judgment), because once cost stops filtering the options, criteria have to do that job. The second is catching what the agents miss. Sequoia's Julien Bek drew the same line from a different direction: "Writing code is mostly intelligence. Knowing what to build next is judgement" ([Sequoia, March 2026](https://sequoiacap.com/article/services-the-new-software)). The question of who decides, by what criteria and who answers for the result is what the definition leaves with people.
+The deeper reason the ladder stops short is simple. When agents do more of the execution, a person's value moves to two other places. The first is deciding what should exist: what to build, what is worth doing and what criteria the work has to meet. I wrote about criteria at more length in ["When building gets cheap, judgment is the company"](https://lorenzodeleo.substack.com/p/when-building-gets-cheap-judgment), because once cost stops filtering the options, criteria have to do that job. The second is catching what the agents miss. Sequoia's Julien Bek drew the same line from a different direction: "Writing code is mostly intelligence. Knowing what to build next is judgement" ([Sequoia, March 2026](https://sequoiacap.com/article/services-the-new-software)). The question of who decides, by what criteria and who answers for the result is what the definition leaves with people.
 
 Both kinds of human value are hard to see in the numbers, for the same reason. A good decision often shows up as work that was never done, such as the feature nobody built or the project that was stopped early. A good catch shows up as a failure that never reached a customer. Most measures count things that happened, and judgment mostly shows up in things that didn't.
 
@@ -207,7 +210,7 @@ These questions are not a second version of the [seven in Definition](/ai-native
 
 A company's numbers rarely show how its work is done, so the useful move is to ask a few questions.
 
-The first is what the company spends on AI per person each month, and what that spending produced last quarter. Most people can answer the first half. Far fewer can answer the second, and how they handle that gap is the interesting part. The second is which workflow has been rebuilt around agents from start to finish, and what a finished outcome in that workflow costs now compared with before. The third is how they know the agents' work is right: who checks it, and how many mistakes got through last month. The fourth is what a top performer at the company looks like today that they would not have looked like two years ago.
+The first is what the company spends on AI per person each month, and what that spending produced last quarter. Most people can answer the first half. Far fewer can answer the second, and how they handle that gap is the interesting part. The second is which workflow has been rebuilt around agents from start to finish, and what a finished outcome in that workflow costs now compared with before. The third is how they know the agents' work is right: who checks it, and how many mistakes got through last month. The fourth is what a top performer there does today that a top performer would not have done two years ago.
 
 The third question is about whether quality shows up as a number. Who signs for the result is a different question. It is the fourth of the [seven in Definition](/ai-native/definition/#seven-questions-only-the-inside-of-a-company-can-answer).
 

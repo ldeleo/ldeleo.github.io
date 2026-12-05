@@ -7,7 +7,7 @@ lang: "en"
 description: "An AI-native company is one hybrid system where humans and agents operate at the same level and humans own the judgment. Seven questions for seeing that from the inside, and other people's definitions as a reference."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-13"
-dateModified: "2026-12-03"
+dateModified: "2026-12-05"
 version: "v1.0"
 keyPoints:
   - "An AI-native company is built as one hybrid system where humans and agents operate at the same level, and humans own the judgment. AI sits in how the company itself is built, not only in what it sells."
@@ -16,16 +16,19 @@ keyPoints:
   - "Other people use the phrase for a product, a market, a growth pattern, an operating model, a network or a start date. Each source answers a different question, and none of them is wrong."
 changelog:
   - version: "v1.0"
+    date: "2026-12-05"
+    note: "Wording and clarity fixes."
+  - version: "v1.0"
     date: "2026-12-03"
-    note: "First public edition. Change of view: the December 2 definition stands. An AI-native company is one hybrid system where humans and agents operate at the same level, humans own the judgment, and AI is used at the level of infrastructure. Edit: the chapter opens on that definition and the three kinds of company, then the seven questions with question zero, then why the build of the company is the question. Other people's definitions are a reference at the end. The history of the sentence is one paragraph."
+    note: "First public edition. Change of view: the December 2 definition stands. An AI-native company is one hybrid system where humans and agents operate at the same level, humans own the judgment, and AI is used at the level of infrastructure. Edit: the lens opens on that definition and the three kinds of company, then the seven questions with question zero, then why the build of the company is the question. Other people's definitions are a reference at the end. The history of the sentence is one paragraph."
   - version: "Pre-release"
     date: "2026-11-13"
-    note: "Drafts from November 13 through December 2. Change of view, July to December. The July essay defined an AI-native startup as a company whose operating model, infrastructure and learning loops are built around AI from the beginning. From the beginning became less important, because a company can get there later and a start date everyone can claim stops separating anything. Built around AI became people and agents, so the sentence would not read as a plan to remove people. Infrastructure meant a stack anyone can buy, then shared memory treated as a second brain, then how the company itself is built. Startup became company, because an incumbent can rebuild this way and a startup can fail to. December 1: a second brain is one way to hold the context, not a requirement, after a team running around one agent with no second brain. December 2: the sentence became one hybrid system, humans and agents at the same level, humans owning the judgment. The fast loops left the sentence and stayed as something to look for. The other drafts were edits: plainer sentences, line fixes, and moving the sources."
+    note: "Drafts from November 13 through December 2. Change of view, July to December. The July essay defined an AI-native startup as a company whose operating model, infrastructure and learning loops are built around AI from the beginning. From the beginning became less important, because a company can get there later and a start date everyone can claim stops separating anything. Built around AI became people and agents, so the sentence would not read as a plan to remove people. Infrastructure meant a stack anyone can buy, then shared memory treated as a second brain, then how the company itself is built. Startup became company, because an incumbent can rebuild this way and a startup can fail to. December 1: a second brain is one way to hold the context, not a requirement, after I met a team that runs as people plus one shared agent, with no second brain. December 2: the sentence became one hybrid system, humans and agents at the same level, humans owning the judgment. The fast loops left the sentence and stayed as something to look for. The other drafts were edits: plainer sentences, line fixes, and moving the sources."
 ---
 
 # What is an AI-native company?
 
-The phrase "AI-native" is everywhere this year. It shows up in pitch decks, in memos from public-company CEOs, in a request for startups, and in a telecom standard that has been using a cousin of the term for years. From where I sit, "AI startup" in 2026 is starting to feel like "internet company" did in 2005: a label that fits almost every company and says less every month. "AI-native" was supposed to be the sharper version. It has come to mean several useful things at once.
+The phrase "AI-native" is everywhere in 2026. It shows up in pitch decks, in memos from public-company CEOs, in a request for startups, and in a telecom standard that has been using a cousin of the term for years. From where I sit, "AI startup" in 2026 is starting to feel like "internet company" did in 2005: a label that fits almost every company and says less every month. "AI-native" was supposed to be the sharper version. It has come to mean several useful things at once.
 
 A venture firm uses "AI-native" to name a market category, a research team to describe a growth pattern, a consultancy for an enterprise operating model, a telecom standard for a network, and a founder to say "we used AI from day one." Each of them is answering a different question, and none of them is wrong. The question underneath is what it actually means for a company to be AI-native, and how you can tell.
 
@@ -43,7 +46,7 @@ Each part of the sentence is doing a job. *One hybrid system* means people and a
 
 A loop that closes fast, where what the company learns from a customer, a mistake or a result flows back into what it does next in days rather than quarters, is what a hybrid system makes possible. I treat that speed as a result to look for, in question three of the seven, rather than as part of the definition.
 
-The definition does not say what form the shared context takes. It can be a memory of files that every person and every agent reads and writes. That is how I work. A team can also hold its context in the working memory of one agent that everyone talks to, and the [Technology] chapter compares the two.
+The definition does not say what form the shared context takes. It can be a memory of files that every person and every agent reads and writes. That is how I work. A team can also hold its context in the working memory of one agent that everyone talks to, and the [Technology](/ai-native/technology/) lens compares the two.
 
 One caution comes with this definition: <mark class="book-mark">it isn't a yes-or-no label.</mark> Companies sit at different points along the way, and the direction a company is moving in matters as much as where it stands today.
 
@@ -61,7 +64,7 @@ The third is the hybrid company, which is what this book calls AI-native. People
 
 ## How the sentence moved
 
-In July 2026 the sentence was: *"An AI-native startup is a company whose operating model, infrastructure, and learning loops are built around AI from the beginning."* ([Substack, July 3, 2026](https://lorenzodeleo.substack.com/p/whats-an-ai-native-startup)) By December it reads as one hybrid system, humans and agents at the same level, humans owning the judgment, and infrastructure meaning how the company is built rather than a stack anyone can buy. On December 1 a second brain stopped being a requirement, after a team running as people and agents around one agent with no second brain. On December 2 the sentence itself changed. The day-by-day is in the changelog.
+In July 2026 the sentence was: *"An AI-native startup is a company whose operating model, infrastructure, and learning loops are built around AI from the beginning."* ([Substack, July 3, 2026](https://lorenzodeleo.substack.com/p/whats-an-ai-native-startup)) By December it reads as one hybrid system, humans and agents at the same level, humans owning the judgment, and infrastructure meaning how the company is built rather than a stack anyone can buy. On December 1 a second brain stopped being a requirement, after I met a team that runs as people plus one shared agent, with no second brain. On December 2 the sentence itself changed. The day-by-day is in the changelog.
 
 [[diagram:timeline]]
 
@@ -118,13 +121,13 @@ Then:
 6. **What breaks first if volume goes 10x tomorrow?** I want a specific bottleneck, usually a point of judgment or trust. "We'd hire in every function" tells me the structure hasn't changed.
 7. **If your models switched off for a month, what would stop? And if you changed provider next week, what would you lose?** If only a feature stops, AI sits on top of the company. If changing provider would cost everything, the intelligence is borrowed.
 
-**Why there is no score.** I don't score these questions or add them into a percentage. I don't use a score myself: when I talk with founders, I read the answers together, as a conversation. A score would also look more precise than it is. Nobody has applied these questions to enough companies to know what a one or a two means, so the number would be a subjective call presented as a measurement, closer to a horoscope than to a data-driven test. A scored version would need KPIs underneath it, and from what I see, very few companies measure a loop like the one in question three. That measurement problem is what I take up in [Organization](/ai-native/organization/#the-question-as-i-heard-it). If it gets solved, a scored version may become possible.
+**Why there is no score.** I don't score these questions: when I talk with founders, I read the answers together, as a conversation. A score would also look more precise than it is. Nobody has applied these questions to enough companies to know what a one or a two means, so the number would be a subjective call presented as a measurement, closer to a horoscope than to a data-driven test. A scored version would need KPIs underneath it, and from what I see, very few companies measure a loop like the one in question three. That measurement problem is what I take up in [Organization](/ai-native/organization/#the-question-as-i-heard-it). If it gets solved, a scored version may become possible.
 
 [[cta:questions]]
 
 Two limits are worth stating. The questions don't tell you whether a company is a good business: a company can be early on this path and a great business, or far along it and a poor one, for reasons that have nothing to do with how it is built. And a company's age doesn't decide where it stands. Shopify, founded long before this wave, wrote question one into policy. Klarna found its answer to question four the hard way, when it had to bring people back into its support work. Many companies that call themselves AI-native only because they used AI from day one look to me closer to AI-enabled, and that isn't a criticism.
 
-**One setup, seen from the inside.** I hold my own setup to the same questions, because it is the one I can see from the inside. It is one example, not a model. The memory and the points where a person decides can sit where you want them while the learning loop still runs in days to weeks. How that setup is put together is in [Technology]. What travels is the method: a shared context, clear points where a person decides, and loops that close. An implementation built for one person will not map onto a clinic or a logistics company.
+**One setup, seen from the inside.** I hold my own setup to the same questions, because it is the one I can see from the inside. It is one example, not a model. In my setup the memory sits in one place every agent reads, I decide at fixed points, and the loop closes in days to weeks. How that setup is put together is in [Technology]. What travels is the method: a shared context, clear points where a person decides, and loops that close. An implementation built for one person will not map onto a clinic or a logistics company.
 
 [[cta:cases]]
 
@@ -160,7 +163,7 @@ The first three sources describe AI-native through the product and the business 
 
 CRV's founder guide asks one question: *"if you remove the AI, does the product cease to function?"* It adds a second question I have started asking myself: *"when the models get better, are you happy or sad?"* ([CRV, March 2026](https://www.crv.com/content/what-is-ai-native))
 
-CRV's test is about the product: whether the AI is the thing itself or a feature attached to it, and whether better models make the product stronger. For a founder deciding what to build, both questions are useful, and the second is the one I keep coming back to. As a definition of the company, though, I find the first one too restrictive. A logistics company could run most of its operation as people and agents working together, and what it sells, a delivered package, would still have no AI in it. The product test tells you what a company sells. How the company itself is built, meaning who does the work, where its knowledge lives and who decides, is what the [seven questions](#seven-questions-only-the-inside-of-a-company-can-answer) are for. Questions about roles, such as which work people do and which agents do, follow from how the company is built, and I return to them in [Organization].
+CRV's test is about the product: whether the AI is the thing itself or a feature attached to it, and whether better models make the product stronger. For a founder deciding what to build, both questions are useful, and the second is the one I now ask myself. As a definition of the company, though, I find the first one too restrictive. A logistics company could run most of its operation as people and agents working together, and what it sells, a delivered package, would still have no AI in it. The product test tells you what a company sells. How the company itself is built, meaning who does the work, where its knowledge lives and who decides, is what the [seven questions](#seven-questions-only-the-inside-of-a-company-can-answer) are for. Questions about roles, such as which work people do and which agents do, follow from how the company is built, and I return to them in [Organization].
 
 #### The market category (Y Combinator)
 
@@ -192,7 +195,7 @@ Bessemer is describing the shape of growth: how fast a company grows and at what
 
 ### How the company is built
 
-The last four sources look inside the company: how the work is divided, how big the team is and how AI is designed into the whole. My own definition belongs to this group, and it is the one I learn the most from.
+The last four sources look inside the company: how the work is divided, how big the team is and how AI is designed into the whole. My own definition belongs to this group, and it is the group I learn the most from.
 
 #### The enterprise operating model (McKinsey)
 
@@ -232,7 +235,7 @@ All three views are useful, and I use each of them when I look at a company. The
 
 I expect the label to fade. What will be left is the design question: how do people and agents work as one hybrid system, and who builds that system first?
 
-The Latin American companies I look for will probably look different from the US examples on this page. I expect them to learn more per dollar, closer to the customer and with less room for fake progress. That doesn't always mean a smaller total bill: as they scale, part of the cost can move from people to models, the same way a company can look lean on headcount while giving most of each dollar to the models ([Organization](/ai-native/organization/#revenue-per-employee)). The advantage I care about is a faster learning loop per dollar, and less risk of dying while waiting for a scarce follow-on round. The questions are the same.
+The Latin American companies I find most interesting will probably look different from the US examples on this page. I expect them to learn more per dollar, closer to the customer and with less room for fake progress. That doesn't always mean a smaller total bill: as they scale, part of the cost can move from people to models, the same way a company can look lean on headcount while giving most of each dollar to the models ([Organization](/ai-native/organization/#revenue-per-employee)). The advantage I care about is a faster learning loop per dollar, and less risk of dying while waiting for a scarce follow-on round. The questions don't change with the geography.
 
 ## Sources
 

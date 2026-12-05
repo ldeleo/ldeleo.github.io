@@ -81,7 +81,7 @@ export const PAGE_DESCRIPTIONS = {
     "The AI-Native Company, a living book written in public. AI-native means one hybrid system where humans and agents work at the same level and humans own the judgment. My bet is that the advantage goes to whoever builds it first.",
   about:
     "Lorenzo de Leo is Managing Director of ENYA Ventures, a pre-seed fund focused on AI-native founders in Spanish-speaking Latin America. Mathematician, a decade at Rokk3r, author of The AI-Native Company.",
-  book: "The AI-Native Company, a living book written in public. Definition is the first chapter.",
+  book: "The AI-Native Company, a living book written in public. Definition is the first lens.",
   contact:
     "Invite Lorenzo de Leo to speak. Tell him the event, the date and who's coming.",
   espaciotecMetricas:
