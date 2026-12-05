@@ -38,9 +38,9 @@ The way I first approached it, and the way I still see it done, is to leave the 
 <figure class="book-illustration">
   <picture>
     <source srcset="/images/book/organization/org-or-task.webp" type="image/webp" />
-    <img src="/images/book/organization/org-or-task.png" width="1280" height="720" alt="On the left, an org chart with a robot in every box. On the right, one robot at a desk with a single page and a stamp." loading="lazy" decoding="async" />
+    <img src="/images/book/organization/org-or-task.png" width="1280" height="720" alt="Left, an agent in every box of the old chart. Right, one agent built around a goal: getting the invoices paid." loading="lazy" decoding="async" />
   </picture>
-  <figcaption class="diagram-caption">A robot in every box copies the old chart. One robot on one task is easier to check.</figcaption>
+  <figcaption class="diagram-caption">Left, an agent in every box of the old chart. Right, one agent built around a goal: getting the invoices paid.</figcaption>
 </figure>
 
 How many agents to have is a smaller question than it looks. In my own setup I have gone from many to one and back to a few. Technically, one agent that can call on others is often enough. I still keep more than one, mostly because it helps me keep kinds of work apart in my own head. That is a need for order, a psychological one, more than a technical one, and I don't pretend otherwise.
