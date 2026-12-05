@@ -68,7 +68,8 @@ const totalMetrics = METRICS.reduce(
         {METRICS.length} tipos de negocio · {totalMetrics} métricas
       </p>
 
-      <div class="cat-scroll">
+      <p class="cat-cue">Desliza a la derecha para ver las etapas.</p>
+      <div class="cat-scroll" tabindex="0">
         <table class="cat-table">
           <colgroup>
             <col />
@@ -227,13 +228,51 @@ const totalMetrics = METRICS.reduce(
     margin: 1.5rem 0 0.75rem;
   }
 
+  .cat-cue {
+    display: none;
+  }
+
   .cat-scroll {
+    width: 100%;
     max-width: 100%;
+    min-width: 0;
     overflow-x: auto;
     border: 1px solid var(--color-rule);
     border-radius: 0;
     background: var(--color-paper);
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  @media (max-width: 800px) {
+    .cat-cue {
+      display: block;
+      margin: 0 0 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--color-muted-strong);
+    }
+    .cat-cue::after {
+      content: " →";
+    }
+    .cat-scroll {
+      box-shadow: inset -28px 0 18px -18px rgba(20, 16, 11, 0.55);
+      scrollbar-width: thin;
+    }
+    .cat-scroll.is-end {
+      box-shadow: none;
+    }
+    .cat-table th.ty,
+    .cat-table thead th.hty {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: var(--color-paper);
+    }
+    .cat-table thead th.hty {
+      z-index: 3;
+    }
   }
 
   .cat-table {
@@ -383,6 +422,16 @@ const totalMetrics = METRICS.reduce(
   const stageChips = document.getElementById("stageChips");
   const countEl = document.getElementById("count");
   const rows = Array.from(document.querySelectorAll<HTMLElement>(".cat-table tbody tr"));
+  const scroller = document.querySelector<HTMLElement>(".cat-scroll");
+  const markScroll = () => {
+    if (!scroller) return;
+    const leftover = scroller.scrollWidth - scroller.clientWidth - scroller.scrollLeft;
+    scroller.classList.toggle("is-end", leftover < 8);
+  };
+  if (scroller) {
+    scroller.addEventListener("scroll", markScroll, { passive: true });
+    markScroll();
+  }
   const STAGE_KEYS = ["s1", "s2", "s3"] as const;
 
   let curType = "all";

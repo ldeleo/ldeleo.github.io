@@ -12,11 +12,11 @@ export const BRAND_NAME_SHORT = "Lorenzo de Leo";
  * Reuse it word for word. Third person for About, footer and metadata;
  * first person for the home hero.
  */
-/** Generic terms only. Never "invests" or "the fund invests". */
+/** The fund is being built. Do not say it already invests, backs, or is backing anyone. */
 export const FUND_LINE =
-  "a pre-seed fund focused on AI-native founders in Spanish-speaking Latin America";
+  "a pre-seed fund being built to invest in AI-native founders across Spanish-speaking Latin America";
 export const IDENTITY =
-  `Managing Director of ENYA Ventures, ${FUND_LINE}. He runs it as its only human, with a team of agents.`;
+  `Managing Director of ENYA Ventures, ${FUND_LINE}. He is building it as its only human, with a team of agents.`;
 export const IDENTITY_FIRST =
   "I'm Lorenzo de Leo. I'm building ENYA Ventures, a pre-seed fund for AI-native founders in Spanish-speaking Latin America, as its only human with a team of agents. I speak and write about what that changes.";
 export const FOOTER_ROLE = "Managing Director of ENYA Ventures";
@@ -80,7 +80,7 @@ export const PAGE_DESCRIPTIONS = {
   writing:
     "The AI-Native Company, a living book written in public. AI-native means one hybrid system where humans and agents work at the same level and humans own the judgment. My bet is that the advantage goes to whoever builds it first.",
   about:
-    "Lorenzo de Leo is Managing Director of ENYA Ventures, a pre-seed fund focused on AI-native founders in Spanish-speaking Latin America. Mathematician, a decade at Rokk3r, author of The AI-Native Company.",
+    "Lorenzo de Leo is Managing Director of ENYA Ventures, a pre-seed fund being built to invest in AI-native founders across Spanish-speaking Latin America. Mathematician, a decade at Rokk3r, author of The AI-Native Company.",
   book: "The AI-Native Company, a living book written in public. Definition is the first lens.",
   contact:
     "Invite Lorenzo de Leo to speak. Tell him the event, the date and who's coming.",
