@@ -51,10 +51,9 @@
 
 .ld-hero{position:relative;min-height:max(640px,calc(100svh - var(--ld-header-h)));display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding-top:32px;background:var(--ld-ink);color:#fff}
 .ld-hero picture,.ld-hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;z-index:-2}
-.ld-hero picture img{animation:ld-drift 1.8s ease-out both}
+.ld-hero picture img{animation:ld-drift 1.8s ease-out forwards}
 @keyframes ld-drift{from{transform:scale(1.04)}to{transform:scale(1)}}
 @keyframes ld-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.ld-hero__copy{animation:ld-rise .7s ease-out both}
 .ld-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(11,11,12,.7) 0%,rgba(11,11,12,.32) 28%,rgba(11,11,12,0) 55%),linear-gradient(180deg,rgba(11,11,12,.28) 0%,rgba(11,11,12,0) 16%,rgba(11,11,12,0) 72%,rgba(11,11,12,.4) 100%)}
 .ld-hero .ld-kicker,.ld-hero .ld-statement,.ld-hero .ld-lede,.ld-hero .ld-hero__credit{text-shadow:0 2px 18px rgba(0,0,0,.55)}
 .ld-hero>.ld-wrap{width:100%;padding-bottom:clamp(56px,7vw,96px)}
@@ -224,12 +223,11 @@
   .ld-hero__credit{position:static;margin-top:22px;text-align:left}
 }
 @media(prefers-reduced-motion:no-preference){
-  .js-motion .ld-await{opacity:0;transform:translateY(16px);transition:opacity .64s ease-out,transform .64s ease-out;transition-delay:calc(var(--stagger,0) * 80ms)}
-  .js-motion .ld-await.is-in{opacity:1;transform:none}
-  .js-motion .ld-await.ld-draw{transition-duration:.7s;transition-delay:calc(120ms + var(--stagger,0) * 80ms)}
+  .ld-hero__copy{animation:ld-rise .7s ease-out}
+  .js-motion .ld-await.is-in{animation:ld-rise .64s ease-out;animation-delay:calc(var(--stagger,0) * 80ms)}
+  .js-motion .ld-await.ld-draw.is-in{animation-duration:.7s;animation-delay:calc(120ms + var(--stagger,0) * 80ms)}
 }
 @media(prefers-reduced-motion:reduce){
   .ld-page *{animation:none!important;transition:none!important}
   .ld-pen path{stroke-dashoffset:0}
-  .js-motion .ld-await{opacity:1;transform:none}
 }
