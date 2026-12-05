@@ -469,6 +469,7 @@ body.is-reading .enya-header {
   text-decoration: none;
   hyphens: none;
   overflow-wrap: normal;
+  transition: color 240ms ease-out, border-color 240ms ease-out;
 }
 
 .topic-toc a:hover,
@@ -1295,8 +1296,58 @@ body.is-reading {
 }
 @media (min-width: 1200px) {
   .topic-layout.ld-reading {
-    grid-template-columns: 220px minmax(0, var(--ld-measure));
-    width: min(100% - (var(--ld-gutter) * 2), 220px + 72px + var(--ld-measure));
-    gap: 72px;
+    grid-template-columns: minmax(150px, 190px) minmax(0, var(--ld-measure)) minmax(168px, 210px);
+    width: min(100% - (var(--ld-gutter) * 2), 190px + 36px + var(--ld-measure) + 36px + 210px);
+    gap: 28px 36px;
+    align-items: start;
   }
+  .topic-layout.ld-reading > .topic-toc-desktop {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .topic-layout.ld-reading > article {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .topic-layout.ld-reading > .topic-rail {
+    grid-column: 3;
+    grid-row: 1;
+    margin-top: 0;
+  }
+}
+.book-progress {
+  margin-top: 1.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--ld-line);
+}
+.book-progress p {
+  margin: 0 0 6px;
+  font-family: var(--ld-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ld-muted);
+}
+.book-progress ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.book-progress a {
+  display: block;
+  padding: 3px 0;
+  font-family: var(--ld-font);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ld-muted);
+  text-decoration: none;
+  transition: color 240ms ease-out;
+}
+.book-progress a[aria-current="page"] {
+  color: var(--ld-ink);
+  font-weight: 700;
 }

@@ -3,7 +3,6 @@ import {
   CTA_FULL,
   CTA_HREF,
   ENYA_URL,
-  FOOTER_LINKS,
   FOOTER_ROLE,
   LINKEDIN_URL,
   SUBSTACK_URL,
@@ -20,17 +19,19 @@ import {
         Author of <a href="/ai-native/">The AI-Native Company</a>
       </p>
     </div>
-    <nav aria-label="Footer" class="ld-footer__links">
-      <a href={CTA_HREF}>{CTA_FULL}</a>
-      <a href={ENYA_URL} target="_blank" rel="noopener noreferrer">Founders: enya.vc</a>
-      {
-        FOOTER_LINKS.map((item) => (
-          <a href={item.href}>{item.label}</a>
-        ))
-      }
-      <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href={X_URL} target="_blank" rel="noopener noreferrer">X</a>
-      <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">Substack</a>
+    <nav aria-label="Footer" class="ld-footer__cols">
+      <div>
+        <a href="/speaking/">Speaking</a>
+        <a href="/about/">About</a>
+        <a href="/ai-native/">The Book</a>
+        <a href={CTA_HREF}>{CTA_FULL}</a>
+      </div>
+      <div>
+        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href={X_URL} target="_blank" rel="noopener noreferrer">X</a>
+        <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">Substack</a>
+        <a href={ENYA_URL} target="_blank" rel="noopener noreferrer">enya.vc</a>
+      </div>
     </nav>
   </div>
 </footer>
@@ -48,27 +49,36 @@ import {
     font-size: 18px;
     line-height: 1.4;
   }
-  .ld-footer__links {
+  .ld-footer__cols {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) minmax(8rem, 1fr);
+    gap: 8px 40px;
+    flex: 1 1 22rem;
+    margin-left: auto;
+    max-width: 36rem;
     color: var(--ld-muted-dark);
   }
-  .ld-footer__links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    align-content: flex-start;
-    gap: 8px 16px;
-    flex: 1 1 18rem;
-    margin-left: auto;
-    max-width: 46rem;
+  .ld-footer__cols a {
+    display: block;
+    width: fit-content;
+    padding: 6px 0;
+    background-image: linear-gradient(var(--ld-coral), var(--ld-coral));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+    transition: background-size 0.32s ease-out, color 0.2s ease-out;
+  }
+  .ld-footer__cols a:hover {
+    background-size: 100% 1px;
   }
   @media (max-width: 800px) {
     .ld-footer__id {
       flex-basis: 100%;
     }
-    .ld-footer__links {
-      justify-content: flex-start;
+    .ld-footer__cols {
       margin-left: 0;
       max-width: none;
+      width: 100%;
     }
   }
 </style>

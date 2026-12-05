@@ -3,7 +3,7 @@ import SiteLayout from "@/layouts/SiteLayout.astro";
 import StagesList from "@/components/site/StagesList.astro";
 import CtaBand from "@/components/site/CtaBand.astro";
 import { publicUrl } from "@/lib/public-url";
-import { LESSONS, TALKS } from "@/data/content";
+import { TALKS } from "@/data/content";
 import { praiseById } from "@/data/praise";
 import { personJsonLd } from "@/lib/structured-data";
 import {
@@ -51,7 +51,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
         <p class="ld-kicker">AI-native, as I live it</p>
         <h1 id="h1" class="ld-statement ld-xl ld-hero__title">
           <span class="ld-nowrap">People and agents.</span><br />
-          <span class="ld-nowrap"><span class="ld-pen ld-pen--ring">Same<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M162 10 C 236 6, 294 30, 291 62 C 288 98, 208 114, 138 111 C 66 108, 9 90, 11 58 C 13 26, 84 8, 170 11 C 204 12, 232 18, 252 27" /></svg></span> team,</span><br />
+          <span class="ld-nowrap">Same team,</span><br />
           <span class="ld-nowrap">different jobs.</span>
         </h1>
         <p class="ld-lede">{IDENTITY_FIRST}</p>
@@ -59,6 +59,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
           <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
           <a class="ld-btn ld-btn--ghost" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
         </div>
+        <p class="ld-hero__more"><a href="#speaking">See the sessions</a></p>
         <p class="ld-hero__credit">Volcano Innovation Summit, 2026</p>
       </div>
     </div>
@@ -72,11 +73,32 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
     </div>
   </section>
 
-  <section class="ld-section" id="sessions">
+  <section class="ld-section ld-dark" id="idea">
+    <div class="ld-wrap">
+      <div class="ld-split">
+        <div>
+          <p class="ld-label">What I learned</p>
+          <h2 class="ld-statement">I rebuilt my org chart with agents. It didn't work.</h2>
+        </div>
+        <div class="ld-story">
+          <p>I tried to rebuild the organization I already had. I put an agent in every seat: a CMO, a CFO, an analyst. It didn't work. I was using a new tool to copy an old model.</p>
+          <p>When agents you could run on an ordinary computer arrived, I started over. What I learned is what I talk about now. You cannot just add AI. You redesign the whole organization around a new ingredient.</p>
+          <p>An AI-native company, as I use the words, is one hybrid system where humans and agents work at the same level, with different jobs, and humans own the judgment.</p>
+          <p>That changes the work. People move from execution toward judgment: what is worth doing, what good looks like, and who answers for the result. Roles, workloads, skill sets and pace all change.</p>
+          <ul class="ld-points">
+            <li>Design agents around a goal or a task, not a job title.</li>
+            <li>Rethink how the work is measured. Easy counts, tokens or volume, break once they become the target. I look at a workflow, and the judgment in it, not a person.</li>
+            <li>Redesign the workflows so people and agents share one context.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ld-section" id="speaking">
     <div class="ld-wrap">
       <p class="ld-label">Speaking</p>
-      <h2 class="ld-statement">Three sessions.</h2>
-      <div class="ld-sessions-lead">
+      <div class="ld-sessions-lead ld-sessions-lead--home">
         <p>AI-native is a vast subject: the infrastructure, the technology and the organization built around them, from the most technical side to the most human one. It can be intimidating, hard to navigate and especially hard to implement.</p>
         <p>I take it apart and explain it so people can put it to use. People new to it leave with a clear picture. People who already know a lot leave with something new to try. And the big questions, like the future of work, become concrete.</p>
       </div>
@@ -101,35 +123,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
     </div>
   </section>
 
-  <section class="ld-section ld-dark" id="idea">
-    <div class="ld-wrap">
-      <div class="ld-split">
-      <div>
-        <p class="ld-label">What I learned</p>
-        <h2 class="ld-statement">I rebuilt my org chart with agents. It didn't work.</h2>
-      </div>
-      <div>
-      <div class="ld-story">
-        <p>When agents you could run on an ordinary computer arrived at the start of 2026, I built a CMO agent, a CFO agent and an analyst agent, one in every seat. I was using a new tool to rebuild an old model. So I started over, and what I learned is what I talk about now:</p>
-      </div>
-      <ol class="ld-lessons">
-        {
-          LESSONS.map((lesson) => (
-            <li>
-              <strong>{lesson.title}</strong>
-              {lesson.body && <p>{lesson.body}</p>}
-            </li>
-          ))
-        }
-      </ol>
-      <p class="ld-lede ld-after-lessons">The first factories to get electric motors swapped them in for the steam engine and kept the old layout. The big gains came decades later, when the plant itself was redesigned around electricity. Most of what I see is still the swap.</p>
-      <div class="ld-actions">
-        <a class="ld-btn" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
-      </div>
-      </div>
-      </div>
-    </div>
-    <figure class="ld-band">
+  <figure class="ld-band">
       <img
         src={publicUrl("/images/room/lv-room-wide-1600.jpg")}
         srcset={roomWide}
@@ -142,7 +136,6 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
       />
       <figcaption>Volcano Innovation Summit, Antigua Guatemala, 2026. Photo: Volcano Summit.</figcaption>
     </figure>
-  </section>
 
   <section class="ld-section" id="praise">
     <div class="ld-wrap">
@@ -158,7 +151,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
             return (
               <blockquote>
                 <p>“{item.quote}”</p>
-                <footer>
+                <footer class="ld-cite">
                   <b>{item.name}</b>{who ? <>, {who}</> : null}{item.event && <> · {item.event}</>}
                 </footer>
               </blockquote>
@@ -173,32 +166,40 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
 </SiteLayout>
 
 <style>
-  .ld-lessons {
-    list-style: none;
-    margin: 36px 0;
-    padding: 0;
-    display: grid;
-    gap: 48px;
+  .ld-sessions-lead--home {
+    margin-top: 0;
   }
-  .ld-lessons li {
-    max-width: 68ch;
+  .ld-hero__more {
+    margin: 22px 0 0;
   }
-  .ld-lessons strong {
+  .ld-hero__more a {
+    color: #fff;
     font-family: var(--ld-font);
-    font-stretch: 72%;
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-size: 16px;
+    text-underline-offset: 3px;
   }
-  .ld-lessons p {
-    margin: 8px 0 0;
-  }
-  .ld-after-lessons {
-    margin-top: 3.25rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.28);
+  .ld-story {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
     max-width: 62ch;
   }
-  .ld-story p + p {
-    margin-top: 1em;
+  .ld-story p {
+    margin: 0;
+  }
+  .ld-points {
+    list-style: none;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+  .ld-points li {
+    margin: 0;
+    padding: 1.05rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
+    font-family: var(--ld-font);
+    font-size: 18px;
+    line-height: 1.5;
   }
 </style>

@@ -4,6 +4,7 @@ import { BOOK_TITLE, SPINE } from "@/data/book";
 import { peopleDiagramHtml } from "@/lib/diagrams.mjs";
 import { publicUrl } from "@/lib/public-url";
 import ShareSelection from "@/components/book/ShareSelection.astro";
+import TopicRail from "@/components/book/TopicRail.astro";
 import { SITE_URL } from "@/lib/constants";
 import { canonicalUrl } from "@/lib/meta";
 
@@ -172,17 +173,7 @@ const jsonLd = {
           </nav>
         </div>
       </article>
-      <aside class="topic-rail" aria-label="Share">
-        <div class="rail-block">
-          <p class="rail-label">Share</p>
-          <p class="rail-note">If you want to pass it on.</p>
-          <div class="cta-actions">
-            <a class="cta-btn" data-share="x" data-share-text={shareText} href={`https://x.com/intent/post?text=${encodeURIComponent(`${shareText} ${shareUrl} @LorenzodeLeo_`)}`} target="_blank" rel="noopener noreferrer">Post on X<span class="new-tab"> (opens in a new tab)</span></a>
-            <a class="cta-btn" data-share="linkedin" data-share-text={shareText} href={`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(`${shareText} ${shareUrl} @LorenzodeLeo_`)}`} target="_blank" rel="noopener noreferrer">Post on LinkedIn<span class="new-tab"> (opens in a new tab)</span></a>
-            <button class="cta-btn" type="button" data-copy>Copy link</button>
-          </div>
-        </div>
-      </aside>
+      <TopicRail shareText={shareText} shareUrl={shareUrl} />
     </div>
   </div>
   <script is:inline>

@@ -139,8 +139,8 @@ export const TALKS: Talk[] = [
     delivery: "In person or virtual",
     languages: "English or Spanish",
     sketch: {
-      src: "/images/book/fertile-ground.png",
-      alt: "A hand-drawn room where seedlings push through cracks in the floor, beside a window.",
+      src: "/images/book/fertile-ground-latam.png",
+      alt: "A hand-drawn cracked floor with seedlings coming through, a city skyline on one side and a volcano on the other.",
     },
     idea: [
       "AI‑native company-building rewards what constrained markets train founders to do: learn fast, spend little, and don't mistake motion for progress.",

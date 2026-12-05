@@ -4,6 +4,7 @@ import { BOOK_HREF, BOOK_TITLE, BOOK_TOPICS } from "@/data/book";
 import { SUBSTACK_SUBSCRIBE_URL } from "@/lib/constants";
 import { publicUrl } from "@/lib/public-url";
 import ShareSelection from "@/components/book/ShareSelection.astro";
+import TopicRail from "@/components/book/TopicRail.astro";
 import { SITE_URL } from "@/lib/constants";
 import { canonicalUrl } from "@/lib/meta";
 import { formatTopicDateLong } from "@/lib/topic";
@@ -36,23 +37,25 @@ const jsonLd = {
         <p class="book-cover__sub">One hybrid system. People and agents. Humans own the judgment.</p>
         <p class="book-cover__dek">
           This is a living book about a kind of company that has only recently become possible. AI-native, here, means
-          people and agents on the same team, with different jobs. The ground is still moving, so the book is written
-          while the car is already on the road.
+          people and agents on the same team, with different jobs.
+        </p>
+        <p class="book-cover__dek">
+          The ground is still moving, so the book is written while the car is already on the road.
         </p>
         <div class="ld-actions">
           <a class="ld-btn" href="/ai-native/introduction/">Start with the Introduction</a>
           <a class="ld-btn ld-btn--outline" href={SUBSTACK_SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer">
-            Get new chapters by email<span class="new-tab"> (opens in a new tab)</span>
+            Get updates by email<span class="new-tab"> (opens in a new tab)</span>
           </a>
         </div>
         <p class="book-cover__meta">Last updated: {formatTopicDateLong("2026-12-03")}</p>
       </div>
       <figure class="book-cover__fig">
         <img
-          src={publicUrl("/images/book/car-still-being-built.webp")}
-          width="1280"
-          height="560"
-          alt="A hand-drawn car driving forward while its rear half is still a sketch and parts fly in to be attached"
+          src={publicUrl("/images/book/car-still-being-built-ai.png")}
+          width="1600"
+          height="700"
+          alt="A hand-drawn Fiat 500, still being assembled, with a circuit drawn into the hood and an agent figure beside the driver."
         />
       </figure>
     </div>
@@ -72,7 +75,7 @@ const jsonLd = {
           <ol class="book-topics">
             {
               BOOK_TOPICS.map((topic, index) => (
-                <li class:list={["book-topic", !topic.href && "is-soon"]}>
+                <li id={`book-topic-${index}`} class:list={["book-topic", !topic.href && "is-soon"]}>
                   <p class="book-topic-kicker">
                     {String(index + 1).padStart(2, "0")}
                   </p>
@@ -114,17 +117,7 @@ const jsonLd = {
           </nav>
         </div>
       </article>
-      <aside class="topic-rail" aria-label="Share">
-        <div class="rail-block">
-          <p class="rail-label">Share</p>
-          <p class="rail-note">If you want to pass it on.</p>
-          <div class="cta-actions">
-            <a class="cta-btn" data-share="x" data-share-text={shareText} href={`https://x.com/intent/post?text=${encodeURIComponent(`${shareText} ${shareUrl} @LorenzodeLeo_`)}`} target="_blank" rel="noopener noreferrer">Post on X<span class="new-tab"> (opens in a new tab)</span></a>
-            <a class="cta-btn" data-share="linkedin" data-share-text={shareText} href={`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(`${shareText} ${shareUrl} @LorenzodeLeo_`)}`} target="_blank" rel="noopener noreferrer">Post on LinkedIn<span class="new-tab"> (opens in a new tab)</span></a>
-            <button class="cta-btn" type="button" data-copy>Copy link</button>
-          </div>
-        </div>
-      </aside>
+      <TopicRail shareText={shareText} shareUrl={shareUrl} />
     </div>
   </div>
   <script is:inline>

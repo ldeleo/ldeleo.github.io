@@ -29,17 +29,17 @@ const hostQuotes = [
     <div class="ld-wrap ld-split">
       <div>
         <p class="ld-label">Speaking</p>
-        <h1 class="ld-statement ld-xl">I teach what I run.</h1>
+        <h1 class="ld-statement ld-xl">I speak from what I run.</h1>
       </div>
       <div class="ld-intro">
         <p class="ld-lede" style="margin-top: 0;">
-          I teach from my own work: the fund I run as its only human, and the book I write in public. I show what runs, what broke and what I'd do differently, in plain language.
+          I was part of launching more than 40 startups in the US and Latin America, at Rokk3r and through the accelerator programs I designed and ran, including an education platform of my own.
         </p>
         <p>
-          Before this, I was part of launching more than 40 startups in the US and Latin America, including my own education platform, and I've mentored hundreds more through the accelerator programs I designed and ran.
+          For years I have been building companies, and thinking about the structure and the infrastructure that make a company work.
         </p>
         <p>
-          Now AI sits at the level of infrastructure, not features, and a lot of that is changing. That's what I talk about: how organizations, roles and pace change, and how to navigate that change instead of reacting to it.
+          Now AI sits at the level of infrastructure. It changes how organizations are built, so it is time to rethink the whole thing. I am doing that with ENYA Ventures, the pre-seed fund I am building as its only human, with a team of agents. That lived experience is what I talk about.
         </p>
         <div class="ld-actions">
           <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
@@ -101,7 +101,7 @@ const hostQuotes = [
 
   <!-- Logistics -->
   <section class="ld-section ld-section--grey" aria-labelledby="logistics-title">
-    <div class="ld-wrap ld-split">
+    <div class="ld-wrap ld-org">
       <div>
         <p class="ld-label">For organizers</p>
         <h2 id="logistics-title" class="ld-display">The practical part.</h2>
@@ -114,12 +114,12 @@ const hostQuotes = [
           <div><dt>Speaker kit</dt><dd>Bios, headshots and session descriptions, on request.</dd></div>
         </dl>
       </div>
-      <aside class="ld-note">
-        <p>Tell me the event, the date and who's coming, and we'll take it from there.</p>
+      <div class="ld-org__ask">
+        <p>Tell me the event, the date and who's coming, and I'll take it from there.</p>
         <div class="ld-actions">
           <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
         </div>
-      </aside>
+      </div>
     </div>
   </section>
 
@@ -234,6 +234,31 @@ const hostQuotes = [
     margin-inline: auto;
     background: transparent;
     mix-blend-mode: multiply;
+  }
+  .ld-org {
+    display: grid;
+    grid-template-columns: minmax(0, 72ch) minmax(280px, 560px);
+    column-gap: clamp(40px, 5vw, 88px);
+    justify-content: space-between;
+    align-items: start;
+  }
+  .ld-org__ask {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    max-width: 36rem;
+  }
+  .ld-org__ask p {
+    margin: 0;
+    font-family: var(--ld-font);
+    font-size: 20px;
+    line-height: 1.5;
+  }
+  @media (max-width: 960px) {
+    .ld-org {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 2.5rem;
+    }
   }
   .ld-host-quotes {
     display: grid;

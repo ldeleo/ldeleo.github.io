@@ -6,6 +6,7 @@ import { BOOK_HREF, BOOK_TITLE, BOOK_TOPICS, bookNeighbors } from "@/data/book";
 import { canonicalUrl } from "@/lib/meta";
 import { formatTopicDate, keepCompound, readingMinutes, topicHeadings, workingDefinition } from "@/lib/topic";
 import ShareSelection from "@/components/book/ShareSelection.astro";
+import TopicRail from "@/components/book/TopicRail.astro";
 
 export async function getStaticPaths() {
   const topics = await getCollection("book");
@@ -25,10 +26,8 @@ const canonical = canonicalUrl(path);
 const definition = workingDefinition(entry.body ?? "");
 const previewBase = import.meta.env.BASE_URL.replace(/\/$/, "");
 const shareUrl = `${SITE_URL}${previewBase}${path}`;
-const shareText = `${entry.data.title} — ${entry.data.author}`;
+const shareText = `${entry.data.title}, ${entry.data.author}`;
 const { prev, next } = bookNeighbors(entry.data.slug);
-const topicIndex = BOOK_TOPICS.findIndex((topic) => topic.href?.replace(/\/$/, "") === `/${entry.data.slug}`);
-const currentTopic = BOOK_TOPICS[topicIndex];
 const titleWords = entry.data.title.trim().split(/\s+/).length;
 const titleClass = titleWords <= 6 ? "ld-display ld-xl" : "ld-statement";
 
@@ -98,6 +97,25 @@ const jsonLd = {
             ))
           }
         </ol>
+        <div class="book-progress">
+          <p>The book</p>
+          <ol>
+            <li>
+              <a href="/ai-native/introduction/">Intro</a>
+            </li>
+            {
+              BOOK_TOPICS.map((topic, index) => {
+                const href = topic.href ?? `/ai-native/#book-topic-${index}`;
+                const current = topic.href?.replace(/\/$/, "") === `/${entry.data.slug}`;
+                return (
+                  <li>
+                    <a href={href} aria-current={current ? "page" : undefined}>{topic.title}</a>
+                  </li>
+                );
+              })
+            }
+          </ol>
+        </div>
       </nav>
 
       <article>
@@ -183,48 +201,7 @@ const jsonLd = {
         </footer>
         <a class="back-top" href="#main-content">Back to top</a>
       </article>
-      <aside class="topic-rail" aria-label="Related and share">
-        <div class="rail-block">
-          <p class="rail-label">Share</p>
-          <div class="cta-actions">
-            <a class="cta-btn" data-share="x" data-share-text={shareText} href={`https://x.com/intent/post?text=${encodeURIComponent(`${shareText} ${shareUrl} @LorenzodeLeo_`)}`} target="_blank" rel="noopener noreferrer">Post on X<span class="new-tab"> (opens in a new tab)</span></a>
-            <a class="cta-btn" data-share="linkedin" data-share-text={shareText} href={`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(`${shareText} ${shareUrl} @LorenzodeLeo_`)}`} target="_blank" rel="noopener noreferrer">Post on LinkedIn<span class="new-tab"> (opens in a new tab)</span></a>
-            <button class="cta-btn" type="button" data-copy>Copy link</button>
-          </div>
-        </div>
-        <div class="rail-block">
-          <p class="rail-label">Related</p>
-          <p class="rail-note">More on this, if you want it.</p>
-          <ul class="rail-list">
-            <li><a href={BOOK_HREF}>The book</a></li>
-            {
-              currentTopic?.source && (
-                <li>
-                  <a href={currentTopic.source.href} target="_blank" rel="noopener noreferrer">
-                    {currentTopic.source.title}
-                    <span class="new-tab"> (opens in a new tab)</span>
-                  </a>
-                </li>
-              )
-            }
-            {
-              next &&
-                (next.soon ? (
-                  <li>
-                    <span class="rail-soon" title="Coming soon">
-                      {next.title}
-                      <span class="soon">Coming soon</span>
-                    </span>
-                  </li>
-                ) : (
-                  <li>
-                    <a href={next.href}>{next.title}</a>
-                  </li>
-                ))
-            }
-          </ul>
-        </div>
-      </aside>
+      <TopicRail shareText={shareText} shareUrl={shareUrl} />
     </div>
   </div>
   <ShareSelection />
