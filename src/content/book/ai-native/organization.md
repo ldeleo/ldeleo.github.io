@@ -35,6 +35,14 @@ What I would try instead is to design people and agents as parts of the same sys
 
 The way I first approached it, and the way I still see it done, is to leave the old recipe alone and drop a new ingredient into it. You take the org chart you already have and put an agent in each box: a CFO agent, a CMO agent, a support agent where the support team used to sit. That copied the old structure, including the parts that were already awkward. I would rather build an agent around a goal or a task, such as handling invoices and payments, than around a human job title. It is less exciting, but it has been easier to build, and easier to check whether the agent is doing that job, sometimes even with a number. A new ingredient usually changes the recipe. That is the design question.
 
+<figure class="book-illustration">
+  <picture>
+    <source srcset="/images/book/organization/org-or-task.webp" type="image/webp" />
+    <img src="/images/book/organization/org-or-task.png" width="1280" height="720" alt="On the left, an org chart with a robot in every box. On the right, one robot at a desk with a single page and a stamp." loading="lazy" decoding="async" />
+  </picture>
+  <figcaption class="diagram-caption">A robot in every box copies the old chart. One robot on one task is easier to check.</figcaption>
+</figure>
+
 How many agents to have is a smaller question than it looks. In my own setup I have gone from many to one and back to a few. Technically, one agent that can call on others is often enough. I still keep more than one, mostly because it helps me keep kinds of work apart in my own head. That is a need for order, a psychological one, more than a technical one, and I don't pretend otherwise.
 
 The shift underneath the structure, from doing the work to setting criteria and supervising it, is a question of judgment. Here I stay with the structure. What I say about it comes from the startups I meet and from my own setup, so I offer it as observation rather than a model.
