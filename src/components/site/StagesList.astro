@@ -29,7 +29,7 @@ const rows = typeof limit === "number" ? DATED_STAGES.slice(0, limit) : DATED_ST
             </>
           )}
         </em>
-        {stage.upcoming && <span class="ld-tag">Upcoming</span>}
+        {stage.upcoming ? <span class="ld-tag">Upcoming</span> : <span class="ld-stage-pad"></span>}
       </li>
     ))
   }

@@ -18,9 +18,6 @@ import {
 
 const featured = praiseById("volcano");
 const more = ["davivienda", "btg-pactual", "eduardo-hernandez"].map(praiseById);
-const stageWide = [800, 1200, 1600, 2400]
-  .map((w) => `${publicUrl(`/images/room/lv-stage-wide-${w}.jpg`)} ${w}w`)
-  .join(", ");
 const stageTall = [480, 720, 1200]
   .map((w) => `${publicUrl(`/images/room/lv-stage-tall-${w}.jpg`)} ${w}w`)
   .join(", ");
@@ -41,11 +38,11 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
       <source media="(max-width: 700px)" srcset={stageTall} sizes="100vw" />
       <img
         src={publicUrl("/images/room/lv-stage-wide-2400.jpg")}
-        srcset={stageWide}
-        sizes="100vw"
-        alt="Lorenzo de Leo speaking on the main stage of the Volcano Innovation Summit, with his name on the screen behind him."
+        srcset={`${publicUrl("/images/room/lv-stage-wide-2400.jpg")} 2400w`}
+        sizes="(min-width: 701px) 2400px, 100vw"
+        alt="Lorenzo de Leo speaking on stage at the Volcano Innovation Summit, 2026."
         width="2400"
-        height="1350"
+        height="1500"
         fetchpriority="high"
       />
     </picture>
@@ -69,7 +66,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
 
   <section class="ld-section ld-section--paper" id="stages">
     <div class="ld-wrap">
-      <p class="ld-label"><b>01</b> Stages</p>
+      <p class="ld-label">Stages</p>
       <h2 class="ld-display">Recent and upcoming stages</h2>
       <StagesList limit={8} />
     </div>
@@ -77,7 +74,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
 
   <section class="ld-section" id="sessions">
     <div class="ld-wrap">
-      <p class="ld-label"><b>02</b> Speaking</p>
+      <p class="ld-label">Speaking</p>
       <h2 class="ld-statement">Three sessions.</h2>
       <div class="ld-sessions-lead">
         <p>AI-native is a vast subject: the infrastructure, the technology and the organization built around them, from the most technical side to the most human one. It can be intimidating, hard to navigate and especially hard to implement.</p>
@@ -108,7 +105,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
     <div class="ld-wrap">
       <div class="ld-split">
       <div>
-        <p class="ld-label"><b>03</b> What I learned</p>
+        <p class="ld-label">What I learned</p>
         <h2 class="ld-statement">I rebuilt my org chart with agents. It didn't work.</h2>
       </div>
       <div>
@@ -119,11 +116,8 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
         {
           LESSONS.map((lesson) => (
             <li>
-              <span>{lesson.index}</span>
-              <div>
-                <strong>{lesson.title}</strong>
-                {lesson.body && <p>{lesson.body}</p>}
-              </div>
+              <strong>{lesson.title}</strong>
+              {lesson.body && <p>{lesson.body}</p>}
             </li>
           ))
         }
@@ -152,7 +146,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
 
   <section class="ld-section" id="praise">
     <div class="ld-wrap">
-      <p class="ld-label"><b>04</b> From the hosts</p>
+      <p class="ld-label">From the hosts</p>
       <blockquote class="ld-feature" style="margin-top: 28px;">
         <p class="ld-quote"><span class="ld-q">“</span>{featured.quote}<span class="ld-q">”</span></p>
         <p class="ld-cite"><b>{featured.name}</b>{featuredWho && <>, {featuredWho}</>}</p>
@@ -187,15 +181,13 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
     gap: 48px;
   }
   .ld-lessons li {
-    display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr);
-    gap: 16px;
     max-width: 68ch;
   }
-  .ld-lessons span {
+  .ld-lessons strong {
     font-family: var(--ld-font);
-    font-weight: 700;
-    color: var(--ld-coral);
+    font-stretch: 72%;
+    font-weight: 800;
+    letter-spacing: -0.03em;
   }
   .ld-lessons p {
     margin: 8px 0 0;

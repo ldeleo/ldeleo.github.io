@@ -50,7 +50,7 @@ const hostQuotes = [
 
   <section id="sessions" class="ld-section" aria-labelledby="sessions-title">
     <div class="ld-wrap">
-      <p class="ld-label"><b>01</b> Sessions</p>
+      <p class="ld-label">Sessions</p>
       <h2 id="sessions-title" class="ld-display">Three sessions.</h2>
       <div class="ld-sessions-lead">
         <p>AI-native is a vast subject: the infrastructure, the technology and the organization built around them, from the most technical side to the most human one. It can be intimidating, hard to navigate and especially hard to implement.</p>
@@ -61,22 +61,11 @@ const hostQuotes = [
         {
           TALKS.map((talk) => (
             <article class="ld-chapter" id={talk.id}>
-              <div class="ld-chapter__grid">
-                <p class="ld-chapter__num" aria-hidden="true">{talk.index}</p>
-                <div class="ld-chapter__text">
-                  <p class="ld-chapter__meta">{talk.format} · {talk.length}</p>
-                  <h3>{talk.title}</h3>
-                  {talk.subtitle && <p class="ld-chapter__sub">{talk.subtitle}</p>}
-                  <p class="ld-chapter__for">For {talk.audience}.</p>
-                  <div class="ld-paras">
-                    {talk.idea.map((paragraph) => <p>{paragraph}</p>)}
-                  </div>
-                  {talk.extra && <p>{talk.extra}</p>}
-                  <h4>What the room leaves with</h4>
-                  <ul class="lv-leaves">
-                    {talk.takeaways.map((item) => <li>{item}</li>)}
-                  </ul>
-                </div>
+              <div class="ld-chapter__top">
+                <p class="ld-chapter__num">{talk.index}</p>
+                <p class="ld-chapter__meta">{talk.format} · {talk.length}</p>
+                <h3>{talk.title}</h3>
+                {talk.subtitle && <p class="ld-chapter__sub">{talk.subtitle}</p>}
               </div>
               {talk.sketch && (
                 <figure class="ld-chapter__fig">
@@ -90,6 +79,17 @@ const hostQuotes = [
                   />
                 </figure>
               )}
+              <div class="ld-chapter__rest">
+                <p class="ld-chapter__for">For {talk.audience}.</p>
+                <div class="ld-paras">
+                  {talk.idea.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+                {talk.extra && <p class="ld-chapter__extra">{talk.extra}</p>}
+                <h4>What the room leaves with</h4>
+                <ul class="lv-leaves">
+                  {talk.takeaways.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
             </article>
           ))
         }
@@ -101,7 +101,7 @@ const hostQuotes = [
   <section class="ld-section ld-section--grey" aria-labelledby="logistics-title">
     <div class="ld-wrap ld-split">
       <div>
-        <p class="ld-label"><b>02</b> For organizers</p>
+        <p class="ld-label">For organizers</p>
         <h2 id="logistics-title" class="ld-display">The practical part.</h2>
         <dl class="lv-facts lv-mt-8">
           <div><dt>Based in</dt><dd>Miami</dd></div>
@@ -124,7 +124,7 @@ const hostQuotes = [
   <!-- From the room -->
   <section class="ld-section" aria-labelledby="praise-title">
     <div class="ld-wrap">
-      <p class="ld-label"><b>03</b> From the hosts</p>
+      <p class="ld-label">From the hosts</p>
       <h2 id="praise-title" class="ld-display">In their words.</h2>
       <div class="ld-host-quotes">
         <div class="is-feature">
@@ -139,7 +139,7 @@ const hostQuotes = [
   <section id="stages" class="ld-section ld-section--grey" aria-labelledby="stages-title">
     <div class="ld-wrap">
       <div>
-        <p class="ld-label"><b>04</b> Stages</p>
+        <p class="ld-label">Stages</p>
         <h2 id="stages-title" class="ld-display">Recent and upcoming.</h2>
         <div class="lv-mt-8">
           <StagesList links />
