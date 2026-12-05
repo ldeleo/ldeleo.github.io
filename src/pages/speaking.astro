@@ -1,185 +1,310 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import PageHeader from "@/components/primitives/PageHeader.astro";
-import Section from "@/components/primitives/Section.astro";
-import Eyebrow from "@/components/primitives/Eyebrow.astro";
-import CtaPrimary from "@/components/primitives/CtaPrimary.astro";
-import Rule from "@/components/primitives/Rule.astro";
-import { PAGE_TITLES, PAGE_DESCRIPTIONS, STAGES } from "@/lib/constants";
+import Quote from "@/components/site/Quote.astro";
+import StagesList from "@/components/site/StagesList.astro";
+import CtaBand from "@/components/site/CtaBand.astro";
+import { SELECTED_STAGES, TALKS } from "@/data/content";
+import { praiseById } from "@/data/praise";
+import { eventsJsonLd } from "@/lib/structured-data";
+import { publicUrl } from "@/lib/public-url";
+import { CTA_FULL, CTA_HREF, PAGE_DESCRIPTIONS, PAGE_TITLES } from "@/lib/constants";
 
-const talks = [
-  {
-    title: "The AI-native organization",
-    body: "What changes when a company is designed around AI from the start: team size, cost structure, and how fast it learns. The case study is my own fund — a venture firm whose research, meeting prep, and relationship memory run on AI agents I direct myself. I show the system as it works today — including what's still manual, and what broke on the way to making it work.",
-    bestFor: "Conferences, executive audiences, innovation teams",
-  },
-  {
-    title: "AI-native startups",
-    body: "Software is getting cheap to build, and that moves the moat: away from \"can you ship it\" and toward what you control — workflows, distribution, operational data, trust in regulated processes. This talk maps what durable startups look like in that world, grounded in ENYA's investment thesis, with a version focused on Latin America, where constraint-heavy markets make the shift sharper.",
-    bestFor: "Founder audiences, accelerators, universities",
-  },
-  {
-    title: "AI inside the corporation",
-    body: "Corporations already have what AI needs most — data, distribution, and real workflows. What they usually lack is a way to prove value fast. This session updates the corporate-innovation playbook for the agent era: which processes to hand to AI first, where human approval must stay, and how a small internal team can show results in weeks instead of quarters.",
-    bestFor: "Corporate events, leadership offsites, executive education",
-  },
-];
-
-const formats = [
-  {
-    name: "Keynote",
-    body: "20 to 60 minutes, adapted to your audience and program. Live demonstration included whenever the room allows it.",
-  },
-  {
-    name: "Workshop",
-    body: "Half-day, hands-on. Teams leave with a map of their own workflows and a first agent-assisted process to try the following week.",
-  },
-  {
-    name: "Courses & training",
-    body: "Multi-session programs for founders or executives. Teaching is where I started: I taught mathematics at Universidad Complutense de Madrid during my PhD, and later built 10xU, Rokk3r's education platform, which reached more than 30,000 students.",
-  },
-];
+const hostQuotes = [
+  "volcano",
+  "davivienda",
+  "btg-pactual",
+  "eduardo-hernandez",
+  "search-club-roberto",
+  "andrea-arnau",
+].map(praiseById);
 ---
 
 <SiteLayout
   title={PAGE_TITLES.speaking}
   description={PAGE_DESCRIPTIONS.speaking}
-  path="/speaking"
+  path="/speaking/"
+  jsonLd={eventsJsonLd()}
 >
-  <PageHeader
-    eyebrow="Speaking"
-    title="AI-native, explained by someone who runs on it."
-    supporting="Keynotes, workshops, and courses — in English, Spanish, or Italian. Every talk draws on the same source: twenty years of building companies, and a fund that operates on AI agents today."
-  />
-
-  <!-- Talks -->
-  <Section compact>
-    <div data-reveal>
-      <Eyebrow>Three talks, one thesis</Eyebrow>
-    </div>
-    <div class="mt-10 grid gap-12 lg:gap-14">
-      {
-        talks.map((t, i) => (
-          <article class="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12" data-reveal style={`--reveal-i: ${i % 2};`}>
-            <div>
-              <Rule strong class="mb-5" />
-              <h2 class="text-d3" style="color: var(--color-ink);">
-                {t.title}
-              </h2>
-            </div>
-            <div>
-              <p class="text-lg leading-relaxed" style="color: var(--color-muted-strong);">
-                {t.body}
-              </p>
-              <p class="text-eyebrow mt-5" style="color: var(--color-muted);">
-                Best for · {t.bestFor}
-              </p>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-    <p class="mt-12 max-w-3xl text-lg" style="color: var(--color-muted-strong);" data-reveal>
-      Same talk, native delivery, in English, Spanish, or Italian. Every topic
-      adapts from a 20-minute keynote to a half-day workshop.
-    </p>
-  </Section>
-
-  <!-- Photos -->
-  <Section compact>
-    <div class="grid gap-4 md:grid-cols-3">
-      <figure class="ldl-shot md:col-span-2" data-reveal>
-        <img src="/images/workshop.jpg" alt="Lorenzo de Leo giving a workshop to a full room" loading="lazy" />
-      </figure>
-      <figure class="ldl-shot" data-reveal style="--reveal-i: 1;">
-        <img src="/images/d3.jpg" alt="Lorenzo de Leo on a panel at D3 Bahamas" loading="lazy" />
-      </figure>
-    </div>
-  </Section>
-
-  <!-- Formats -->
-  <Section
-    class="border-y"
-    style="border-color: var(--color-rule); background: color-mix(in srgb, var(--color-paper-deep) 55%, var(--color-paper));"
-  >
-    <div data-reveal>
-      <Eyebrow>Formats</Eyebrow>
-    </div>
-    <div class="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
-      {
-        formats.map((f, i) => (
-          <article data-reveal style={`--reveal-i: ${i};`}>
-            <h2 class="text-title" style="color: var(--color-ink);">
-              {f.name}
-            </h2>
-            <p class="mt-3 leading-relaxed" style="color: var(--color-muted-strong);">
-              {f.body}
-            </p>
-          </article>
-        ))
-      }
-    </div>
-  </Section>
-
-  <!-- Proof -->
-  <Section compact>
-    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+  <section class="ld-section ld-dark">
+    <div class="ld-wrap ld-split">
       <div>
-        <div data-reveal>
-          <Eyebrow>Stages</Eyebrow>
+        <p class="ld-label">Speaking</p>
+        <h1 class="ld-statement ld-xl">I speak from what I run.</h1>
+      </div>
+      <div class="ld-intro">
+        <p class="ld-lede" style="margin-top: 0;">
+          I was part of launching more than 40 startups in the US and Latin America, and I designed and ran multiple accelerator programs.
+        </p>
+        <p>
+          For years I have been a builder working with other builders, and thinking about the structure and the infrastructure that make a company work.
+        </p>
+        <p>
+          Now AI sits at the level of infrastructure. It changes how organizations are built, so it is time to rethink the whole thing.
+        </p>
+        <p>
+          I am doing that with ENYA Ventures, the pre-seed fund I am building as its only human, with a team of agents.
+        </p>
+        <p>
+          That lived experience is what I talk about.
+        </p>
+        <div class="ld-actions">
+          <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
         </div>
-        <ul class="mt-8 flex flex-wrap gap-x-7 gap-y-3" data-reveal style="--reveal-i: 1;">
-          {
-            STAGES.map((s) => (
-              <li class="text-lg font-medium" style="color: var(--color-muted-strong);">
-                {s}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div data-reveal style="--reveal-i: 2;">
-        <Eyebrow>Heard from the audience</Eyebrow>
-        <blockquote class="mt-8">
-          <p class="text-title" style="color: var(--color-ink);">
-            “Lorenzo's approach to complex concepts is transformative, turning
-            bewildering ideas into empowering knowledge for all audiences.”
-          </p>
-          <footer class="mt-4 text-base" style="color: var(--color-muted);">
-            Andrea Arnau — investor, Shark Tank celebrity
-          </footer>
-        </blockquote>
       </div>
     </div>
-  </Section>
+  </section>
 
-  <!-- CTA -->
-  <Section style="background: var(--color-ink); color: var(--color-paper);">
-    <div class="max-w-4xl">
-      <div data-reveal>
-        <Eyebrow inverted>Booking</Eyebrow>
+  <section id="sessions" class="ld-section" aria-label="Sessions">
+    <div class="ld-wrap">
+      <p class="ld-label">Sessions</p>
+      <div class="ld-sessions-lead">
+        <p>AI-native is a vast subject: the infrastructure, the technology and the organization built around them, from the most technical side to the most human one. It can be intimidating, hard to navigate and especially hard to implement.</p>
+        <p>I take it apart and explain it so people can put it to use. People new to it leave with a clear picture. People who already know a lot leave with something new to try. And the big questions, like how to live and work in the AI era, become concrete.</p>
       </div>
-      <h2 class="text-d2 mt-6" style="color: var(--color-paper);" data-reveal-lines>
-        Tell me about your event and what you want the room to leave with.
-      </h2>
-      <div class="mt-10" data-reveal style="--reveal-i: 2;">
-        <CtaPrimary href="/contact" inverted>Get in touch</CtaPrimary>
+
+      <div class="lv-mt-12">
+        {
+          TALKS.map((talk) => (
+            <article class="ld-chapter" id={talk.id}>
+              <div class="ld-chapter__lead">
+                <p class="ld-chapter__num">{talk.index}</p>
+                <p class="ld-chapter__meta">{talk.format} · {talk.length}</p>
+              </div>
+              <div class="ld-chapter__top">
+                <h3>{talk.title}</h3>
+                {talk.subtitle && <p class="ld-chapter__sub">{talk.subtitle}</p>}
+              </div>
+              {talk.sketch && (
+                <figure class="ld-chapter__fig">
+                  <img
+                    src={publicUrl(talk.sketch.src)}
+                    alt={talk.sketch.alt}
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              )}
+              <div class="ld-chapter__rest">
+                <p class="ld-chapter__for">For {talk.audience}.</p>
+                <div class="ld-paras">
+                  {talk.idea.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+                {talk.extra && <p class="ld-chapter__extra">{talk.extra}</p>}
+                <h4>What the room leaves with</h4>
+                <ul class="lv-leaves">
+                  {talk.takeaways.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
       </div>
     </div>
-  </Section>
+  </section>
+
+  <!-- Logistics -->
+  <section class="ld-section ld-section--grey" aria-labelledby="logistics-title">
+    <div class="ld-wrap ld-org">
+      <div>
+        <p class="ld-label">For organizers</p>
+        <h2 id="logistics-title" class="ld-display">The practical part.</h2>
+        <dl class="lv-facts lv-mt-8">
+          <div><dt>Based in</dt><dd>Miami</dd></div>
+          <div><dt>Travels to</dt><dd>Latin America, the US and Europe</dd></div>
+          <div><dt>Languages</dt><dd>English, Spanish and Italian</dd></div>
+          <div><dt>Formats</dt><dd>Keynote, hands-on workshop, fireside or panel</dd></div>
+          <div><dt>Delivery</dt><dd>In person. The keynote and the fireside also work virtually.</dd></div>
+          <div><dt>Speaker kit</dt><dd>Bios, headshots and session descriptions, on request.</dd></div>
+        </dl>
+      </div>
+      <div class="ld-org__ask">
+        <p>Tell me the event, the date and who's coming, and I'll take it from there.</p>
+        <div class="ld-actions">
+          <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- From the room -->
+  <section class="ld-section" aria-labelledby="praise-title">
+    <div class="ld-wrap">
+      <p class="ld-label">From the hosts</p>
+      <h2 id="praise-title" class="ld-display">In their words.</h2>
+      <div class="ld-host-quotes">
+        <div class="is-feature">
+          <Quote item={hostQuotes[0]} variant="feature" />
+        </div>
+        {hostQuotes.slice(1).map((item) => <Quote item={item} variant="card" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stages -->
+  <section id="stages" class="ld-section ld-section--grey" aria-labelledby="stages-title">
+    <div class="ld-wrap">
+      <div>
+        <p class="ld-label">Stages</p>
+        <h2 id="stages-title" class="ld-display">Recent and upcoming.</h2>
+        <div class="lv-mt-8">
+          <StagesList links />
+        </div>
+      </div>
+    </div>
+    <div class="ld-wrap ld-selected">
+      <h3 class="lv-h3">Selected stages</h3>
+      <ul class="lv-logos">
+        {
+          SELECTED_STAGES.map((logo) => (
+            <li>
+              <img
+                src={publicUrl(logo.src)}
+                alt={logo.name}
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
 </SiteLayout>
 
 <style>
-  .ldl-shot {
-    margin: 0;
-    overflow: hidden;
-    border-radius: 14px;
-    border: 1px solid var(--color-rule-strong);
+  .ld-intro {
+    max-width: 60ch;
+    text-align: left;
   }
-  .ldl-shot img {
-    width: 100%;
-    height: 100%;
-    min-height: 260px;
-    object-fit: cover;
+  .ld-intro p + p {
+    margin-top: 1.15em;
+  }
+  .ld-sessions-lead {
+    max-width: 60ch;
+    margin-top: 2.25rem;
+    display: grid;
+    gap: 1.15em;
+  }
+  .ld-session {
+    --ld-session-gap: 1.35rem;
+    display: grid;
+    gap: 36px;
+    padding: 4.5rem 0;
+    border-top: var(--ld-rule-heavy) solid var(--ld-ink);
+  }
+  .ld-session__text {
+    min-width: 0;
+    max-width: 68ch;
+  }
+  .ld-session__text > * + * {
+    margin-top: var(--ld-session-gap);
+  }
+  .ld-session__text p + p {
+    margin-top: 1.2em;
+  }
+  .ld-session__text h3,
+  .ld-session__sub,
+  .ld-session__for {
+    margin-bottom: 0;
+  }
+  .ld-session__text h4 {
+    margin-top: 2.5rem;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ld-session__sub {
+    font-size: clamp(18px, 2vw, 24px);
+    color: var(--ld-muted);
+  }
+  .ld-session .lv-leaves {
+    margin-top: 0.85rem;
+  }
+  .ld-session .lv-leaves li {
+    padding-top: 0.95rem;
+    padding-bottom: 0.95rem;
+  }
+  .ld-session__fig {
+    margin: 0;
+  }
+  .ld-session__fig img {
+    width: min(100%, 28rem);
+    max-width: none;
+    height: auto;
+    display: block;
+    margin-inline: auto;
+    background: transparent;
+    mix-blend-mode: multiply;
+  }
+  .ld-org {
+    display: grid;
+    grid-template-columns: minmax(0, 72ch) minmax(280px, 560px);
+    column-gap: clamp(40px, 5vw, 88px);
+    justify-content: space-between;
+    align-items: start;
+  }
+  .ld-org__ask {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    max-width: 36rem;
+  }
+  .ld-org__ask p {
+    margin: 0;
+    font-family: var(--ld-font);
+    font-size: 20px;
+    line-height: 1.5;
+  }
+  @media (max-width: 960px) {
+    .ld-org {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 2.5rem;
+    }
+  }
+  .ld-host-quotes {
+    display: grid;
+    gap: 4.5rem;
+    margin-top: 3.5rem;
+    max-width: 66ch;
+  }
+  .ld-note {
+    margin-top: 3rem;
+    padding: 1.75rem 0 0.25rem;
+    border-top: var(--ld-rule-heavy) solid var(--ld-ink);
+    max-width: 36ch;
+  }
+  .ld-selected {
+    margin-top: 4.5rem;
+  }
+  .ld-selected h3 {
+    margin: 0 0 1.5rem;
+  }
+  @media (min-width: 900px) {
+    .ld-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.75fr);
+      gap: 3rem 4rem;
+      align-items: start;
+    }
+    .ld-note {
+      margin-top: 5.5rem;
+    }
+    .ld-session {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+      column-gap: clamp(32px, 4vw, 64px);
+      padding: 5.5rem 0;
+    }
+    .ld-session--text {
+      grid-template-columns: minmax(0, 68ch);
+    }
+    .ld-session__fig img {
+      margin-left: auto;
+      margin-right: 0;
+    }
   }
 </style>

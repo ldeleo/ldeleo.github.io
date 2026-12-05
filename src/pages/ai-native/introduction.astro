@@ -1,0 +1,201 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { BOOK_TITLE, SPINE } from "@/data/book";
+import { peopleDiagramHtml } from "@/lib/diagrams.mjs";
+import { publicUrl } from "@/lib/public-url";
+import ShareSelection from "@/components/book/ShareSelection.astro";
+import TopicRail from "@/components/book/TopicRail.astro";
+import { SITE_URL } from "@/lib/constants";
+import { canonicalUrl } from "@/lib/meta";
+
+const path = "/ai-native/introduction/";
+const title = `${BOOK_TITLE}, a living book, Lorenzo de Leo`;
+const description =
+  "A living book about a kind of company that has only recently become possible: one built as a single hybrid system, where people and AI agents work at the same level and people own the judgment. Written in public.";
+const canonical = canonicalUrl(path);
+const previewBase = import.meta.env.BASE_URL.replace(/\/$/, "");
+const shareUrl = `${SITE_URL}${previewBase}${path}`;
+const shareText = `${BOOK_TITLE}, Lorenzo de Leo`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Book",
+  name: BOOK_TITLE,
+  author: { "@type": "Person", name: "Lorenzo de Leo" },
+  inLanguage: "en",
+  url: canonical,
+  description,
+};
+---
+
+<SiteLayout title={title} description={description} path={path} author="Lorenzo de Leo" jsonLd={jsonLd} reading>
+  <section class="ld-pagehead">
+    <div class="ld-wrap">
+      <p class="ld-label">{BOOK_TITLE}</p>
+      <h1 class="ld-display ld-xl">Introduction</h1>
+    </div>
+  </section>
+  <div class="topic-shell book-landing">
+    <div class="topic-layout">
+      <article>
+        <p class="topic-kicker">
+          <span>Living book · written in public</span>
+        </p>
+        <div class="topic-prose">
+          <p>
+            This book is about a kind of company where people and agents work at the same level, each with a part of its own to play, and people own the
+            judgment. What that company looks like from the inside is still an open question, at least for me, and
+            this is where I work it out, from my own experience and from what others are building and writing.
+          </p>
+          <p>
+            Much of what I get to read about AI in business is about tools: which ones to buy, which tasks they take
+            over, and which companies have "added AI". That work is useful, and I draw on some of it, but it is not
+            what this book is about. The question I care about is how a company is put together.
+          </p>
+          <p>
+            Tools matter, because they are what makes this kind of company possible. They are not enough, because a
+            tool tells you what can be done without telling you how the work is organized around it. History has a
+            comparison. When factories first adopted electric motors, many of them swapped the steam engine for a motor
+            and kept the old layout of shafts and belts. The economic historian Paul David argued that the large gains
+            arrived only after factories were redesigned around what electricity made possible, about four decades
+            after the first power stations opened (<a href="https://www.jstor.org/stable/2006600" target="_blank" rel="noopener noreferrer">David, 1990<span class="new-tab"> (opens in a new tab)</span></a>). My question sits one level above the tools for that reason: I suspect the design of the company is where much of the difference gets made.
+          </p>
+          <p>
+            That design raises three questions about the company, and the book returns to them throughout. Where does
+            its memory live, so that people and agents work from the same knowledge? How does the work move in loops
+            that close quickly, so that what the company learns this week changes what it does next week? And where,
+            inside all of that, does a person still make the call?
+          </p>
+          <h2 class="spine-title" id="spine">{SPINE}</h2>
+          <p>
+            That claim is mine, and it is easier to understand next to the alternatives. I find it useful
+            to think of three kinds of company: people do all the work, people use AI as a tool, or people and agents work as one system.
+            <a href={publicUrl("/ai-native/definition/#three-kinds-of-company")}>Definition</a> sets them out in full, with an ordinary investor update as the example.
+          </p>
+          <p>
+            The reason is compounding. A company
+            that only adds tools mostly gets faster at what it already does. A company built as one system can also
+            learn from its own work, and that learning compounds. I hold that as a view to test, not as a law, and the <a href={publicUrl("/ai-native/definition/#seven-questions-only-the-inside-of-a-company-can-answer")}>Definition</a> lens gives seven questions for seeing where a company
+            stands today.
+          </p>
+          <p>
+            To draw that system, I start from how an AI-native company is built: <mark class="book-mark">agents take the execution and people keep the judgment.</mark> So the diagram below puts people in the middle, because they supply the criteria that
+            everything else is judged against. Around them, people and agents share one loop, each with a role of its
+            own and both working from the same context.
+          </p>
+          <Fragment set:html={peopleDiagramHtml()} />
+          <p>
+            Read from the center outward, the diagram has three parts. In the middle are the criteria, which are what
+            people bring: what is true, what is worth doing and what good work looks like. The loop is how the work
+            moves: agents prepare, a person decides, agents carry it out, a person reviews, and the result becomes the
+            starting point of the next round.
+          </p>
+          <p>
+            People and agents sit at the same distance from the center because neither is an accessory of the other.
+            They do different jobs inside the same system, and both read and write the same knowledge. People appear
+            twice, once as the criteria in the middle and once at the two points on the loop where a person decides or
+            reviews.
+          </p>
+          <p>
+            The outer band is that shared knowledge, and the diagram does not prescribe what it looks like. It can be a
+            full second brain, as it is in my own setup, or the working memory of a single agent that a team talks to;
+            the <a href={publicUrl("/ai-native/technology/")}>Technology</a> lens compares the two. Each lens in this book takes one part of this picture and looks at
+            it closely, and the <a href={publicUrl("/ai-native/definition/#my-working-definition")}>Definition</a> lens explains the working definition behind it.
+          </p>
+          <p>
+            Why it is a living book, written in public, is explained at the end of this page.
+          </p>
+          <h2 id="written-in-public">Written in public</h2>
+          <p>
+            This living book is being written in public, one lens at a time. I call it a living book because each
+            lens carries a version number and a changelog, and it keeps changing as I learn. When a view changes, I
+            won't quietly rewrite the page. Every change is recorded there with its date, so you can see what I thought
+            before and why it moved.
+          </p>
+          <p>
+            I don't think of that as changing my mind so much as keeping up. The ground is moving: new tools and models
+            keep unlocking things that were not possible a few months earlier, and each one can change what a company
+            should do next. Staying open and attentive is more useful to me than defending an opinion I formed earlier.
+          </p>
+          <p>
+            The picture I use is learning to drive a car that is already on the road while it is still
+            being built around you. You cannot pull over and wait for the finished model, and the wheels are being
+            fitted as you go, so part of learning to drive is learning how the car behaves as it changes. Writing about
+            AI-native companies feels like that to me, so I write from the driver's seat and say so.
+          </p>
+          <figure class="book-illustration">
+            <img
+              src={publicUrl("/images/book/fiat-copilot.png")}
+              width="1280"
+              height="720"
+              alt="A Fiat 500 dipped at the rear. The driver door is gone, so the driver and the seat show through the open frame, and that door floats in with motion lines. A wheel floats free toward the empty rear arch and its bare hub. The hood is open on a circuit board, and a small robot sits beside the driver."
+            />
+          </figure>
+          <p>
+            For the same reason, I would not want to write a book about AI-native companies, print it and treat it as
+            if it will last. A web book that keeps its dates and its changes in view suits the subject better.
+          </p>
+          <p>
+            I am doing this in the open on purpose, so the changes stay visible. The value of this book lies at least
+            as much in the effort of writing and reading it, testing each idea against a company you know, as in
+            whatever truth it contains.
+          </p>
+          <p>
+            The same applies to AI more generally, and it is how I would suggest approaching it. You cannot wait for
+            the perfect tool to be built and shipped to you, so that all that is left is to download it and use it. The
+            value comes from getting your hands dirty: trying something, redoing it, learning what worked and
+            unlearning what did not.
+          </p>
+          <p>
+            There is a precedent I find encouraging. As I understand the history, "<a href={publicUrl("/ai-native/definition/#a-lesson-from-cloud-native")}>cloud-native</a>" was used in many
+            different ways until a community wrote a definition down and kept maintaining it in the open. This book is
+            one person keeping a set of pages, not a foundation, but the practice is the same.
+          </p>
+          <nav class="topic-pager" aria-label="Chapters">
+            <a class="pager-next" href="/ai-native/definition/">
+              <span class="pager-kicker">Next</span>
+              Definition
+            </a>
+          </nav>
+          <footer class="topic-changelog">
+            <h2>Changelog</h2>
+            <ul>
+              <li>
+                <strong>v1.0 · Dec 5, 2026.</strong> Shortened the three kinds of company.
+              </li>
+            </ul>
+          </footer>
+        </div>
+      </article>
+      <TopicRail shareText={shareText} shareUrl={shareUrl} />
+    </div>
+  </div>
+  <script is:inline>
+    const payloadFor = (text, url) => text + " " + url;
+    const intent = (kind, text, url) => {
+      const payload = encodeURIComponent(payloadFor(text, url));
+      return kind === "x"
+        ? "https://x.com/intent/post?text=" + payload
+        : "https://www.linkedin.com/feed/?shareActive=true&text=" + payload;
+    };
+    const pageUrl = () => location.origin + location.pathname;
+    for (const link of document.querySelectorAll("[data-share]")) {
+      const text = link.getAttribute("data-share-text") || document.title;
+      link.href = intent(link.getAttribute("data-share"), text, pageUrl());
+    }
+    const copy = document.querySelector("[data-copy]");
+    if (copy) {
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pageUrl());
+          copy.textContent = "Copied";
+        } catch (error) {
+          copy.textContent = "Copy the URL";
+        }
+        setTimeout(() => {
+          copy.textContent = "Copy link";
+        }, 1600);
+      });
+    }
+  </script>
+  <ShareSelection />
+</SiteLayout>
