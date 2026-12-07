@@ -7,7 +7,7 @@ lang: "en"
 description: "An AI-native company is one hybrid system where humans and agents operate at the same level and humans own the judgment. Seven questions for seeing that from the inside, and other people's definitions as a reference."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-13"
-dateModified: "2026-12-05"
+dateModified: "2026-12-07"
 version: "v1.0"
 keyPoints:
   - "An AI-native company is built as one hybrid system where humans and agents operate at the same level, and humans own the judgment. AI sits in how the company itself is built, not only in what it sells."
@@ -16,17 +16,8 @@ keyPoints:
   - "Other people use the phrase for a product, a market, a growth pattern, an operating model, a network or a start date. Each source answers a different question, and none of them is wrong."
 changelog:
   - version: "v1.0"
-    date: "2026-12-05"
-    note: "Tightened the opening of the seven questions."
-  - version: "v1.0"
-    date: "2026-12-05"
-    note: "Wording and clarity fixes."
-  - version: "v1.0"
-    date: "2026-12-03"
-    note: "First public edition. Change of view: the December 2 definition stands. An AI-native company is one hybrid system where humans and agents operate at the same level, humans own the judgment, and AI is used at the level of infrastructure. Edit: the lens opens on that definition and the three kinds of company, then the seven questions with question zero, then why the build of the company is the question. Other people's definitions are a reference at the end. The history of the sentence is one paragraph."
-  - version: "Pre-release"
-    date: "2026-11-13"
-    note: "Drafts from November 13 through December 2. Change of view, July to December. The July essay defined an AI-native startup as a company whose operating model, infrastructure and learning loops are built around AI from the beginning. From the beginning became less important, because a company can get there later and a start date everyone can claim stops separating anything. Built around AI became people and agents, so the sentence would not read as a plan to remove people. Infrastructure meant a stack anyone can buy, then shared memory treated as a second brain, then how the company itself is built. Startup became company, because an incumbent can rebuild this way and a startup can fail to. December 1: a second brain is one way to hold the context, not a requirement, after I met a team that runs as people plus one shared agent, with no second brain. December 2: the sentence became one hybrid system, humans and agents at the same level, humans owning the judgment. The fast loops left the sentence and stayed as something to look for. The other drafts were edits: plainer sentences, line fixes, and moving the sources."
+    date: "2026-12-07"
+    note: "First public edition. The working definition. Three kinds of company. Seven questions for looking at a company from the inside. Other people's definitions, as a reference."
 ---
 
 # What is an AI-native company?
@@ -64,12 +55,6 @@ The first is the traditional company, where people do all the work. Take somethi
 The second is the AI-enabled company (some say AI-enhanced), where people use AI as a tool. The same person asks an assistant to draft the update, and it takes a fraction of the time. That is a real improvement, and it is where many of the startups I meet are today. But the structure has not changed: the person still collects the numbers, remembers the context and sends the result, and the assistant often starts each task knowing only what it was just told.
 
 The third is the hybrid company, which is what this book calls AI-native. People and agents work as one system. Agents draw on the company's shared knowledge as the month closes, so the draft arrives with the numbers, the context and the open questions already in place. A person decides what the update should say and what it should leave out, agents send it, and a person reviews how it landed. What the company learned goes back into its shared knowledge, so next month starts from a better place. The person's job is no longer the old one done faster: it has become setting the criteria and making the calls.
-
-## How the sentence moved
-
-In July 2026 the sentence was: *"An AI-native startup is a company whose operating model, infrastructure, and learning loops are built around AI from the beginning."* ([Substack, July 3, 2026](https://lorenzodeleo.substack.com/p/whats-an-ai-native-startup)) By December it reads as one hybrid system, humans and agents at the same level, humans owning the judgment, and infrastructure meaning how the company is built rather than a stack anyone can buy. On December 1 a second brain stopped being a requirement, after I met a team that runs as people plus one shared agent, with no second brain. On December 2 the sentence itself changed. The day-by-day is in the changelog.
-
-[[diagram:timeline]]
 
 ## Words that sit next to it
 

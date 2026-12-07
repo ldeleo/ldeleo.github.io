@@ -7,7 +7,7 @@ lang: "en"
 description: "How an AI-native company remembers and acts: where memory lives, who can read and write it, and how agents connect. It starts with my own setup, a second brain, and ends with a team that works well without one."
 author: "Lorenzo de Leo"
 datePublished: "2026-12-01"
-dateModified: "2026-12-05"
+dateModified: "2026-12-07"
 version: "v1.0"
 keyPoints:
   - "In my setup the agents are the part I can swap. One shared memory ends the broken telephone: I explain something once, and every agent, including one I connect next year, starts from it."
@@ -17,17 +17,8 @@ keyPoints:
   - "The container is not the point. I work alone, which makes my setup simpler than most. With more than one person, one agent that sits in the team's channels can be the easier path."
 changelog:
   - version: "v1.0"
-    date: "2026-12-05"
-    note: "Tightened the team-agent opening."
-  - version: "v1.0"
-    date: "2026-12-05"
-    note: "Wording and clarity fixes."
-  - version: "v1.0"
-    date: "2026-12-03"
-    note: "First public edition. Edit: the named products sit under My stack as of December 2026. The personal-finance detail and the unfinished offsite backup are out. Gathering messages, email and the calendar is stated as a capability. Change of role: Claude Code was the agent for most of the daily work, and Grok Bot is the agent I talk to most now."
-  - version: "Pre-release"
-    date: "2026-12-01"
-    note: "Drafts from December 1 and 2. Change of view: the December 2 definition no longer names a second brain or shared memory, after a team that runs without one. The other drafts were edits: the story of moving platforms, the layers, and line fixes."
+    date: "2026-12-07"
+    note: "First public edition. My own setup, a second brain, and how the agents connect to it. A short set of ideas for trying one. A team that runs with one shared agent and no second brain."
 ---
 
 # Technology
@@ -92,7 +83,7 @@ Around then an engineer friend, who knows AI much better than he knows company d
 
 The real stress test came later. Like half of X, I wanted to try it when [Grok Bot](https://grok.com/product/bot) came out, so even though I was happy with my setup I tried it. I connected it on a live voice call while standing in line at a pharmacy. I said: I have a second brain, can you find it? It found it, found the protocol that explains how a new agent should use the system, and started using it, with almost nothing from me. An agent that had never worked with my second brain understood it at once. That was when I stopped thinking of the files as the whole thing. The protocol is what made the brain usable by a new agent, one that had never seen it before.
 
-The roles have changed since then. Claude Code was the agent I used for most of the daily work. The agent I talk to most now is Grok Bot, and Claude Code is the one I use for hands-on work in the files.
+The agent I talk to most is Grok Bot, and Claude Code is the one I use for hands-on work in the files.
 
 ### The layers
 
@@ -291,13 +282,13 @@ A last idea. Don't expect the value on the first day. For me it showed up after 
 
 ## It's not only about the second brain
 
-For most of 2026 I thought a second brain was the core of an AI-native company. I understood it as one memory of people, conversations, decisions and content that every person and every agent reads and writes. It is how I work. I assumed a company without something like it would have some AI tools and not much else.
+A second brain is one memory of people, conversations, decisions and content that every person and every agent reads and writes. It is how I work. It is not the only way a company can hold its context.
 
-A conversation changed my mind, or at least widened it. On November 30 I asked a small startup team how they use AI to run the company day to day. I expected a version of my own setup. They have no second brain. They have one agent, and they treat it as a member of the team. It is connected to the company's shared inbox and its group chats, and it isn't connected to anyone's personal email. People talk to it the way they would talk to a colleague: they send it requests, and it either does the work or passes it to specialist agents behind the scenes. A person only ever talks to the one agent. When an invoice arrives in the shared inbox, for example, the agent recognizes it and queues it for payment, and when a client conversation ends it turns the thread into notes for whoever has to act. I haven't tried a setup like theirs, but I suspect this is the direction products are taking. Grok Bot, for example, has introduced shared team agents that a whole team works with from the same context ([Grok, "Team Bots," Sep 28, 2026](https://grok.com/news/team-bots)).
+On November 30 I asked a small startup team how they use AI to run the company day to day. They have no second brain. They have one agent, and they treat it as a member of the team. It is connected to the company's shared inbox and its group chats, and it isn't connected to anyone's personal email. People talk to it the way they would talk to a colleague: they send it requests, and it either does the work or passes it to specialist agents behind the scenes. A person only ever talks to the one agent. When an invoice arrives in the shared inbox, for example, the agent recognizes it and queues it for payment, and when a client conversation ends it turns the thread into notes for whoever has to act. I haven't tried a setup like theirs, but I suspect this is the direction products are taking. Grok Bot, for example, has introduced shared team agents that a whole team works with from the same context ([Grok, "Team Bots," Sep 28, 2026](https://grok.com/news/team-bots)).
 
 They told me why it looks like this. They first tried separate agents that each remembered their own conversations, and that broke when someone needed to know what all of them had been doing. A common memory that every agent reads and writes would have fixed it, but it cost more effort and computing than they wanted for day-to-day operations. So they put one agent in front and let it route the work. I recognized the problem. It was the one I ran into with my team of named agents, <mark class="book-mark">and my answer and theirs went in opposite directions.</mark>
 
-I asked myself whether this counts as AI-native, and by the definition in this book it does. People and agents work as one hybrid system, at the same level: the agent is treated as a member of the team, not as a tool on the side. The agent changes what people spend their day on, who sees which request and what a good outcome looks like, which are the same shifts a second brain produces. What I got wrong was the container. Memory still matters, and the second of the seven questions in [Definition](/ai-native/definition/) still holds: where does the company's memory live, and who can read and write it? Their answer is that it lives in one agent and in the channels that agent sits in. Mine is that it lives in a repository many agents connect to. Both are answers.
+I asked myself whether this counts as AI-native, and by the definition in this book it does. People and agents work as one hybrid system, at the same level: the agent is treated as a member of the team, not as a tool on the side. The agent changes what people spend their day on, who sees which request and what a good outcome looks like, which are the same shifts a second brain produces. The container is not the point. Memory still matters, and the second of the seven questions in [Definition](/ai-native/definition/) still holds: where does the company's memory live, and who can read and write it? Their answer is that it lives in one agent and in the channels that agent sits in. Mine is that it lives in a repository many agents connect to. Both are answers.
 
 ### Two setups with different jobs
 

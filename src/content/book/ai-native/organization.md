@@ -7,7 +7,7 @@ lang: "en"
 description: "How a company looks when it is designed for people and agents together, and how to measure what their work is worth."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-16"
-dateModified: "2026-12-05"
+dateModified: "2026-12-07"
 version: "v1.0"
 keyPoints:
   - "Most org charts I see were drawn for people, with AI added inside each box. I would design for people and agents together, at the same level, with a person who answers for each result, and build agents around a goal or a task rather than a job title."
@@ -18,17 +18,8 @@ keyPoints:
   - "Even a sensible formula may be too inaccurate or too expensive to apply, so I don't think there is one universal measure. The practical place to start is the functions where work is already measured, and I'd like readers to argue with all of it."
 changelog:
   - version: "v1.0"
-    date: "2026-12-05"
-    note: "Tightened the opening."
-  - version: "v1.0"
-    date: "2026-12-05"
-    note: "Wording and clarity fixes."
-  - version: "v1.0"
-    date: "2026-12-03"
-    note: "First public edition. Edit: the list of sections still to come is out, and the questions at the end are framed as questions any operator can ask about the measurement. No change of view."
-  - version: "Pre-release"
-    date: "2026-11-16"
-    note: "Drafts from November 16 through December 2. The November draft was the essay \"I haven't found the KPI.\" Later drafts moved it into this topic, added the opening on designing for people and agents together, and quoted the December 2 definition. Those were edits around the same measurement question."
+    date: "2026-12-07"
+    note: "First public edition. A company designed for people and agents together. How to measure what that work is worth. Where each common measure falls short, and the questions I would ask."
 ---
 
 # Organization
@@ -67,7 +58,7 @@ Later in the same episode, the hosts turned to a striking line in Anthropic's IP
 
 The wording of Anthropic's sentence matters, so here is what it says and what it doesn't. Anthropic is not saying it spent more cash on AI than on its people. It is saying that the AI its employees used, priced at what a customer would pay for the same usage, was worth more each month than its cash personnel costs. The comparison is a value, not a bill, and it leaves out stock compensation. Even so, it is the first time I have seen a company set AI consumption and payroll side by side in a public filing, as two inputs into the same work.
 
-## The version I had been carrying
+## What a token budget leaves open
 
 The podcast didn't give me a new idea so much as bring back an old one I had never finished. In March 2026, Jensen Huang described a thought experiment on the *All-In* podcast. He imagined an Nvidia engineer paid $500,000 a year and said: "If that $500,000 engineer did not consume at least $250,000 worth of tokens, I am going to be deeply alarmed" ([Business Insider, March 20, 2026](https://www.businessinsider.com/jensen-huang-500k-engineers-250k-ai-tokens-nvidia-compute-2026-3)). He compared an engineer who doesn't use AI to a chip designer who refuses design software and works with paper and pencil.
 
