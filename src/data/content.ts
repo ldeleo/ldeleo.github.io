@@ -113,7 +113,7 @@ export const TALKS: Talk[] = [
       "I've moved it between platforms without losing anything, because the asset is the brain, not the agents.",
       "What works, what doesn't yet, and what it takes to set something like it up. No technical background needed.",
     ],
-    short: "I open the hood on the fund I run as its only human, and show what it takes to set something like it up.",
+    short: "I open the hood on the fund I'm building as its only human, and show what it takes to set something like it up.",
     length: "90 minutes, hands-on",
     delivery: "In person",
     languages: "English or Spanish",

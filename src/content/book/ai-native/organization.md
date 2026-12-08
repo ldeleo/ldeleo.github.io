@@ -7,7 +7,7 @@ lang: "en"
 description: "How a company looks when it is designed for people and agents together, and how to measure what their work is worth."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-16"
-dateModified: "2026-12-07"
+dateModified: "2026-12-08"
 version: "v1.0"
 keyPoints:
   - "Most org charts I see were drawn for people, with AI added inside each box. I would design for people and agents together, at the same level, with a person who answers for each result, and build agents around a goal or a task rather than a job title."
@@ -18,8 +18,8 @@ keyPoints:
   - "Even a sensible formula may be too inaccurate or too expensive to apply, so I don't think there is one universal measure. The practical place to start is the functions where work is already measured, and I'd like readers to argue with all of it."
 changelog:
   - version: "v1.0"
-    date: "2026-12-07"
-    note: "First public edition. A company designed for people and agents together. How to measure what that work is worth. Where each common measure falls short, and the questions I would ask."
+    date: "2026-12-08"
+    note: "First public edition. The design question in short, then how to measure what the work of people and agents is worth: where each common measure falls short, a first measure, and the questions I would ask."
 ---
 
 # Organization
@@ -30,7 +30,7 @@ Most of the org charts I see in startups were drawn for people. Each box is a ro
 
 What I would try instead is to design people and agents as parts of the same system, at the same level. <mark class="book-mark">I don't mean that an agent has the same authority as a person.</mark> A person still decides, and a person still answers for the result. I mean that an agent is not a tool sitting in someone's drawer, and a person is not a leftover waiting to be automated away. Both do work in the company. Both can be wrong. The company has to be designed for that pair, not for people first and AI second.
 
-The way I first approached it, and the way I still see it done, is to leave the old recipe alone and drop a new ingredient into it. You take the org chart you already have and put an agent in each box: a CFO agent, a CMO agent, a support agent where the support team used to sit. That copied the old structure, including the parts that were already awkward. I would rather build an agent around a goal or a task, such as handling invoices and payments, than around a human job title. It is less exciting, but an agent built around one goal is simpler to build, measure and improve. A new ingredient usually changes the recipe. That is the design question.
+The way I first approached it, as I describe in [Technology](/ai-native/technology/#how-i-got-here), and the way I still see it done, is to leave the old recipe alone and drop a new ingredient into it. You take the org chart you already have and put an agent in each box: a CFO agent, a CMO agent, a support agent where the support team used to sit. That copies the old structure, including the parts that were already awkward. I would rather build an agent around a goal or a task, such as handling invoices and payments, than around a human job title. An agent built around one goal is simpler to build, measure and improve. A new ingredient usually changes the recipe. That is the design question.
 
 <figure class="book-illustration">
   <picture>
@@ -40,17 +40,13 @@ The way I first approached it, and the way I still see it done, is to leave the 
   <figcaption class="diagram-caption">Left, an agent in every box of the old chart. Right, one agent built around a goal: getting the invoices paid.</figcaption>
 </figure>
 
-How many agents to have is a smaller question than it looks. In my own setup I have gone from many to one and back to a few. Technically, one agent that can call on others is often enough. I still keep more than one, mostly because it helps me keep kinds of work apart in my own head. That is a need for order, a psychological one, more than a technical one, and I don't pretend otherwise.
+How roles, size, hiring and rhythm change in a company built this way is the next part of this lens, and it arrives in a later update. The shift underneath them, from doing the work to setting criteria and supervising it, is a question of judgment, and it gets a lens of its own.
 
-The shift underneath the structure, from doing the work to setting criteria and supervising it, is a question of judgment. Here I stay with the structure. What I say about it comes from the startups I meet and from my own setup, so I offer it as observation rather than a model.
-
-The question I have not been able to settle is this: if agents do more and more of the work, how do you measure what that work is worth, especially per person?
-
-I start with measurement because roles, size, hiring and rhythm only mean something if you can tell whether the arrangement is working. It ends with [questions about the measurement](#what-id-ask-a-founder).
+What's here now is the question that comes right after the design, and the one I have not been able to settle: if agents do more and more of the work, how do you measure what that work is worth, especially per person? This part ends with [questions about the measurement](#what-id-ask-a-founder).
 
 ## The question, as I heard it
 
-The question came back to me while I was listening to a podcast. On episode #308 of *Moonshots*, released on November 4, 2026, the hosts were talking about benchmarks: standardized tests that show whether an AI system is getting better at something people care about. Peter Diamandis suggested that a company could build a benchmark of its own, for the efficiency of its employees or for how fast its product improves. Salim Ismail, whom I first met during my years at Rokk3r, answered that he and his team were already trying to track one: "economic value produced per unit of human involvement" ([Moonshots #308, around 37:05](https://www.youtube.com/watch?v=x09f_BuJsoY)).
+The question came back to me while I was listening to a podcast. On episode #308 of *Moonshots*, released on November 4, 2026, the hosts were talking about benchmarks: standardized tests that show whether an AI system is getting better at something people care about. Peter Diamandis suggested that a company could build a benchmark of its own, for the efficiency of its employees or for how fast its product improves. Salim Ismail answered that he and his team were already trying to track one: "economic value produced per unit of human involvement" ([Moonshots #308, around 37:05](https://www.youtube.com/watch?v=x09f_BuJsoY)).
 
 Dave Blundin picked the thread up a few seconds later and named the harder half of the problem. "The flip side of that is your token utilization," he said. "Like how efficient are your people in using AI? And that's a hairy one, but it's incredibly urgent. And even a coarse metric there would be extremely valuable to the world right now" ([around 37:40](https://www.youtube.com/watch?v=x09f_BuJsoY)). A token, for readers who haven't met the word, is the unit AI models are billed in, roughly a piece of a word. Counting tokens tells you how much AI a person used.
 
@@ -102,7 +98,7 @@ The third rung counts what comes out: lines of code, pull requests, documents, t
 
 Volume, though, is not value, and the best research on software teams shows how the two come apart. Google's 2025 DORA report found that AI adoption is now associated with teams shipping more changes, but also with more instability in what they ship ([DORA 2025](https://dora.dev/research/2025/dora-report/)). More code reaches production, and more of it breaks. A measure that rewards volume rewards both halves of that finding equally.
 
-There is also a quieter problem with this rung, which is that people are poor judges of their own speed. In 2025, METR, a research group that evaluates AI systems, ran a randomized trial with experienced open-source developers. With AI tools, they took 19% longer to finish their tasks, even though they believed they had been faster ([METR, July 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)). When METR tried to repeat the study in 2026, it ran into an unexpected obstacle. Many developers now declined to take part, because the study asked them to do some tasks without AI and they no longer wanted to work that way. METR concluded that its new data was "an unreliable signal" ([METR, February 2026](https://metr.org/blog/2026-02-24-uplift-update/)). I find that detail remarkable. The baseline every before-and-after comparison depends on, people doing the work without AI, is disappearing.
+There is also a quieter problem with this rung, which is that people are poor judges of their own speed. In 2025, METR, a research group that evaluates AI systems, ran a randomized trial with experienced open-source developers. With AI tools, they took 19% longer to finish their tasks, even though they believed they had been faster ([METR, July 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)). When METR tried to repeat the study in 2026, it ran into an unexpected obstacle. Many developers now declined to take part, because the study asked them to do some tasks without AI and they no longer wanted to work that way. METR concluded that its new data was "an unreliable signal" ([METR, February 2026](https://metr.org/blog/2026-02-24-uplift-update/)). The baseline every before-and-after comparison depends on, people doing the work without AI, is disappearing.
 
 ### Cost per task
 
@@ -124,7 +120,7 @@ Quality measures have two weaknesses. They lag, because a defect may surface mon
 
 The sixth rung measures change rather than level. Later in the same *Moonshots* episode, Salim described the question he asks the companies he works with: "How quickly does your system increase its own capability?" He went further, suggesting the benchmark should be "how quickly and how can you measure rate of improvement of your processes" rather than the process itself ([Moonshots #308, around 56:03](https://www.youtube.com/watch?v=x09f_BuJsoY)).
 
-I like this rung a lot, because it fits a company built as a system that learns, the kind I describe in [Definition](/ai-native/definition/). A workflow where people and agents share one context should get better each time it runs, and a measure of that improvement rewards building the system rather than just using the tools. The weakness is that there is no common unit. One team's "rate of improvement" can't be compared with another's, which makes this rung easy to tell stories with and hard to check.
+This rung fits a company built as a system that learns, the kind I describe in [Definition](/ai-native/definition/). A workflow where people and agents share one context should get better each time it runs, and a measure of that improvement rewards building the system rather than just using the tools. The weakness is that there is no common unit. One team's "rate of improvement" can't be compared with another's, which makes this rung easy to tell stories with and hard to check.
 
 ### Revenue per employee
 
@@ -164,13 +160,15 @@ The measure works at the level of a single workflow, such as closing the month's
 
 <p class="formula">Workflow return = value of accepted outcomes ÷ (all human hours × their loaded cost + actual AI spend)</p>
 
+This is ordinary unit economics, applied per workflow. What I add is counting every hour of supervision, and keeping two records of judgment beside the number.
+
 Each part needs a definition. "Value of accepted outcomes" means value measured where the customer or the business feels it: revenue earned, cost avoided or risk removed, minus anything that had to be redone or that failed after delivery. "All human hours" includes every hour of review, correction and supervision, not just the hours spent doing the work. "Loaded cost" means what an hour of a person's time really costs the company, including benefits and overhead, not just salary. "Actual AI spend" means what the company really paid for tokens and tools, not a list price. The number I would watch is not the ratio in any one month but whether it improves from one period to the next, which brings Salim's rate of improvement into the measure.
 
 Beside that ratio I would keep two simple records, with no score attached. The first is a short log of the decisions people made about the workflow: what they chose to build, change or stop, and how each decision looked three months later. The second is a count of problems caught before they reached a customer, set against problems that got through. Neither record produces a number for anyone's performance review. Their purpose is to make the two human contributions visible next to the workflow's results, so that a conversation about a person starts from their decisions and their catches, not from how many tokens they burned.
 
 The flaws are real, and I can already see several. Putting a value on outcomes is the hardest part, and in many workflows it will be an estimate dressed up as a number. A team can make the ratio look better by choosing easy workflows or by quietly narrowing what counts as an outcome. The measure can't see new work with no obvious value yet, such as an experiment that may matter next year. Early on, while a team is rebuilding a workflow, the ratio will probably get worse before it gets better. And by design it says nothing direct about any individual, which will frustrate anyone who wants a number per person.
 
-The flaw I am least sure about is the last one, that the measure says nothing directly about individuals. My instinct is that in an AI-native company, a person's contribution should be judged through the workflows they shape rather than by a figure of their own. But I hold that view loosely, and I may be wrong.
+The flaw I am least sure about is the last one, that the measure says nothing directly about individuals. My instinct is that in an AI-native company, a person's contribution should be judged through the workflows they shape rather than by a figure of their own.
 
 ## Could anyone actually calculate it?
 
