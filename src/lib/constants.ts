@@ -18,7 +18,7 @@ export const FUND_LINE =
 export const IDENTITY =
   `Managing Director of ENYA Ventures, ${FUND_LINE}. He is building it as its only human, with a team of agents.`;
 export const IDENTITY_FIRST =
-  "I'm Lorenzo de Leo. I'm building ENYA Ventures, a pre-seed fund for AI-native founders in Spanish-speaking Latin America, as its only human with a team of agents. I speak and write about what that changes.";
+  "I’m Lorenzo de Leo. I’m building ENYA Ventures, a pre-seed fund for AI-native founders in Spanish-speaking Latin America, as its only human with a team of agents. I speak and write about what that changes.";
 export const FOOTER_ROLE = "Managing Director of ENYA Ventures";
 
 /**
@@ -74,16 +74,16 @@ export const PAGE_TITLES = {
 } as const;
 
 export const PAGE_DESCRIPTIONS = {
-  home: "People and agents. Same team, different jobs. Keynotes, workshops and firesides by Lorenzo de Leo, Managing Director of ENYA Ventures and author of The AI-Native Company.",
+  home: "People and agents. Different jobs, one system. Keynotes, workshops and firesides by Lorenzo de Leo, Managing Director of ENYA Ventures and author of The AI-Native Company.",
   speaking:
     "A keynote for leadership teams, a hands-on workshop for founders and operators, and a fireside on Latin America. In person or virtual, in English, Spanish or Italian. Based in Miami.",
   writing:
-    "The AI-Native Company, a living book written in public. AI-native means one hybrid system where humans and agents work at the same level and humans own the judgment. My bet is that the advantage goes to whoever builds it first.",
+    "The AI-Native Company, a living book written in public. AI-native means one hybrid system with humans and agents at its core, where agents carry the execution and humans own the judgment. My bet is that the advantage goes to whoever builds it first.",
   about:
     "Lorenzo de Leo is Managing Director of ENYA Ventures, a pre-seed fund being built to invest in AI-native founders across Spanish-speaking Latin America. Mathematician, a decade at Rokk3r, author of The AI-Native Company.",
   book: "The AI-Native Company, a living book written in public. Definition is the first lens.",
   contact:
-    "Invite Lorenzo de Leo to speak. Tell him the event, the date and who's coming.",
+    "Invite Lorenzo de Leo to speak. Tell him the event, the date and who’s coming.",
   espaciotecMetricas:
     "Qué métricas mirar según el tipo de negocio y la etapa de tu startup. Referencia de la Masterclass 4 de EspacioTec 2026: 15 tipos de negocio, tres etapas, y qué te dice cada señal.",
 } as const;

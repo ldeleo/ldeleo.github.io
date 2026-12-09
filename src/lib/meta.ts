@@ -8,7 +8,7 @@ export type PageMeta = {
 };
 
 export function canonicalUrl(path: string): string {
-  if (path === "/") return SITE_URL;
+  if (path === "/") return `${SITE_URL}/`;
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 

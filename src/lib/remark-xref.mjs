@@ -128,7 +128,7 @@ function nodeText(node) {
 
 const KEY_MARKS = [
   "good judgment mostly shows up as mistakes that never happened",
-  "I don't think there is one universal measure.",
+  "I don’t think there is one universal measure.",
 ];
 
 function markedText(value) {
@@ -206,9 +206,9 @@ export function rehypeReading() {
 
     for (const child of tree.children) {
       if (child.type === "element" && child.tagName === "h1") {
+        // The page head already carries the lens title as the page's only H1.
+        // The Markdown title only marks where the key points go.
         headingId(child, seen);
-        protectHyphen(child);
-        out.push(child);
         if (points.length) out.push(keyPointsBox(points));
         continue;
       }
@@ -242,15 +242,15 @@ export function rehypeReading() {
 const CTA = {
   hear: {
     id: "invite-hear",
-    text: "If you think it's wrong, or you've seen a case it doesn't fit, post it and tag me.",
-    x: "@LorenzodeLeo_ I'd define AI-native differently: …",
-    linkedin: "Lorenzo de Leo, I'd define AI-native differently: …",
+    text: "If you think it’s wrong, or you’ve seen a case it doesn’t fit, post it and tag me.",
+    x: "@LorenzodeLeo_ I’d define AI-native differently: …",
+    linkedin: "Lorenzo de Leo, I’d define AI-native differently: …",
   },
   cases: {
     id: "invite-cases",
-    text: "If you're building a company like this, or you know one, post about it and tag me. The strongest cases will make their way into this lens.",
-    x: "@LorenzodeLeo_ here's an AI-native company for your book: [name], because [what makes it AI-native].",
-    linkedin: "Lorenzo de Leo, here's an AI-native company for your book: [name], because [what makes it AI-native].",
+    text: "If you’re building a company like this, or you know one, post about it and tag me. The strongest cases will make their way into this lens.",
+    x: "@LorenzodeLeo_ here’s an AI-native company for your book: [name], because [what makes it AI-native].",
+    linkedin: "Lorenzo de Leo, here’s an AI-native company for your book: [name], because [what makes it AI-native].",
   },
   questions: {
     id: "invite-questions",
@@ -260,13 +260,13 @@ const CTA = {
   },
   setup: {
     id: "invite-setup",
-    text: "If you've built something like this, or something completely different, post how it's put together and tag me: where your memory lives, and who reads and writes it.",
-    x: "@LorenzodeLeo_ here's how my AI setup is put together: …",
-    linkedin: "Lorenzo de Leo, here's how my AI setup is put together: …",
+    text: "If you’ve built something like this, or something completely different, post how it’s put together and tag me: where your memory lives, and who reads and writes it.",
+    x: "@LorenzodeLeo_ here’s how my AI setup is put together: …",
+    linkedin: "Lorenzo de Leo, here’s how my AI setup is put together: …",
   },
   agents: {
     id: "invite-agents",
-    text: "If you run several agents, or just one, post how you decided what each one does, and tag me. I'm still learning when to split.",
+    text: "If you run several agents, or just one, post how you decided what each one does, and tag me. I’m still learning when to split.",
     x: "@LorenzodeLeo_ how I split work between agents: …",
     linkedin: "Lorenzo de Leo, how I split work between agents: …",
   },
@@ -278,13 +278,13 @@ const CTA = {
   },
   teamagent: {
     id: "invite-teamagent",
-    text: "If your team runs one agent as a colleague, or you've tried a shared memory, post what held up and what didn't, and tag me.",
+    text: "If your team runs one agent as a colleague, or you’ve tried a shared memory, post what held up and what didn’t, and tag me.",
     x: "@LorenzodeLeo_ my team runs AI like this: …",
     linkedin: "Lorenzo de Leo, my team runs AI like this: …",
   },
   measure: {
     id: "invite-measure",
-    text: "If you run a team that has found a better way to measure what people and agents produce together, or if you think my workflow return is wrong or impractical in a way I haven't seen, post it and tag me.",
+    text: "If you run a team that has found a better way to measure what people and agents produce together, or if you think my workflow return is wrong or impractical in a way I haven’t seen, post it and tag me.",
     x: "@LorenzodeLeo_ a better way to measure what people and agents produce together: …",
     linkedin: "Lorenzo de Leo, a better way to measure what people and agents produce together: …",
   },
@@ -417,7 +417,7 @@ function annotate(node) {
     if (child.type === "element" && child.tagName === "p" && nodeText(child).includes("spine of this book")) {
       addClass(child, "spine-callout");
     }
-    if (child.type === "element" && child.tagName === "blockquote" && nodeText(child).includes("is built as one hybrid system where humans and agents")) {
+    if (child.type === "element" && child.tagName === "blockquote" && nodeText(child).includes("is built as one hybrid system with humans and agents at its core")) {
       addClass(child, "definition-callout");
     }
     annotate(child);

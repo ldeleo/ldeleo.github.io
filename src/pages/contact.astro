@@ -9,7 +9,7 @@ import { PAGE_DESCRIPTIONS, PAGE_TITLES, WEB3FORMS_ACCESS_KEY } from "@/lib/cons
       <p class="ld-label">Get in touch</p>
       <h1 class="ld-display ld-xl contact-h1">Invite <br />Lorenzo <br />to&nbsp;speak.</h1>
       <p class="ld-lede ld-invite-note">
-        Tell me the event, the date and who's coming, and I'll take it from there.
+        Tell me the event, the date and who’s coming, and I’ll take it from there.
       </p>
     </div>
   </section>
@@ -48,7 +48,7 @@ import { PAGE_DESCRIPTIONS, PAGE_TITLES, WEB3FORMS_ACCESS_KEY } from "@/lib/cons
         </fieldset>
 
         <fieldset>
-          <legend>The event <span class="lv-small" style="font-family: var(--font-sans); font-weight: 500;">(if it's about speaking)</span></legend>
+          <legend>The event <span class="lv-small" style="font-family: var(--font-sans); font-weight: 500;">(if it’s about speaking)</span></legend>
           <label class="ld-field">
             <span>Event name</span>
             <input type="text" name="event_name" autocomplete="off" />
@@ -170,7 +170,7 @@ import { PAGE_DESCRIPTIONS, PAGE_TITLES, WEB3FORMS_ACCESS_KEY } from "@/lib/cons
           headers: { Accept: "application/json" },
         });
         if (res.ok) {
-          show("Thanks. Your inquiry is in, and I'll reply by email.", true);
+          show("Thanks. Your inquiry is in, and I’ll reply by email.", true);
           form.reset();
         } else {
           show(fallback, false);

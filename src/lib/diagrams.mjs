@@ -106,7 +106,7 @@ const FIGURES = {
   system: {
     title: "One hybrid system",
     description:
-      "People and agents work as one hybrid system, at the same level, in a loop. A person decides and a person reviews, because people own the judgment. Under the loop, shared context is drawn as a notebook and a folder: whatever people and agents both read and write.",
+      "People and agents work as one hybrid system, in a loop. Agents carry the execution; a person decides and a person reviews, because humans own the judgment. Under the loop, shared context is drawn as a notebook and a folder: whatever people and agents both read and write.",
     caption:
       "One hybrid system: people and agents share one loop. A person decides and a person reviews. Shared context is whatever they both read and write.",
     wide: systemWide,

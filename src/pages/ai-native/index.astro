@@ -12,11 +12,11 @@ import { formatTopicDateLong } from "@/lib/topic";
 const path = BOOK_HREF;
 const title = `${BOOK_TITLE}, a living book, Lorenzo de Leo`;
 const description =
-  "A living book about a kind of company that has only recently become possible: one built as a single hybrid system, where people and AI agents work at the same level and people own the judgment. Written in public.";
+  "A living book about a kind of company that has only recently become possible: one built as a single hybrid system with humans and agents at its core, where agents carry the execution and humans own the judgment. Written in public.";
 const canonical = canonicalUrl(path);
 const previewBase = import.meta.env.BASE_URL.replace(/\/$/, "");
 const shareUrl = `${SITE_URL}${previewBase}${path}`;
-const shareText = `${BOOK_TITLE}, Lorenzo de Leo`;
+const shareText = `${BOOK_TITLE}, by Lorenzo de Leo`;
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Book",
@@ -38,7 +38,7 @@ const jsonLd = {
         <p class="book-cover__sub">One hybrid system. People and agents. Humans own the judgment.</p>
         <p class="book-cover__dek">
           This is a living book about a kind of company that has only recently become possible. AI-native, here, means
-          people and agents on the same team, with different jobs.
+          people and agents with different jobs, working as one system.
         </p>
         <p class="book-cover__dek">
           The ground is still moving, so the book is written while the car is already on the road. Three lenses are
@@ -50,11 +50,11 @@ const jsonLd = {
             Get updates by email<span class="new-tab"> (opens in a new tab)</span>
           </a>
         </div>
-        <p class="book-cover__meta">Last updated: {formatTopicDateLong("2026-12-08")}</p>
+        <p class="book-cover__meta">Last updated: {formatTopicDateLong("2026-12-09")}</p>
       </div>
       <figure class="book-cover__fig">
         <img
-          src={publicUrl("/images/book/cover-building-the-book.png")}
+          src={publicUrl("/images/book/cover-building-the-book.webp")}
           width="1280"
           height="720"
           alt="Robots build a giant book: one runs the crane, one places a page. A person points at a plan, a person reviews a sheet, and a person stands apart drinking espresso. The left page is revised handwriting. The right page is structured like code."

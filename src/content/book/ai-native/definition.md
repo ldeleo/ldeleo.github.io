@@ -4,20 +4,20 @@ book: "The AI-Native Company"
 topic: "Definition"
 slug: "ai-native/definition"
 lang: "en"
-description: "An AI-native company is one hybrid system where humans and agents operate at the same level and humans own the judgment. Seven questions for seeing that from the inside, and other people's definitions as a reference."
+description: "An AI-native company is built as one hybrid system with humans and agents at its core: agents carry the execution, and humans own the judgment. Seven questions for seeing that from the inside, and other people’s definitions as a reference."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-13"
-dateModified: "2026-12-08"
+dateModified: "2026-12-09"
 version: "v1.0"
 keyPoints:
-  - "An AI-native company is built as one hybrid system where humans and agents operate at the same level, and humans own the judgment. AI sits in how the company itself is built, not only in what it sells."
+  - "An AI-native company is built as one hybrid system with humans and agents at its core: agents carry the execution, and humans own the judgment. AI sits in how the company itself is built, not only in what it sells."
   - "Three kinds of company sit next to that sentence: people do the work, people use AI as a tool, or people and agents work as one system."
-  - "You can't read it from a website. Question zero and seven questions about how a company is built can start the conversation. There is no score, because without KPIs a score would be a guess."
+  - "You can’t read it from a website. Question zero and seven questions about how a company is built can start the conversation. There is no score, because without KPIs a score would be a guess."
   - "Other people use the phrase for a product, a market, a growth pattern, an operating model, a network or a start date. Each source answers a different question, and none of them is wrong."
 changelog:
   - version: "v1.0"
-    date: "2026-12-08"
-    note: "First public edition. The working definition. Three kinds of company. Seven questions for looking at a company from the inside. Other people's definitions, as a reference."
+    date: "2026-12-09"
+    note: "First public edition. The working definition. Three kinds of company. Seven questions for looking at a company from the inside. Other people’s definitions, as a reference."
 ---
 
 # What is an AI-native company?
@@ -30,11 +30,11 @@ A venture firm uses "AI-native" to name a market category, a research team to de
 
 Here is the definition I use:
 
-> **An AI-native company is built as one hybrid system where humans and agents operate at the same level, and humans own the judgment.**
+> **An AI-native company is built as one hybrid system with humans and agents at its core: agents carry the execution, and humans own the judgment.**
 
 Put another way, AI sits at the level of infrastructure: it is part of how the company itself is built, not only part of the product or the service it sells.
 
-Each part of the sentence is doing a job. *One hybrid system* means people and agents are built into the same structure from the ground up, rather than AI being added to a structure designed for people. *At the same level* means an agent is not a tool on the side of someone's work, and a person is not a leftover waiting to be automated away. Both do work in the company, each with a role of its own, and both work from the same context. It doesn't mean an agent has a person's authority, and that is what the last part of the sentence is for. *Humans own the judgment* means people set the criteria for what is worth doing and what good looks like, make the calls that matter and answer for the result, and the company knows in advance where those calls sit.
+Each part of the sentence is doing a job. *One hybrid system* means people and agents are built into the same structure from the ground up, rather than AI being added to a structure designed for people. *Humans and agents at its core* means neither is an add-on: an agent is not a tool on the side of someone's work, and a person is not a leftover waiting to be automated away. Take either one out and the company stops working, the way a bank stops without its network. That is the design, not a weakness. *Agents carry the execution* means most of the doing runs through agents, working from the same context as the people around them. *Humans own the judgment* means people set the criteria for what is worth doing and what good looks like, make the calls that matter and answer for the result, and the company knows in advance where those calls sit.
 
 [[diagram:system|One hybrid system: people and agents share one loop. A person decides and a person reviews. Shared context is whatever they both read and write.]]
 
@@ -74,7 +74,7 @@ It helps to separate "AI-native" from the phrases that sit next to it. They ofte
 | AI-first | A direction | The company has decided AI will sit at the center | Whether it has arrived |
 | Agentic | A capability | The system takes actions, not only answers | Whether people and agents work from the same context, and where a person decides |
 | AI from day one | A start date | The company used AI from its first day | What it built differently because of that |
-| AI-native | How the company is built | People and agents work as one hybrid system, at the same level, and people own the judgment | How far along it is: a degree, not a badge |
+| AI-native | How the company is built | Humans and agents at the core of one hybrid system: agents carry the execution, humans own the judgment | How far along it is: a degree, not a badge |
 
 The first four phrases each describe something real, but none of them says how the company is built. That is the gap the definition fills.
 
@@ -85,7 +85,7 @@ A definition is easier to hold when you can see companies against it. Here are f
 - **Anthropic (2026): the loop, and a company that changed how it is built.** Anthropic has said that as of May 2026 more than 80% of the code it merges was authored by Claude, up from low single digits before Claude Code launched in research preview in February 2025 ([Anthropic](https://www.anthropic.com/institute/recursive-self-improvement); [VentureBeat](https://venturebeat.com/technology/anthropic-says-80-of-its-new-production-code-is-now-authored-by-claude-how-your-enterprise-can-keep-up)). Six months later, announcing Claude Fable 5.2 on November 9, 2026, it wrote: *"Over 90% of the changes merged into Anthropic's core codebase are now written by Claude (with human guidance)."* ([Anthropic, November 9, 2026](https://www.anthropic.com/claude-fable-and-mythos-5-2)) The two figures are not measured in exactly the same way, so I read them as a direction and not as a precise trend line. Both are self-reported, and both cover code, not the whole company. Anthropic wasn't founded that way. The AI worked its way into how the company produces what it sells.
 - **Crosby (2025): a hybrid system in a business that doesn't sell software.** Crosby is a law firm. It sells contract review, not an AI tool. Its own description is *"a hybrid AI law firm"* that combines *"the speed and intelligence of AI with the safety of lawyers-in-the-loop"* ([Crosby, June 2025](https://crosby.ai/blog/introducing-crosby-the-worlds-first-hybrid-law-firm)). Agents take the first pass, flag common issues and prepare redlines, while its attorneys focus on strategic decisions. It builds a knowledge base for each customer that becomes more bespoke over time ([Sequoia](https://sequoiacap.com/article/partnering-with-crosby-a-law-firm-at-the-speed-of-ai); [TechCrunch](https://techcrunch.com/2025/06/17/sequoia-backed-crosby-launches-a-new-kind-of-ai-powered-law-firm/)). Lawyers and agents share the work and the context, and the lawyers own the judgment. It looks like the same kind of hybrid system, in a profession that runs on judgment.
 - **Shopify (2025): an incumbent asking the right question as policy.** Before asking for more headcount, teams *"must demonstrate why they cannot get what they want done using AI"* ([The Verge](https://www.theverge.com/news/644943/shopify-ceo-memo-ai-hires-job)). A company doesn't have to be new to ask the question that matters.
-- **Klarna (2024–2025): automation is not the same as design.** Its AI assistant took over about two-thirds of support chats. A year later, the CEO said cost had been *"a too predominant evaluation factor"* and quality suffered, and Klarna brought humans back for more of the work ([CNBC](https://www.cnbc.com/2025/05/14/klarna-ceo-says-ai-helped-company-shrink-workforce-by-40percent.html)). A spokesperson later said the remark referred to outsourced human agents ([Silicon Republic](https://www.siliconrepublic.com/machines/klarna-ai-hiring-humans-forrester)). Getting the human part right is part of the system, not a retreat from it.
+- **Klarna (2024 to 2025): automation is not the same as design.** Its AI assistant took over about two-thirds of support chats. A year later, the CEO said cost had been *"a too predominant evaluation factor"* and quality suffered, and Klarna brought humans back for more of the work ([CNBC](https://www.cnbc.com/2025/05/14/klarna-ceo-says-ai-helped-company-shrink-workforce-by-40percent.html)). A spokesperson later said the remark referred to outsourced human agents ([Silicon Republic](https://www.siliconrepublic.com/machines/klarna-ai-hiring-humans-forrester)). Getting the human part right is part of the system, not a retreat from it.
 
 Put the four side by side and one thing stands out to me. In none of these cases did where the company started, what it sells or how much AI it uses settle how AI-native it was. What looked more telling was how the work was built: where its memory lived, how fast the loop closed and who decided. Those are the things the questions below ask about.
 
@@ -189,7 +189,7 @@ The last four sources look inside the company: how the work is divided, how big 
 
 McKinsey's "seven operating truths" come from interviews with 15 AI-centric companies and describe *"what it takes to successfully place AI at the center of the organization."* It observes that *"jobs are being redefined as collaborations between humans and agents."* ([McKinsey, June 2026](https://www.mckinsey.com/capabilities/business-building/our-insights/the-seven-operating-truths-of-ai-native-companies))
 
-McKinsey's picture comes from companies that are already large and in the middle of changing themselves. A job done by a person and an agent together is the picture I recognize, and it is close to what I mean when I say humans and agents work at the same level. I build on it from the other end, with small teams and early-stage companies that can work this way from the start, while the design is still cheap to change.
+McKinsey's picture comes from companies that are already large and in the middle of changing themselves. A job done by a person and an agent together is the picture I recognize, and it is close to what I mean when I put humans and agents at the core of one system. I build on it from the other end, with small teams and early-stage companies that can work this way from the start, while the design is still cheap to change.
 
 #### The builder's playbook (Anthropic)
 

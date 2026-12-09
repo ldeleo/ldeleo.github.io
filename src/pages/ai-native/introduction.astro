@@ -9,13 +9,13 @@ import { SITE_URL } from "@/lib/constants";
 import { canonicalUrl } from "@/lib/meta";
 
 const path = "/ai-native/introduction/";
-const title = `${BOOK_TITLE}, a living book, Lorenzo de Leo`;
+const title = `Introduction · ${BOOK_TITLE}, Lorenzo de Leo`;
 const description =
-  "A living book about a kind of company that has only recently become possible: one built as a single hybrid system, where people and AI agents work at the same level and people own the judgment. Written in public.";
+  "Why this book is about how a company is put together, not which tools it buys, the bet behind it, and why it is written in public as a living book.";
 const canonical = canonicalUrl(path);
 const previewBase = import.meta.env.BASE_URL.replace(/\/$/, "");
 const shareUrl = `${SITE_URL}${previewBase}${path}`;
-const shareText = `${BOOK_TITLE}, Lorenzo de Leo`;
+const shareText = `${BOOK_TITLE}, by Lorenzo de Leo`;
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Book",
@@ -42,7 +42,7 @@ const jsonLd = {
         </p>
         <div class="topic-prose">
           <p>
-            This book is about a kind of company where people and agents work at the same level, each with a part of its own to play, and people own the
+            This book is about a kind of company built with humans and agents at its core, where agents carry the execution and humans own the
             judgment. What that company looks like from the inside is still an open question, at least for me, and
             this is where I work it out, from my own experience and from what others are building and writing.
           </p>
@@ -79,7 +79,7 @@ const jsonLd = {
             <a href={publicUrl("/ai-native/definition/#three-kinds-of-company")}>Definition</a> sets them out in full, with an ordinary investor update as the example, and gives <a href={publicUrl("/ai-native/definition/#seven-questions-only-the-inside-of-a-company-can-answer")}>seven questions</a> for seeing where a company stands today.
           </p>
           <p>
-            To draw that system, I start from how an AI-native company is built: <mark class="book-mark">agents take the execution and people keep the judgment.</mark> So the diagram below puts people in the middle, because they supply the criteria that
+            To draw that system, I start from how an AI-native company is built: <mark class="book-mark">agents carry the execution and humans own the judgment.</mark> So the diagram below puts people in the middle, because they supply the criteria that
             everything else is judged against. Around them, people and agents share one loop, each with a role of its
             own and both working from the same context.
           </p>
@@ -110,7 +110,7 @@ const jsonLd = {
             This living book is being written in public, one lens at a time. It will change as my thinking does, and the changes are listed in the changelog.
           </p>
           <p>
-            I don't think of that as changing my mind so much as keeping up. The ground is moving: new tools and models
+            I don’t think of that as changing my mind so much as keeping up. The ground is moving: new tools and models
             keep unlocking things that were not possible a few months earlier, and each one can change what a company
             should do next. Staying open and attentive is more useful to me than defending an opinion I formed earlier.
           </p>
@@ -118,11 +118,11 @@ const jsonLd = {
             The picture I use is learning to drive a car that is already on the road while it is still
             being built around you. You cannot pull over and wait for the finished model, and the wheels are being
             fitted as you go, so part of learning to drive is learning how the car behaves as it changes. Writing about
-            AI-native companies feels like that to me, so I write from the driver's seat and say so.
+            AI-native companies feels like that to me, so I write from the driver’s seat and say so.
           </p>
           <figure class="book-illustration">
             <img
-              src={publicUrl("/images/book/fiat-copilot.png")}
+              src={publicUrl("/images/book/fiat-copilot.webp")}
               width="1280"
               height="720"
               alt="A Fiat 500 dipped at the rear. The driver door is gone, so the driver and the seat show through the open frame, and that door floats in with motion lines. A wheel floats free toward the empty rear arch and its bare hub. The hood is open on a circuit board, and a small robot sits beside the driver."
@@ -157,7 +157,7 @@ const jsonLd = {
             <h2>Changelog</h2>
             <ul>
               <li>
-                <strong>v1.0 · Dec 8, 2026.</strong> First public edition. The bet, a short account of the three kinds of company, and why the book is written in public.
+                <strong>v1.0 · Dec 9, 2026.</strong> First public edition. The bet, a short account of the three kinds of company, and why the book is written in public.
               </li>
             </ul>
           </footer>

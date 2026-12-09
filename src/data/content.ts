@@ -27,19 +27,19 @@ export const BELIEFS: Belief[] = [
     id: "the-mistake",
     index: "02",
     title: "The mistake",
-    body: "When agents you could run on an ordinary computer arrived at the start of 2026, I built a CMO agent, a CFO agent, and an analyst agent, and recreated my org chart with an agent in every seat. It didn't work. I was using a new tool to rebuild an old model. An AI‑native company asks a different question: if you drew this business from zero today, with AI as part of the operation, what would it look like?",
+    body: "When agents you could run on an ordinary computer arrived at the start of 2026, I built a CMO agent, a CFO agent, and an analyst agent, and recreated my org chart with an agent in every seat. It didn’t work. I was using a new tool to rebuild an old model. An AI‑native company asks a different question: if you drew this business from zero today, with AI as part of the operation, what would it look like?",
   },
   {
     id: "why-it-matters",
     index: "03",
     title: "Why it matters",
-    body: "Much of what gets called management, the meetings, the handoffs, the controls, exists to stop the broken telephone. An insight from a customer passes along a chain of people, and what ships isn't what the market asked for. When a hybrid system carries that insight from the conversation to the product, most of that risk goes away. The number to watch isn't headcount. It's what each person achieves with AI. When agents execute, a person's value moves to deciding what should exist and catching what the agents miss. AI amplifies what each person brings. It doesn't fill the gaps a team has. It also removes the buffer: you now move faster in the right direction, and just as fast in the wrong one.",
+    body: "Much of what gets called management, the meetings, the handoffs, the controls, exists to stop the broken telephone. An insight from a customer passes along a chain of people, and what ships isn’t what the market asked for. When a hybrid system carries that insight from the conversation to the product, most of that risk goes away. The number to watch isn’t headcount. It’s what each person achieves with AI. When agents execute, a person’s value moves to deciding what should exist and catching what the agents miss. AI amplifies what each person brings. It doesn’t fill the gaps a team has. It also removes the buffer: you now move faster in the right direction, and just as fast in the wrong one.",
   },
   {
     id: "why-now",
     index: "04",
     title: "Why now",
-    body: "Earlier waves made one function cheap at a time: servers, payments, prototyping, content. AI presses on many at once: building, validating, selling, supporting, operating, and learning. When a product goes from two months to two hours, the scarce thing is no longer building. It's judgment about what's worth building. That's why I think we'll see fewer people per company, and many more companies. Starting a company today and leaving AI out of the operating model is no longer a neutral decision. It means accepting a disadvantage from the first day.",
+    body: "Earlier waves made one function cheap at a time: servers, payments, prototyping, content. AI presses on many at once: building, validating, selling, supporting, operating, and learning. When a product goes from two months to two hours, the scarce thing is no longer building. It’s judgment about what’s worth building. That’s why I think we’ll see fewer people per company, and many more companies. Starting a company today and leaving AI out of the operating model is no longer a neutral decision. It means accepting a disadvantage from the first day.",
   },
 ];
 
@@ -89,7 +89,7 @@ export const TALKS: Talk[] = [
     delivery: "In person or virtual",
     languages: "English, Spanish or Italian",
     sketch: {
-      src: "/images/book/new-motor-old-factory.png",
+      src: "/images/book/new-motor-old-factory.webp",
       alt: "A hand-drawn steam engine belted to an electric motor, with a small robot hanging from the same line of pulleys.",
     },
     idea: [
@@ -110,10 +110,10 @@ export const TALKS: Talk[] = [
     audience: "founders, operators, and investors",
     idea: [
       "I open the hood on ENYA Ventures and walk the room through how I got here: from automations that switch like railway tracks, to agents that decide, to one second brain that every agent reads and writes.",
-      "I've moved it between platforms without losing anything, because the asset is the brain, not the agents.",
-      "What works, what doesn't yet, and what it takes to set something like it up. No technical background needed.",
+      "I’ve moved it between platforms without losing anything, because the asset is the brain, not the agents.",
+      "What works, what doesn’t yet, and what it takes to set something like it up. No technical background needed.",
     ],
-    short: "I open the hood on the fund I'm building as its only human, and show what it takes to set something like it up.",
+    short: "I open the hood on the fund I’m building as its only human, and show what it takes to set something like it up.",
     length: "90 minutes, hands-on",
     delivery: "In person",
     languages: "English or Spanish",
@@ -125,7 +125,7 @@ export const TALKS: Talk[] = [
     takeaways: [
       "How to build a shared memory that every agent works from, so the knowledge becomes the asset rather than any single tool.",
       "Why to design agents by objective rather than by job title, and when one agent is better than many.",
-      "A realistic picture of the effort: this isn't plug-and-play, and the value shows up after months of feeding the system and correcting it.",
+      "A realistic picture of the effort: this isn’t plug-and-play, and the value shows up after months of feeding the system and correcting it.",
     ],
   },
   {
@@ -139,11 +139,11 @@ export const TALKS: Talk[] = [
     delivery: "In person or virtual",
     languages: "English or Spanish",
     sketch: {
-      src: "/images/book/fertile-ground-latam.png",
+      src: "/images/book/fertile-ground-latam.webp",
       alt: "A hand-drawn cracked floor with seedlings coming through, a city skyline on one side and a volcano on the other.",
     },
     idea: [
-      "AI‑native company-building rewards what constrained markets train founders to do: learn fast, spend little, and don't mistake motion for progress.",
+      "AI‑native company-building rewards what constrained markets train founders to do: learn fast, spend little, and don’t mistake motion for progress.",
       "This conversation is about why that makes Latin America fertile ground, and what kinds of companies it makes possible when building gets cheap.",
     ],
     takeaways: [
@@ -243,12 +243,12 @@ export const LESSONS = [
   {
     index: "02",
     title: "The old measures break.",
-    body: "Headcount, hours and output volume each miss something once agents do the work. I'm working out better ones in public, in the book.",
+    body: "Headcount, hours and output volume each miss something once agents do the work. I’m working out better ones in public, in the book.",
   },
   {
     index: "03",
     title: "In an AI-native company, agents take the execution and people keep the judgment.",
-    body: "That means deciding what should exist, what's good enough, and what the agents missed.",
+    body: "That means deciding what should exist, what’s good enough, and what the agents missed.",
   },
 ];
 
@@ -267,12 +267,12 @@ export const ESSAYS: Essay[] = [
   {
     href: ARTICLE_JUDGMENT_URL,
     title: "When building gets cheap, judgment is the company",
-    body: "AI made building cheap. The scarce resource is judgment about what's worth building, and a team aligned on it. Criteria, alignment, and taste are what an AI‑native founding team is for.",
+    body: "AI made building cheap. The scarce resource is judgment about what’s worth building, and a team aligned on it. Criteria, alignment, and taste are what an AI‑native founding team is for.",
     behind: "Behind the keynote",
   },
   {
     href: ARTICLE_AI_NATIVE_URL,
-    title: "What's an AI‑native startup?",
+    title: "What’s an AI‑native startup?",
     body: "What the phrase means once you get past the label: a company designed around learning speed and small-team leverage, not a product with AI bolted on. Where the durable advantages move when software gets cheap to build.",
     behind: "Behind the workshop",
   },

@@ -23,7 +23,7 @@ export function topicHeadings(markdown: string): { text: string; id: string; lev
     const match = /^(#{2,4})\s+(.+?)\s*$/.exec(line);
     if (!match) continue;
     const text = match[2].replace(/\\/g, "");
-    headings.push({ text, id: headingSlug(text, seen), level: match[1].length });
+    headings.push({ text: text.replace(/(?<=[A-Za-z])'(?=[A-Za-z])/g, "\u2019"), id: headingSlug(text, seen), level: match[1].length });
   }
   return headings;
 }

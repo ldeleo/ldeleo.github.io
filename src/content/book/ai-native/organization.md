@@ -7,35 +7,35 @@ lang: "en"
 description: "How a company looks when it is designed for people and agents together, and how to measure what their work is worth."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-16"
-dateModified: "2026-12-08"
+dateModified: "2026-12-09"
 version: "v1.0"
 keyPoints:
-  - "Most org charts I see were drawn for people, with AI added inside each box. I would design for people and agents together, at the same level, with a person who answers for each result, and build agents around a goal or a task rather than a job title."
-  - "If AI does more and more of the work inside a company, the obvious next question is how to measure what that work is worth, especially per person. I don't have a good answer yet, and from what I can find, nobody has a settled one."
+  - "Most org charts I see were drawn for people, with AI added inside each box. I would design for people and agents together, as one system, with a person who answers for each result, and build agents around a goal or a task rather than a job title."
+  - "If AI does more and more of the work inside a company, the obvious next question is how to measure what that work is worth, especially per person. I don’t have a good answer yet, and from what I can find, nobody has a settled one."
   - "Each obvious measure captures something real but fails in a way you can see: tokens spent, adoption, output volume, cost per task, quality, rate of improvement and revenue per employee."
-  - "The part that resists measurement is the human part. Once agents do more of the execution, a person's value moves toward deciding what should exist and catching what the agents miss, and good judgment mostly shows up as mistakes that never happened."
+  - "The part that resists measurement is the human part. Once agents do more of the execution, a person’s value moves toward deciding what should exist and catching what the agents miss, and good judgment mostly shows up as mistakes that never happened."
   - "I propose a rough first measure. It works at the level of a workflow rather than a person, and it sits next to two simple records of human judgment. It has real flaws, which I list."
-  - "Even a sensible formula may be too inaccurate or too expensive to apply, so I don't think there is one universal measure. The practical place to start is the functions where work is already measured, and I'd like readers to argue with all of it."
+  - "Even a sensible formula may be too inaccurate or too expensive to apply, so I don’t think there is one universal measure. The practical place to start is the functions where work is already measured, and I’d like readers to argue with all of it."
 changelog:
   - version: "v1.0"
-    date: "2026-12-08"
+    date: "2026-12-09"
     note: "First public edition. The design question in short, then how to measure what the work of people and agents is worth: where each common measure falls short, a first measure, and the questions I would ask."
 ---
 
 # Organization
 
-How a company looks when it is designed for people and agents together, and how to measure what their work is worth. In [Definition](/ai-native/definition/#my-working-definition) I set out what I mean by an AI-native company: one hybrid system where humans and agents operate at the same level, and humans own the judgment. Here I look at what that system looks like from the inside of the company.
+How a company looks when it is designed for people and agents together, and how to measure what their work is worth. In [Definition](/ai-native/definition/#my-working-definition) I set out what I mean by an AI-native company: one hybrid system with humans and agents at its core, where agents carry the execution and humans own the judgment. Here I look at what that system looks like from the inside of the company.
 
 Most of the org charts I see in startups were drawn for people. Each box is a role, each line says who reports to whom, and AI shows up as a tool inside the boxes. As agents take on a larger share of the execution, that drawing describes less and less of how the work actually moves.
 
-What I would try instead is to design people and agents as parts of the same system, at the same level. <mark class="book-mark">I don't mean that an agent has the same authority as a person.</mark> A person still decides, and a person still answers for the result. I mean that an agent is not a tool sitting in someone's drawer, and a person is not a leftover waiting to be automated away. Both do work in the company. Both can be wrong. The company has to be designed for that pair, not for people first and AI second.
+What I would try instead is to design people and agents as parts of the same system, with both at its core. An agent is not a tool sitting in someone's drawer, and a person is not a leftover waiting to be automated away. Both do work in the company. Both can be wrong. <mark class="book-mark">The company has to be designed for that pair, not for people first and AI second.</mark> Agents carry more and more of the execution; a person still decides, and a person still answers for the result.
 
 The way I first approached it, as I describe in [Technology](/ai-native/technology/#how-i-got-here), and the way I still see it done, is to leave the old recipe alone and drop a new ingredient into it. You take the org chart you already have and put an agent in each box: a CFO agent, a CMO agent, a support agent where the support team used to sit. That copies the old structure, including the parts that were already awkward. I would rather build an agent around a goal or a task, such as handling invoices and payments, than around a human job title. An agent built around one goal is simpler to build, measure and improve. A new ingredient usually changes the recipe. That is the design question.
 
 <figure class="book-illustration">
   <picture>
     <source srcset="/images/book/organization/org-or-task.webp" type="image/webp" />
-    <img src="/images/book/organization/org-or-task.png" width="1280" height="488" alt="Left, an agent in every box of the old chart. Right, one agent built around a goal: getting the invoices paid." loading="lazy" decoding="async" />
+    <img src="/images/book/organization/org-or-task.webp" width="1280" height="488" alt="Left, an agent in every box of the old chart. Right, one agent built around a goal: getting the invoices paid." loading="lazy" decoding="async" />
   </picture>
   <figcaption class="diagram-caption">Left, an agent in every box of the old chart. Right, one agent built around a goal: getting the invoices paid.</figcaption>
 </figure>

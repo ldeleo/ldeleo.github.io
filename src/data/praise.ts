@@ -1,7 +1,7 @@
 /**
  * Praise wall — the only place quotes live.
  *
- * Real quotes are the host's words, verbatim. Do not edit them.
+ * Real quotes are the host’s words, verbatim. Do not edit them.
  * A card with `pending: true` is not a quote yet. It renders with a
  * "Placeholder" label, a dashed frame, and the bracketed line.
  *
@@ -16,7 +16,7 @@ export type PraiseItem = {
   id: string;
   /** The quote, or a bracketed placeholder. */
   quote: string;
-  /** Person's name, once they approve being named. */
+  /** Person’s name, once they approve being named. */
   name?: string;
   /** Role, once known and approved. */
   role?: string;
@@ -37,13 +37,13 @@ export type PraiseItem = {
  * English lines are faithful translations of what each host sent in Spanish
  * (Lorenzo, Dec 2: translate faithfully; no "translated" label, no re-approval).
  * Originals are in Brain (events e-d6d2ad820054, e-5244e56f2a4b, e-1f0a5d598c54,
- * Eduardo's dossier, e-2d5b1c9953c4). One quote per organization.
+ * Eduardo’s dossier, e-2d5b1c9953c4). One quote per organization.
  */
 export const PRAISE: PraiseItem[] = [
   {
     id: "volcano",
     quote:
-      "Lorenzo opened the stage with energy and a clear idea: Latin America isn't just a market of challenges, it's fertile ground.",
+      "Lorenzo opened the stage with energy and a clear idea: Latin America isn’t just a market of challenges, it’s fertile ground.",
     name: "Janma Bardi",
     role: "Co-Chair & Founder",
     org: "Volcano Summit",
@@ -80,7 +80,7 @@ export const PRAISE: PraiseItem[] = [
   {
     id: "search-club-roberto",
     quote:
-      "Lorenzo is one of those minds that are always a step ahead, that know what's coming and help you stay in the game.",
+      "Lorenzo is one of those minds that are always a step ahead, that know what’s coming and help you stay in the game.",
     name: "Roberto López Castellanos",
     role: "CEO & Co-Founder",
     org: "Search Club",
@@ -89,7 +89,7 @@ export const PRAISE: PraiseItem[] = [
   {
     id: "andrea-arnau",
     quote:
-      "Lorenzo's approach to complex concepts is transformative, turning bewildering ideas into empowering knowledge for all audiences.",
+      "Lorenzo’s approach to complex concepts is transformative, turning bewildering ideas into empowering knowledge for all audiences.",
     name: "Andrea Arnau",
     role: "Shark Tank investor",
     pending: false,

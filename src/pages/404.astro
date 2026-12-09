@@ -1,0 +1,23 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { CTA_BOOK, CTA_BOOK_HREF, CTA_FULL, CTA_HREF } from "@/lib/constants";
+---
+
+<SiteLayout
+  title="Page not found · Lorenzo de Leo"
+  description="This page doesn’t exist, or it has moved."
+  path="/404/"
+>
+  <section class="ld-pagehead">
+    <div class="ld-wrap">
+      <p class="ld-label">Page not found</p>
+      <h1 class="ld-display ld-xl">This page isn’t here.</h1>
+      <p class="ld-lede">It doesn’t exist, or it has moved. These are the places most people are looking for.</p>
+      <div class="ld-actions">
+        <a class="ld-btn" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
+        <a class="ld-btn ld-btn--ghost" href="/speaking/">Speaking</a>
+        <a class="ld-btn ld-btn--ghost" href={CTA_HREF}>{CTA_FULL}</a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

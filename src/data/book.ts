@@ -6,7 +6,7 @@ import {
 export const BOOK_HREF = "/ai-native/";
 export const BOOK_TITLE = "The AI-Native Company";
 export const SPINE =
-  "AI-native isn't the moat. It's the fastest way to build one.";
+  "AI-native isn’t the moat. It’s the fastest way to build one.";
 
 export type BookLink = {
   title: string;
@@ -25,12 +25,12 @@ export type BookTopic = {
 export const BOOK_TOPICS: BookTopic[] = [
   {
     title: "Definition",
-    line: "The definition this book uses, three kinds of company, and seven questions about how a company is built. Other people's definitions are at the end, as a reference.",
+    line: "The definition this book uses, three kinds of company, and seven questions about how a company is built. Other people’s definitions are at the end, as a reference.",
     href: "/ai-native/definition/",
   },
   {
     title: "Technology",
-    line: "Almost anyone can download the same tools, but a company's context is not something you can download. This lens is about where a company's memory lives, who can read it and add to it, and a setup that works well without a second brain.",
+    line: "Almost anyone can download the same tools, but a company’s context is not something you can download. This lens is about where a company’s memory lives, who can read it and add to it, and a setup that works well without a second brain.",
     href: "/ai-native/technology/",
   },
   {

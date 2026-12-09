@@ -18,7 +18,9 @@ export default defineConfig({
     // page unstyled and shifts the whole viewport.
     inlineStylesheets: "always",
   },
-  integrations: previewBase ? [] : [sitemap()],
+  integrations: previewBase
+    ? []
+    : [sitemap({ filter: (page) => !/\/(book|writing)\/$/.test(page) })],
   markdown: {
     remarkPlugins: [remarkXref],
     rehypePlugins: [rehypeTableWrap, rehypeReading],

@@ -7,17 +7,17 @@ lang: "en"
 description: "How an AI-native company remembers and acts: where memory lives, who can read and write it, and how agents connect. It starts with my own setup, a second brain, and ends with a team that works well without one."
 author: "Lorenzo de Leo"
 datePublished: "2026-12-01"
-dateModified: "2026-12-08"
+dateModified: "2026-12-09"
 version: "v1.0"
 keyPoints:
   - "In my setup the agents are the part I can swap. One shared memory ends the broken telephone: I explain something once, and every agent, including one I connect next year, starts from it."
   - "A second brain is files plus a protocol, and the protocol matters as much as the files. It is what let a brand-new agent find mine and start using it while I was standing in line at a pharmacy."
   - "Start from the goal, not the tool. The goal sets the criteria, and the criteria shape the second brain. Not everything has to connect to it."
   - "None of this is plug and play. Expect to invest a lot of time and some money early, and keep track of it: the investment should fall over time while the value rises."
-  - "The container is not the point. I work alone, which makes my setup simpler than most. With more than one person, one agent that sits in the team's channels can be the easier path."
+  - "The container is not the point. I work alone, which makes my setup simpler than most. With more than one person, one agent that sits in the team’s channels can be the easier path."
 changelog:
   - version: "v1.0"
-    date: "2026-12-08"
+    date: "2026-12-09"
     note: "First public edition. My own setup, a second brain, and how the agents connect to it. A short set of ideas for trying one. A team that runs with one shared agent and no second brain."
 ---
 
@@ -74,7 +74,7 @@ The platform was another story. It broke all the time, and I was spending more h
 <figure class="book-illustration">
   <picture>
     <source srcset="/images/book/technology/folder-moved.webp" type="image/webp" />
-    <img src="/images/book/technology/folder-moved.png" width="1280" height="720" alt="A small robot carries a thick folder of papers from an old computer on the left desk to a newer computer on the right. A moka pot sits on the right desk. The papers stay stacked." loading="lazy" decoding="async" />
+    <img src="/images/book/technology/folder-moved.webp" width="1280" height="720" alt="A small robot carries a thick folder of papers from an old computer on the left desk to a newer computer on the right. A moka pot sits on the right desk. The papers stay stacked." loading="lazy" decoding="async" />
   </picture>
   <figcaption class="diagram-caption">The folder moved to the new desk. The papers inside it stayed intact.</figcaption>
 </figure>
@@ -288,7 +288,7 @@ On November 30 I asked a small startup team how they use AI to run the company d
 
 They told me why it looks like this. They first tried separate agents that each remembered their own conversations, and that broke when someone needed to know what all of them had been doing. A common memory that every agent reads and writes would have fixed it, but it cost more effort and computing than they wanted for day-to-day operations. So they put one agent in front and let it route the work. I recognized the problem. It was the one I ran into with my team of named agents, <mark class="book-mark">and my answer and theirs went in opposite directions.</mark>
 
-I asked myself whether this counts as AI-native, and by the definition in this book it does. People and agents work as one hybrid system, at the same level: the agent is treated as a member of the team, not as a tool on the side. The agent changes what people spend their day on, who sees which request and what a good outcome looks like, which are the same shifts a second brain produces. The container is not the point. Memory still matters, and the second of the seven questions in [Definition](/ai-native/definition/) still holds: where does the company's memory live, and who can read and write it? Their answer is that it lives in one agent and in the channels that agent sits in. Mine is that it lives in a repository many agents connect to. Both are answers.
+I asked myself whether this counts as AI-native, and by the definition in this book it does. People and agents work as one hybrid system, with both at its core: the agent is treated as a member of the team, not as a tool on the side. The agent changes what people spend their day on, who sees which request and what a good outcome looks like, which are the same shifts a second brain produces. The container is not the point. Memory still matters, and the second of the seven questions in [Definition](/ai-native/definition/) still holds: where does the company's memory live, and who can read and write it? Their answer is that it lives in one agent and in the channels that agent sits in. Mine is that it lives in a repository many agents connect to. Both are answers.
 
 ### Two setups with different jobs
 
