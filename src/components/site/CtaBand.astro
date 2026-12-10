@@ -1,0 +1,23 @@
+---
+import { CTA_FULL, CTA_HREF } from "@/lib/constants";
+
+type Props = {
+  title?: string;
+  line?: string;
+};
+
+const {
+  line = "Every room is different: founders or boards, technical or not, curious or already building. Tell me who’s coming and what you want them to leave with, and we’ll shape the session together.",
+} = Astro.props;
+---
+
+<section class="ld-cta">
+  <div class="ld-wrap">
+    <h2 class="ld-statement">Start with your audience.</h2>
+    <p>{line}</p>
+    <div class="ld-actions">
+      <a class="ld-btn ld-btn--ink ld-btn--lg" href={CTA_HREF}>{CTA_FULL}</a>
+      <small>Based in Miami. English, Spanish and Italian.</small>
+    </div>
+  </div>
+</section>
