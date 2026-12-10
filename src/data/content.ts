@@ -84,7 +84,7 @@ export const TALKS: Talk[] = [
     title: "The new motor in the old factory",
     subtitle: "What electricity can teach us about AI",
     audience: "leadership teams, family businesses, founders and investors",
-    short: "What I see most often is AI added to the org chart a company already has. This keynote is about the redesign.",
+    short: "What I see most often is AI added to the org chart a company already has. I made the same mistake first. This keynote is about the redesign.",
     length: "30 to 60 minutes",
     delivery: "In person or virtual",
     languages: "English, Spanish or Italian",
@@ -110,11 +110,11 @@ export const TALKS: Talk[] = [
     audience: "founders, operators, and investors",
     idea: [
       "I open the hood on ENYA Ventures and walk the room through how I got here: from automations that switch like railway tracks, to agents that decide, to one second brain that every agent reads and writes.",
-      "I’ve moved it between platforms without losing anything, because the asset is the brain, not the agents.",
+      "Along the way you realize the tools are commodities. The real asset is the brain, not the agents: your data, and the infrastructure you build around it.",
       "What works, what doesn’t yet, and what it takes to set something like it up. No technical background needed.",
     ],
     short: "I open the hood on the fund I’m building as its only human, and show what it takes to set something like it up.",
-    length: "90 minutes, hands-on",
+    length: "90 minutes",
     delivery: "In person",
     languages: "English or Spanish",
     sketch: {

@@ -25,12 +25,17 @@ export type BookTopic = {
 export const BOOK_TOPICS: BookTopic[] = [
   {
     title: "Definition",
-    line: "The definition this book uses, three kinds of company, and seven questions about how a company is built. Other people’s definitions are at the end, as a reference.",
+    line: "Three kinds of company, the definition this book uses, and seven questions about how a company is built.",
     href: "/ai-native/definition/",
   },
   {
+    title: "Organization",
+    line: "I built my first team of agents as an org chart, and it didn’t work. What I’d do instead, what a person’s job becomes, and how to measure what the work of people and agents is worth.",
+    href: "/ai-native/organization/",
+  },
+  {
     title: "Technology",
-    line: "Almost anyone can download the same tools, but a company’s context is not something you can download. This lens is about where a company’s memory lives, who can read it and add to it, and a setup that works well without a second brain.",
+    line: "Almost anyone can download the same tools. How a company connects them to its data and its agents, and organizes the whole, is not something you can download. This lens is about the memory at the center of that infrastructure, starting with mine: a second brain every agent reads and writes.",
     href: "/ai-native/technology/",
   },
   {
@@ -40,15 +45,6 @@ export const BOOK_TOPICS: BookTopic[] = [
       title: "When building gets cheap, judgment is the company",
       href: ARTICLE_JUDGMENT_URL,
     },
-  },
-  {
-    title: "Organization",
-    line: "How a company looks when it is designed for people and agents together, and how to measure what their work is worth.",
-    href: "/ai-native/organization/",
-  },
-  {
-    title: "Building",
-    line: "Starting a company this way from the first day, or rebuilding an existing one to get there later, and what each path asks of the people doing it.",
   },
   {
     title: "Investing",

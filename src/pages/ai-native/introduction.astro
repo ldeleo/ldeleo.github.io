@@ -80,8 +80,7 @@ const jsonLd = {
           </p>
           <p>
             To draw that system, I start from how an AI-native company is built: <mark class="book-mark">agents carry the execution and humans own the judgment.</mark> So the diagram below puts people in the middle, because they supply the criteria that
-            everything else is judged against. Around them, people and agents share one loop, each with a role of its
-            own and both working from the same context.
+            everything else is judged against.
           </p>
           <Fragment set:html={peopleDiagramHtml()} />
           <p>
@@ -91,19 +90,14 @@ const jsonLd = {
             starting point of the next round.
           </p>
           <p>
-            People and agents sit at the same distance from the center because neither is an accessory of the other.
-            They do different jobs inside the same system, and both read and write the same knowledge. People appear
-            twice, once as the criteria in the middle and once at the two points on the loop where a person decides or
-            reviews.
+            The outer band is the memory they share. <a href={publicUrl("/ai-native/definition/#my-working-definition")}>Definition</a> reads this picture part by part. The lenses after it each take one part and look at it closely:
+            <a href={publicUrl("/ai-native/organization/")}>Organization</a> takes the people, the agents and the loop between them, and
+            <a href={publicUrl("/ai-native/technology/")}>Technology</a> takes the memory.
           </p>
           <p>
-            The outer band is that shared knowledge, and the diagram does not prescribe what it looks like. It can be a
-            full second brain, as it is in my own setup, or the working memory of a single agent that a team talks to;
-            the <a href={publicUrl("/ai-native/technology/")}>Technology</a> lens compares the two. Each lens in this book takes one part of this picture and looks at
-            it closely, and the <a href={publicUrl("/ai-native/definition/#my-working-definition")}>Definition</a> lens explains the working definition behind it.
-          </p>
-          <p>
-            Why it is a living book, written in public, is explained at the end of this page.
+            If you’re starting from a company that already exists, the destination in this book is the same; the road
+            is different. Moving an existing company there is a transformation job, and it’s not one I’ve done. I built
+            ENYA this way from the first day, so what I can show is the destination, from the inside.
           </p>
           <h2 id="written-in-public">Written in public</h2>
           <p>
@@ -143,7 +137,7 @@ const jsonLd = {
             unlearning what did not.
           </p>
           <p>
-            There is a precedent I find encouraging. "<a href={publicUrl("/ai-native/definition/#a-lesson-from-cloud-native")}>cloud-native</a>" was used in many
+            There is a precedent I find encouraging. "<a href="https://github.com/cncf/toc/blob/main/DEFINITION.md" target="_blank" rel="noopener noreferrer">cloud-native<span class="new-tab"> (opens in a new tab)</span></a>" was used in many
             different ways until a community wrote a definition down and kept maintaining it in the open. This book is
             one person keeping a set of pages, not a foundation, but the practice is the same.
           </p>

@@ -4,47 +4,27 @@ book: "The AI-Native Company"
 topic: "Definition"
 slug: "ai-native/definition"
 lang: "en"
-description: "An AI-native company is built as one hybrid system with humans and agents at its core: agents carry the execution, and humans own the judgment. Seven questions for seeing that from the inside, and other people’s definitions as a reference."
+description: "Three kinds of company, and the third is AI-native: one hybrid system with humans and agents at its core, where agents carry the execution and humans own the judgment. Seven questions for seeing it from the inside."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-13"
-dateModified: "2026-12-09"
+dateModified: "2026-12-10"
 version: "v1.0"
 keyPoints:
-  - "An AI-native company is built as one hybrid system with humans and agents at its core: agents carry the execution, and humans own the judgment. AI sits in how the company itself is built, not only in what it sells."
-  - "Three kinds of company sit next to that sentence: people do the work, people use AI as a tool, or people and agents work as one system."
-  - "You can’t read it from a website. Question zero and seven questions about how a company is built can start the conversation. There is no score, because without KPIs a score would be a guess."
-  - "Other people use the phrase for a product, a market, a growth pattern, an operating model, a network or a start date. Each source answers a different question, and none of them is wrong."
+  - "There are three kinds of company: people do all the work, people use AI as a tool, or people and agents work as one system. Many of the startups I meet are the second kind."
+  - "An AI-native company is the third kind. It is built as one hybrid system with humans and agents at its core: agents carry the execution, and humans own the judgment."
+  - "It’s a degree, not a badge. Companies sit at different points along the way, and a company’s age doesn’t decide where it stands."
+  - "How a company is built doesn’t show from the outside, so you have to ask. The useful answer is the last time something actually happened, not the company’s policy."
 changelog:
   - version: "v1.0"
     date: "2026-12-09"
-    note: "First public edition. The working definition. Three kinds of company. Seven questions for looking at a company from the inside. Other people’s definitions, as a reference."
+    note: "First public edition. Three kinds of company. The working definition. Seven questions for looking at a company from the inside. Other people’s definitions, with the nine sources in an appendix."
 ---
 
 # What is an AI-native company?
 
 The phrase "AI-native" is everywhere in 2026. It shows up in pitch decks, in memos from public-company CEOs, in a request for startups, and in a telecom standard that has been using a cousin of the term for years. From where I sit, "AI startup" in 2026 is starting to feel like "internet company" did in 2005: a label that fits almost every company and says less every month. "AI-native" was supposed to be the sharper version. It has come to mean several useful things at once.
 
-A venture firm uses "AI-native" to name a market category, a research team to describe a growth pattern, a consultancy for an enterprise operating model, a telecom standard for a network, and a founder to say "we used AI from day one." Each of them is answering a different question, and none of them is wrong. The question underneath is what it actually means for a company to be AI-native, and how you can tell.
-
-## My working definition
-
-Here is the definition I use:
-
-> **An AI-native company is built as one hybrid system with humans and agents at its core: agents carry the execution, and humans own the judgment.**
-
-Put another way, AI sits at the level of infrastructure: it is part of how the company itself is built, not only part of the product or the service it sells.
-
-Each part of the sentence is doing a job. *One hybrid system* means people and agents are built into the same structure from the ground up, rather than AI being added to a structure designed for people. *Humans and agents at its core* means neither is an add-on: an agent is not a tool on the side of someone's work, and a person is not a leftover waiting to be automated away. Take either one out and the company stops working, the way a bank stops without its network. That is the design, not a weakness. *Agents carry the execution* means most of the doing runs through agents, working from the same context as the people around them. *Humans own the judgment* means people set the criteria for what is worth doing and what good looks like, make the calls that matter and answer for the result, and the company knows in advance where those calls sit.
-
-[[diagram:system|One hybrid system: people and agents share one loop. A person decides and a person reviews. Shared context is whatever they both read and write.]]
-
-A loop that closes fast, where what the company learns from a customer, a mistake or a result flows back into what it does next in days rather than quarters, is what a hybrid system makes possible. I treat that speed as a result to look for, in question three of the seven, rather than as part of the definition.
-
-The definition does not say what form the shared context takes. It can be a memory of files that every person and every agent reads and writes. That is how I work. A team can also hold its context in the working memory of one agent that everyone talks to, and the [Technology](/ai-native/technology/) lens compares the two.
-
-One caution comes with this definition: <mark class="book-mark">it isn't a yes-or-no label.</mark> Companies sit at different points along the way, and the direction a company is moving in matters as much as where it stands today.
-
-The definition pairs with a bet about competition, which I make in the [Introduction](/ai-native/introduction/#spine): AI-native isn't the moat, it's the fastest way to build one. A competitor can copy the design. What it can't copy is what the system has learned, its context and its criteria, and the design is what lets that build up.
+A venture firm uses "AI-native" to name a market category, a research team to describe a growth pattern, a consultancy for an enterprise operating model, a telecom standard for a network, and a founder to say "we used AI from day one." Each of them is answering a different question, and none of them is wrong. The question underneath is what it actually means for a company to be AI-native, and how you can tell. I'll build up to my answer from three kinds of company.
 
 ## Three kinds of company
 
@@ -56,17 +36,41 @@ The second is the AI-enabled company (some say AI-enhanced), where people use AI
 
 The third is the hybrid company, which is what this book calls AI-native. People and agents work as one system. Agents draw on the company's shared knowledge as the month closes, so the draft arrives with the numbers, the context and the open questions already in place. A person decides what the update should say and what it should leave out, agents send it, and a person reviews how it landed. What the company learned goes back into its shared knowledge, so next month starts from a better place. The person's job is no longer the old one done faster: it has become setting the criteria and making the calls.
 
+## My working definition
+
+Here is that third kind in one sentence, the definition I use:
+
+> **An AI-native company is built as one hybrid system with humans and agents at its core: agents carry the execution, and humans own the judgment.**
+
+Put another way, AI sits at the level of infrastructure: it is part of how the company itself is built, not only part of the product or the service it sells.
+
+Infrastructure is a big word, so here is what I mean by it. A company's infrastructure has three parts: its members, a memory they share, and the flows that move the work between them. Every company has all three. In a traditional company the members are people, the memory is a mix of shared folders and what people tell each other, and the flows follow the org chart. In an AI-native company, people and agents are both members, and they work from the same memory. The next two lenses take the parts one at a time: [Organization](/ai-native/organization/) looks at the members and the flows, and [Technology](/ai-native/technology/) at the memory.
+
+The picture is the one from the [Introduction](/ai-native/introduction/), and here I read it against the sentence.
+
+[[diagram:people]]
+
+Each part of the sentence is doing a job. *One hybrid system* means people and agents are built into the same structure from the ground up, rather than AI being added to a structure designed for people. In the picture it is the single loop they share. *Humans and agents at its core* means neither is an add-on: an agent is not a tool on the side of someone's work, and a person is not a leftover waiting to be automated away. Take either one out and the company stops working, the way a bank stops without its network. *Agents carry the execution* means most of the doing runs through agents, working from the same context as the people around them. *Humans own the judgment* means people set the criteria for what is worth doing and what good looks like, make the calls that matter and answer for the result, and the company knows in advance where those calls sit. That is why people are in the middle of the picture, and why a person stands at the two points of the loop where something is decided or reviewed.
+
+A loop that closes fast, where what the company learns from a customer, a mistake or a result flows back into what it does next in days rather than quarters, is what a hybrid system makes possible. I treat that speed as a result to look for rather than as part of the definition, and one of the [seven questions](#seven-questions-only-the-inside-of-a-company-can-answer) further down asks about it.
+
+The shared memory, which the picture labels shared context, can take more than one form. Mine is a set of files that every agent reads and writes. A team can also hold it in the working memory of one agent that everyone talks to, and the Technology lens compares the two.
+
+<mark class="book-mark">AI-native is a degree, not a badge.</mark> Companies sit at different points along the way, and the direction a company is moving in matters as much as where it stands today.
+
+The definition pairs with a bet about competition, which I make in the [Introduction](/ai-native/introduction/#spine): AI-native isn't the moat, it's the fastest way to build one. A competitor can copy the design. What it can't copy is what the system has learned, its context and its criteria, and the design is what lets that build up.
+
 ## Words that sit next to it
 
 It helps to separate "AI-native" from the phrases that sit next to it. They often get used as if they meant the same thing. They don't, and the differences become clear once you put each one in a plain sentence.
 
-**AI-enabled**, and its cousins AI-powered, AI-augmented and AI-enhanced, usually means a feature added to a product or a process that already existed and worked without AI. At some point, a model was added to it. It is the middle of the three kinds of company: people use AI as a tool, and the structure around them stays as it was. In the questions, that tends to show up as a function automated and an org chart left unchanged.
+**AI-enabled**, and its cousins AI-powered, AI-augmented and AI-enhanced, usually means a feature added to a product or a process that already existed and worked without AI. At some point, a model was added to it. It is the middle of the three kinds of company: people use AI as a tool, and the structure around them stays as it was. In practice, that tends to look like a function automated and an org chart left unchanged.
 
 **AI-first** is a commitment. A company, often one that already exists, decides that AI will sit at the center of the product and of its decisions. Duolingo's CEO put it cleanly in April 2025: *"Making minor tweaks to systems designed for humans won't get us there. In many cases, we'll need to start from scratch."* ([The Verge](https://www.theverge.com/news/657594/duolingo-ai-first-replace-contract-workers)) That is a statement about where the company is heading. Whether it has arrived is a different question.
 
 **Agentic** describes a capability. The system doesn't only answer; agents take actions. That capability matters, but it is not yet a description of the company. From what I see, an agent becomes part of how a company works when people and the agent work from the same context, and when there is a clear point where a person decides. An agent with neither is closer to a tool on the side.
 
-**"AI from day one"** describes a start date. Many new companies call themselves AI-native because they used AI from their first day. That's true, and it matters: they don't have to undo anything. But on its own it says when they started, not how they're built. A company can use AI from day one and still be organized like any company of its kind, with the same org chart, knowledge in the founders' heads, and AI in a few tools on the side. So I don't read the phrase as a claim to argue with. I read it as the start of a better question: *what did you build differently because AI was there from the start?*
+**"AI from day one"** describes a start date. Many new companies call themselves AI-native because they used AI from their first day. That's true, and it matters: they don't have to undo anything. But on its own it says when they started, not how they're built. A company can use AI from day one and still be organized like any company of its kind, with the same org chart, knowledge in the founders' heads, and AI in a few tools on the side. I read the phrase as the start of a better question: *what did you build differently because AI was there from the start?*
 
 | Phrase | What it points at | What it tells you | What it leaves open |
 | --- | --- | --- | --- |
@@ -77,6 +81,20 @@ It helps to separate "AI-native" from the phrases that sit next to it. They ofte
 | AI-native | How the company is built | Humans and agents at the core of one hybrid system: agents carry the execution, humans own the judgment | How far along it is: a degree, not a badge |
 
 The first four phrases each describe something real, but none of them says how the company is built. That is the gap the definition fills.
+
+## What others mean by it
+
+Each source that uses the phrase was written for a purpose: a founder's guide helps founders judge what they sell, a spending report tracks where money goes, and a telecom white paper describes networks. They are looking at different parts of the same thing, so this is a map of those meanings and not a ruling on which one is correct.
+
+I read nine sources closely. They fall into three groups, ordered from what an outsider can see to how a company works inside: what the company sells, how the company performs and how the company is built.
+
+| Group | Sources | What this view makes clear | Where it stops short |
+| --- | --- | --- | --- |
+| What the company sells | CRV, Y Combinator, Emergence | Whether the AI is the product; selling the work itself; revenue that looks like AI leverage and is really people doing the work | What a company sells can look AI-native while the company is built like any other |
+| How the company performs | a16z, Bessemer | Tools that help a person versus tools that do the job; how well the work is orchestrated | The same numbers can come from very differently built companies |
+| How the company is built | McKinsey, Anthropic, Ericsson, IBM | People and agents working together; the small team by design; degrees, not a switch; designed in, not bolted on | It is hard to see from outside, so it has to be asked about |
+
+All three views are useful, and I use each of them when I look at a company. My definition belongs to the third group. It is the one I want to take further, because it describes something the first two can't show on their own: whether the company itself is built differently. Each source, in its own words and with what I take from it, is in the [appendix](#appendix-the-nine-sources-one-by-one).
 
 ## Four companies at different points
 
@@ -109,39 +127,25 @@ Then:
 6. **What breaks first if volume goes 10x tomorrow?** I want a specific bottleneck, usually a point of judgment or trust. "We'd hire in every function" tells me the structure hasn't changed.
 7. **If your models switched off for a month, what would stop? And if you changed provider next week, what would you lose?** If only a feature stops, AI sits on top of the company. If changing provider would cost everything, the intelligence is borrowed.
 
-**Why there is no score.** I don't score these questions: when I talk with founders, I read the answers together, as a conversation. A score would also look more precise than it is. Nobody has applied these questions to enough companies to know what a one or a two means, so the number would be a subjective call presented as a measurement, closer to a horoscope than to a data-driven test. A scored version would need KPIs underneath it, and from what I see, very few companies measure a loop like the one in question three. That measurement problem is what I take up in [Organization](/ai-native/organization/#the-question-as-i-heard-it). If it gets solved, a scored version may become possible.
+**There is no score (yet).** I don't score these questions: when I talk with founders, I read the answers together, as a conversation. A score would also look more precise than it is. Nobody has applied these questions to enough companies to know what a one or a two means, so the number would be a subjective call presented as a measurement, closer to a horoscope than to a data-driven test. A scored version would need KPIs underneath it, and from what I see, very few companies measure a loop like the one in question three. That measurement problem is what I take up in [Organization](/ai-native/organization/#the-question-as-i-heard-it). If it gets solved, a scored version may become possible.
 
 [[cta:questions]]
 
-Two limits are worth stating. The questions don't tell you whether a company is a good business: a company can be early on this path and a great business, or far along it and a poor one, for reasons that have nothing to do with how it is built. And a company's age doesn't decide where it stands. Shopify, founded long before this wave, wrote question one into policy. Klarna found its answer to question four the hard way, when it had to bring people back into its support work. Many companies that call themselves AI-native only because they used AI from day one look to me closer to AI-enabled, and that isn't a criticism.
+Two limits are worth stating. The questions don't tell you whether a company is a good business: a company can be early on this path and a great business, or far along it and a poor one, for reasons that have nothing to do with how it is built. And a company's age doesn't decide where it stands. Shopify, founded long before this wave, wrote question one into policy. Klarna found its answer to question four the hard way, when it had to bring people back into its support work. Many companies that call themselves AI-native only because they used AI from day one look to me closer to AI-enabled.
 
 **One setup, seen from the inside.** I hold my own setup to the same questions, because it is the one I can see from the inside. In my setup the memory sits in one place every agent reads, I decide at fixed points, and the loop closes in days to weeks. How that setup is put together is in [Technology]. What travels is the method: a shared context, clear points where a person decides, and loops that close. An implementation built for one person will not map onto a clinic or a logistics company.
 
 [[cta:cases]]
 
-## Why I look at how a company is built
+## What stays when the label fades
 
-Defining AI-native by how a company is built is a bet: that the design of the company is where the difference gets made. Building has gotten cheaper before, and the last time is a useful way to test the bet.
+I expect the label to fade. What will be left is the design question: how do people and agents work as one hybrid system, and what does that system learn?
 
-Over roughly the past fifteen years, opening an online store went from a custom software project to something one person could set up in a weekend, thanks to hosted commerce platforms, online payments and off-the-shelf logistics. As I read that history, once the making got cheap, the advantage moved elsewhere: to taste, to distribution, and to everything that has to happen around the tool. A cheap store did not make anyone a good merchant.
+The Latin American companies I find most interesting will probably look different from the US examples on this page. The obvious objection is cost: in the region people are cheaper and models are priced in dollars, so the case for moving work to agents looks weaker on paper. Why I still expect Latin American founders to gain from it is the subject of Investing, a lens still to come. The questions don't change with the geography.
 
-The difference this time is how much of the company the change can reach. The last wave made one layer cheaper. You could open a store without a team of engineers, but you still hired people to choose the products, talk to customers and ship the orders. This wave can reach those jobs too, so building, selling, support and the loop that connects them can all change at the same time. Last time, cheaper building changed the store. This time it can reach the whole company around it.
+## Appendix: the nine sources, one by one
 
-| | Last time: the online store | This time: AI |
-| --- | --- | --- |
-| What got cheaper | One layer: building the store | Building, selling, support and the loop that connects them |
-| What still needed people | Choosing products, talking to customers, shipping orders | Some of each of these can now be shared with agents |
-| Where the advantage went | To taste, distribution and everything around the tool | I expect it to go to what the company's system has learned: its context and its criteria. The design is what lets that build up |
-
-If this wave made only one layer cheaper, the tools would be the interesting question. It reaches further, so the design of the company becomes the interesting question.
-
-There is also a practical reason to look there. How a company is built is the part that is hardest to see from outside. A product can be demoed and growth can be charted, but where a company's knowledge lives and who decides what are things you only find out by asking. That is why the questions ask for a conversation rather than a checklist you could run on a website.
-
-## What others mean by it, for reference
-
-I don't read the many uses of the phrase as a mess. Each source was written for a purpose: a founder's guide helps founders judge what they sell, a spending report tracks where money goes, and a telecom white paper describes networks. They are looking at different parts of the same thing, so this section is a map of those meanings rather than a ruling on which one is correct. I ask the same two questions of every source: what does describing AI-native this way make clearer, and what does it leave out?
-
-I read nine sources closely. They fall into three groups, ordered from what an outsider can see to how a company works inside: what the company sells, how the company performs and how the company is built. Each source appears in its own words first, and then I say what that way of looking is good for and where it stops short.
+These are the nine sources behind the map in "What others mean by it". Each appears in its own words first. Then I say what that way of looking makes clearer and what it leaves out.
 
 ### What the company sells
 
@@ -208,22 +212,6 @@ Ericsson is describing a network, not a company, so I wouldn't borrow its defini
 IBM defines AI-native as something *"designed from the ground up with AI as a core component, not bolted on later as a mere feature."* It notes that legacy enterprises can qualify if they *"comprehensively re-orient their business model around data and AI models,"* and it predicts that *"the term's usefulness [will] fade over time as AI's ubiquity advances."* ([IBM, February 2026](https://www.ibm.com/think/topics/ai-native))
 
 IBM's definition is about a system: AI as part of the design from the start rather than a layer added at the end, with a path for companies that were not born this way. Of all the sources here, its definition is the closest to mine, and the path for older companies matters to me, because some of the companies I find most interesting are rebuilding themselves. Where I would put it differently is the phrase "a core component." It makes AI a part inside the machine. I would rather describe the company as one system in which people and agents both do the work, and people own the judgment. I also agree with IBM's prediction about the word: its usefulness fades as AI becomes ubiquitous, and the question underneath stays.
-
-In short:
-
-| Group | Sources | What this view makes clear | Where it stops short |
-| --- | --- | --- | --- |
-| What the company sells | CRV, Y Combinator, Emergence | Whether the AI is the product; selling the work itself; Mirage PMF | What a company sells can look AI-native while the company is built like any other |
-| How the company performs | a16z, Bessemer | Tools that help a person versus tools that do the job; how well the work is orchestrated | The same numbers can come from very differently built companies |
-| How the company is built | McKinsey, Anthropic, Ericsson, IBM, and YC's "queryable" company | People and agents working together; the small team by design; degrees, not a switch; designed in, not bolted on | It is hard to see from outside, so it has to be asked about |
-
-All three views are useful, and I use each of them when I look at a company. The third is the one I want to take further, because it describes something the first two can't show on their own: whether the company itself is built differently.
-
-## What stays when the label fades
-
-I expect the label to fade. What will be left is the design question: how do people and agents work as one hybrid system, and what does that system learn?
-
-The Latin American companies I find most interesting will probably look different from the US examples on this page. The obvious objection is cost: in the region people are cheaper and models are priced in dollars, so the case for moving work to agents looks weaker on paper. Why I still expect Latin American founders to gain from it is the subject of Investing, a lens still to come. The questions don't change with the geography.
 
 ## Sources
 

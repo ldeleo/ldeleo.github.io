@@ -1,6 +1,6 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
-import { PAGE_DESCRIPTIONS, PAGE_TITLES, WEB3FORMS_ACCESS_KEY } from "@/lib/constants";
+import { PAGE_DESCRIPTIONS, PAGE_TITLES, SPEAKING_EMAIL, WEB3FORMS_ACCESS_KEY } from "@/lib/constants";
 ---
 
 <SiteLayout title={PAGE_TITLES.contact} description={PAGE_DESCRIPTIONS.contact} path="/contact/">
@@ -10,6 +10,9 @@ import { PAGE_DESCRIPTIONS, PAGE_TITLES, WEB3FORMS_ACCESS_KEY } from "@/lib/cons
       <h1 class="ld-display ld-xl contact-h1">Invite <br />Lorenzo <br />to&nbsp;speak.</h1>
       <p class="ld-lede ld-invite-note">
         Tell me the event, the date and who’s coming, and I’ll take it from there.
+      </p>
+      <p class="ld-email-alt">
+        Prefer email? <a href={`mailto:${SPEAKING_EMAIL}?subject=${encodeURIComponent("Speaking inquiry")}`}>{SPEAKING_EMAIL}</a>
       </p>
     </div>
   </section>
@@ -73,7 +76,7 @@ import { PAGE_DESCRIPTIONS, PAGE_TITLES, WEB3FORMS_ACCESS_KEY } from "@/lib/cons
               <select name="format">
                 <option value="">Not sure yet</option>
                 <option>Keynote</option>
-                <option>Hands-on workshop</option>
+                <option>Workshop</option>
                 <option>Fireside or panel</option>
                 <option>In-company workshop</option>
               </select>
@@ -119,6 +122,16 @@ import { PAGE_DESCRIPTIONS, PAGE_TITLES, WEB3FORMS_ACCESS_KEY } from "@/lib/cons
       display: none;
     }
   }
+  .ld-email-alt {
+    margin-top: 1rem;
+  }
+  .ld-pagehead .ld-email-alt a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--ld-coral);
+    text-underline-offset: 0.2em;
+  }
   .ld-status.is-error {
     color: var(--ld-coral-text);
   }
@@ -139,7 +152,7 @@ import { PAGE_DESCRIPTIONS, PAGE_TITLES, WEB3FORMS_ACCESS_KEY } from "@/lib/cons
 <script>
   const form = document.getElementById("booking-form") as HTMLFormElement | null;
   const status = document.getElementById("booking-status");
-  const fallback = "Something went wrong. Please try the form again.";
+  const fallback = "Something went wrong. Please try again, or email speaking@lorenzodeleo.com.";
 
   function show(message: string, ok: boolean) {
     if (!status) return;

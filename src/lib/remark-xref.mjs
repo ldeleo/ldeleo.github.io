@@ -2,10 +2,10 @@
  * Turns `[→ Topic: Section title]` into a non-clickable chip.
  * Later topics can become links by reading data-topic and data-section.
  */
-import { diagramHtml } from "./diagrams.mjs";
+import { diagramHtml, peopleDiagramHtml } from "./diagrams.mjs";
 
 const XREF = /\[→\s*([^:\]]+?):\s*([^\]]+?)\]/g;
-const TOPIC_REF = /\[(Definition|Technology|Organization|Building|Investing)\](?!\()/g;
+const TOPIC_REF = /\[(Definition|Technology|Organization|Judgment|Investing)\](?!\()/g;
 const TOPIC_HREF = {
   Definition: "/ai-native/definition/",
   Technology: "/ai-native/technology/",
@@ -347,8 +347,8 @@ function replaceEmbeds(node, file) {
       const text = nodeText(child).trim();
       const cta = text.match(/^\[\[cta:(hear|cases|questions|setup|agents|starter|teamagent|measure)\]\]$/);
       if (cta) return [ctaBox(cta[1], file)];
-      const diagram = text.match(/^\[\[diagram:(system|timeline)(?:\|([\s\S]+))?\]\]$/);
-      if (diagram) return [{ type: "raw", value: diagramHtml(diagram[1], diagram[2]) }];
+      const diagram = text.match(/^\[\[diagram:(system|timeline|people)(?:\|([\s\S]+))?\]\]$/);
+      if (diagram) return [{ type: "raw", value: diagram[1] === "people" ? peopleDiagramHtml() : diagramHtml(diagram[1], diagram[2]) }];
       const more = text.match(/^\[\[more:([^|\]]+)\|(.+)\]\]$/);
       if (more) return [moreNote(more[1].trim(), more[2].trim())];
     }

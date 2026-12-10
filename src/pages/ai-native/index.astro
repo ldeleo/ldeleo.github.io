@@ -32,17 +32,21 @@ const jsonLd = {
   <section class="book-cover">
     <div class="ld-wrap book-cover__grid">
       <div>
-        <p class="book-cover__kicker">First public edition · v1.0</p>
+        <p class="book-cover__kicker">Version 1.0</p>
         <h1 class="ld-display ld-xl">{BOOK_TITLE}</h1>
         <p class="book-cover__byline">By Lorenzo de Leo</p>
-        <p class="book-cover__sub">One hybrid system. People and agents. Humans own the judgment.</p>
+        <p class="book-cover__sub">One hybrid system with humans and agents at its core: agents carry the execution, and humans own the judgment.</p>
         <p class="book-cover__dek">
-          This is a living book about a kind of company that has only recently become possible. AI-native, here, means
-          people and agents with different jobs, working as one system.
+          This is a living book about a kind of company that has only recently become possible.
         </p>
         <p class="book-cover__dek">
-          The ground is still moving, so the book is written while the car is already on the road. Three lenses are
-          open and three are coming, and each update goes out by email.
+          I write it from inside one: ENYA Ventures, the fund I’m building as its only human, with a team of agents.
+          It’s what I’ve learned so far, put so you can use it in your own company: what AI-native means, how the
+          organization changes, and the setup that runs mine.
+        </p>
+        <p class="book-cover__dek">
+          Don’t expect an encyclopedia. The ground is still moving, so I keep adding to it and fixing it as I go. Each
+          update goes out by email.
         </p>
         <div class="ld-actions">
           <a class="ld-btn" href="/ai-native/introduction/">Start with the Introduction</a>
@@ -69,8 +73,8 @@ const jsonLd = {
           <span>Living book · written in public</span>
         </p>
         <div class="topic-prose">
-          <h2 id="the-six-topics">Six lenses</h2>
-          <!-- v1.0 edition: Definition, Technology, and Organization are published. Judgment, Building, and Investing stay on this list as planned chapters. -->
+          <h2 id="the-lenses">Five lenses</h2>
+          <!-- v1.0 edition: Definition, Organization, and Technology are published. Judgment and Investing stay on this list as planned chapters. Building was dropped on Dec 10, 2026: the from-zero path lives in Technology and Organization, and the Introduction says plainly that moving an existing company is a job Lorenzo has not done. -->
           <ol class="book-topics">
             {
               BOOK_TOPICS.map((topic, index) => (
@@ -189,7 +193,7 @@ const jsonLd = {
     font-weight: 650;
     letter-spacing: -0.02em;
     line-height: 1.25;
-    max-width: 28ch;
+    max-width: 34ch;
   }
   .book-cover__dek {
     margin: 1rem 0 0;

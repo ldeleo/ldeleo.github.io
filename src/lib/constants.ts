@@ -18,12 +18,12 @@ export const FUND_LINE =
 export const IDENTITY =
   `Managing Director of ENYA Ventures, ${FUND_LINE}. He is building it as its only human, with a team of agents.`;
 export const IDENTITY_FIRST =
-  "I’m Lorenzo de Leo. I’m building ENYA Ventures, a pre-seed fund for AI-native founders in Spanish-speaking Latin America, as its only human with a team of agents. I speak and write about what that changes.";
+  "I’m Lorenzo de Leo. I’m building ENYA Ventures, a VC fund for AI-native founders, as its only human with a team of agents. I speak and write about what that changes.";
 export const FOOTER_ROLE = "Managing Director of ENYA Ventures";
 
 /**
  * speaking@lorenzodeleo.com forwards through ImprovMX to brutalpip@gmail.com.
- * Do not show the address on the site until an outside test arrives.
+ * Lorenzo confirmed it works (Dec 10), so the site shows it next to the form.
  * The form does not depend on it: Web3Forms delivers to brutalpip@gmail.com.
  */
 export const SPEAKING_EMAIL = "speaking@lorenzodeleo.com";
@@ -74,9 +74,9 @@ export const PAGE_TITLES = {
 } as const;
 
 export const PAGE_DESCRIPTIONS = {
-  home: "People and agents. Different jobs, one system. Keynotes, workshops and firesides by Lorenzo de Leo, Managing Director of ENYA Ventures and author of The AI-Native Company.",
+  home: "You can’t just add AI. Keynotes, workshops and firesides by Lorenzo de Leo, Managing Director of ENYA Ventures and author of The AI-Native Company.",
   speaking:
-    "A keynote for leadership teams, a hands-on workshop for founders and operators, and a fireside on Latin America. In person or virtual, in English, Spanish or Italian. Based in Miami.",
+    "A keynote for leadership teams, a workshop for founders and operators, and a fireside on Latin America. In person or virtual, in English, Spanish or Italian. Based in Miami.",
   writing:
     "The AI-Native Company, a living book written in public. AI-native means one hybrid system with humans and agents at its core, where agents carry the execution and humans own the judgment. My bet is that the advantage goes to whoever builds it first.",
   about:

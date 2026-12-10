@@ -7,13 +7,13 @@ import { SELECTED_STAGES, TALKS } from "@/data/content";
 import { praiseById } from "@/data/praise";
 import { eventsJsonLd } from "@/lib/structured-data";
 import { publicUrl } from "@/lib/public-url";
-import { CTA_FULL, CTA_HREF, PAGE_DESCRIPTIONS, PAGE_TITLES } from "@/lib/constants";
+import { CTA_FULL, CTA_HREF, PAGE_DESCRIPTIONS, PAGE_TITLES, SPEAKING_EMAIL } from "@/lib/constants";
 
 const hostQuotes = [
-  "volcano",
-  "davivienda",
   "btg-pactual",
   "eduardo-hernandez",
+  "davivienda",
+  "volcano",
   "search-club-roberto",
   "andrea-arnau",
 ].map(praiseById);
@@ -114,7 +114,7 @@ const hostQuotes = [
           <div><dt>Based in</dt><dd>Miami</dd></div>
           <div><dt>Travels to</dt><dd>Latin America, the US and Europe</dd></div>
           <div><dt>Languages</dt><dd>English, Spanish and Italian</dd></div>
-          <div><dt>Formats</dt><dd>Keynote, hands-on workshop, fireside or panel</dd></div>
+          <div><dt>Formats</dt><dd>Keynote, workshop, fireside or panel</dd></div>
           <div><dt>Delivery</dt><dd>In person. The keynote and the fireside also work virtually.</dd></div>
           <div><dt>Speaker kit</dt><dd>Bios, headshots and session descriptions, on request.</dd></div>
         </dl>
@@ -124,6 +124,7 @@ const hostQuotes = [
         <div class="ld-actions">
           <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
         </div>
+        <p class="ld-org__email">Or write to <a class="lv-inline" href={`mailto:${SPEAKING_EMAIL}?subject=${encodeURIComponent("Speaking inquiry")}`}>{SPEAKING_EMAIL}</a></p>
       </div>
     </div>
   </section>
@@ -258,6 +259,10 @@ const hostQuotes = [
     font-family: var(--ld-font);
     font-size: 20px;
     line-height: 1.5;
+  }
+  .ld-org__ask .ld-org__email {
+    margin-top: 16px;
+    font-size: 17px;
   }
   @media (max-width: 960px) {
     .ld-org {

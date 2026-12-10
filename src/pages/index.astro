@@ -16,8 +16,8 @@ import {
   PAGE_TITLES,
 } from "@/lib/constants";
 
-const featured = praiseById("volcano");
-const more = ["davivienda", "btg-pactual", "eduardo-hernandez"].map(praiseById);
+const featured = praiseById("btg-pactual");
+const more = ["eduardo-hernandez", "davivienda", "volcano"].map(praiseById);
 const stageTall = [480, 720, 1200]
   .map((w) => `${publicUrl(`/images/room/lv-stage-tall-${w}.jpg`)} ${w}w`)
   .join(", ");
@@ -50,9 +50,8 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
       <div class="ld-hero__copy">
         <p class="ld-kicker">AI-native, as I live it</p>
         <h1 id="h1" class="ld-statement ld-xl ld-hero__title">
-          <span class="ld-nowrap">People and agents.</span><br />
-          <span class="ld-nowrap">Different jobs,</span><br />
-          <span class="ld-nowrap">one system.</span>
+          <span class="ld-nowrap">You can’t</span>
+          <span class="ld-nowrap">just add AI.</span>
         </h1>
         <p class="ld-lede">{IDENTITY_FIRST}</p>
         <div class="ld-actions">
@@ -77,17 +76,17 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
       <div class="ld-split">
         <div>
           <p class="ld-label">What I learned</p>
-          <h2 class="ld-statement">I rebuilt my org chart with agents. It didn’t work.</h2>
+          <h2 class="ld-statement">I built my organization with agents. It didn’t work.</h2>
         </div>
         <div class="ld-story">
-          <p>I tried to rebuild the organization I already had. I put an agent where each person would have been. It didn’t work. I was using a new tool to copy an old model.</p>
-          <p>When I gave every agent one shared memory instead of a desk of its own, I started over. What I learned is what I talk about now. You cannot just add AI. <em class="ld-em">You redesign the whole organization around a new ingredient.</em></p>
-          <p>An AI-native company, as I use the words, is built as one hybrid system with humans and agents at its core: agents carry the execution, and humans own the judgment.</p>
-          <p>That changes the work. People move from execution toward judgment: what is worth doing, what good looks like, and who answers for the result. Roles, workloads, skill sets and pace all change.</p>
+          <p>I put an agent where each person would have been. I was using a new tool to copy an old model.</p>
+          <p>When I gave every agent one shared memory instead of a desk of its own, something changed. What I learned is what I talk about now: <em class="ld-em">you redesign the whole organization around a new ingredient.</em></p>
+          <p>An AI-native company, as I use the words, is built as one hybrid system with humans and agents at its core: agents carry the execution, and humans own the judgment. They have different roles, but both are part of the same infrastructure: take either one out and the company stops working.</p>
+          <p>That changes the work. Roles, workloads, skill sets and pace all change.</p>
           <ul class="ld-points">
-            <li>Redesign the workflows so people and agents share one context.</li>
-            <li>Design agents around a goal or a task, not a job title.</li>
-            <li>Rethink how the work is measured. Easy counts, tokens or volume, break once they become the target. I look at a workflow, and the judgment in it, not a person.</li>
+            <li>AI isn’t a tool, or an upgrade to the old model. A new ingredient needs a new recipe.</li>
+            <li>Agents don’t replace humans. They amplify them, as long as each gets the right space and the right role.</li>
+            <li>There’s no formula or template. Every company has to build its own. I share what I learned building mine.</li>
           </ul>
         </div>
       </div>
@@ -98,8 +97,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
     <div class="ld-wrap">
       <p class="ld-label">Speaking</p>
       <div class="ld-sessions-lead ld-sessions-lead--home">
-        <p>AI-native is a vast subject: the infrastructure, the technology and the organization built around them, from the most technical side to the most human one. It can be intimidating, hard to navigate and especially hard to implement.</p>
-        <p>I take it apart and explain it so people can put it to use. People new to it leave with a clear picture. People who already know a lot leave with something new to try. And the big questions, like how to live and work in the AI era, become concrete.</p>
+        <p>AI-native can feel too big to take in. I take it apart so people can put it to use, whether it’s new to them or they already know a lot.</p>
       </div>
       <div class="ld-cards">
         {

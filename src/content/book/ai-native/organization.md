@@ -4,33 +4,50 @@ book: "The AI-Native Company"
 topic: "Organization"
 slug: "ai-native/organization"
 lang: "en"
-description: "How a company looks when it is designed for people and agents together, and how to measure what their work is worth."
+description: "How a company is organized when it is built for people and agents together: start from the work, not the org chart. Then how to measure what that work is worth."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-16"
-dateModified: "2026-12-09"
+dateModified: "2026-12-10"
 version: "v1.0"
 keyPoints:
-  - "Most org charts I see were drawn for people, with AI added inside each box. I would design for people and agents together, as one system, with a person who answers for each result, and build agents around a goal or a task rather than a job title."
-  - "If AI does more and more of the work inside a company, the obvious next question is how to measure what that work is worth, especially per person. I don’t have a good answer yet, and from what I can find, nobody has a settled one."
-  - "Each obvious measure captures something real but fails in a way you can see: tokens spent, adoption, output volume, cost per task, quality, rate of improvement and revenue per employee."
-  - "The part that resists measurement is the human part. Once agents do more of the execution, a person’s value moves toward deciding what should exist and catching what the agents miss, and good judgment mostly shows up as mistakes that never happened."
-  - "I propose a rough first measure. It works at the level of a workflow rather than a person, and it sits next to two simple records of human judgment. It has real flaws, which I list."
-  - "Even a sensible formula may be too inaccurate or too expensive to apply, so I don’t think there is one universal measure. The practical place to start is the functions where work is already measured, and I’d like readers to argue with all of it."
+  - "My first setup was an agent in every box of an org chart. It copied the old model, broken telephone included. I’d start from the goals and the work, then decide who does each piece."
+  - "A person’s job moves from doing the work to setting the criteria, making the calls and reviewing. One named person answers for each result."
+  - "The design of the company stops being a project and becomes a job. The founders own it first."
+  - "Nobody has a settled way to measure what the work of people and agents is worth. The measures that hold up best describe a workflow, not a person."
+  - "Workflows are measured on speed. The company is measured on acceleration: whether it keeps getting faster."
 changelog:
   - version: "v1.0"
-    date: "2026-12-09"
-    note: "First public edition. The design question in short, then how to measure what the work of people and agents is worth: where each common measure falls short, a first measure, and the questions I would ask."
+    date: "2026-12-10"
+    note: "First public edition. How I’d design a company of people and agents: the work before the chart, what a person’s job becomes, and a job that didn’t exist. Then how to measure what the work is worth: where each common measure falls short, a first measure, and speed and acceleration."
 ---
 
 # Organization
 
-How a company looks when it is designed for people and agents together, and how to measure what their work is worth. In [Definition](/ai-native/definition/#my-working-definition) I set out what I mean by an AI-native company: one hybrid system with humans and agents at its core, where agents carry the execution and humans own the judgment. Here I look at what that system looks like from the inside of the company.
+In [Definition](/ai-native/definition/#my-working-definition) I set out what I mean by an AI-native company: one hybrid system with humans and agents at its core, where agents carry the execution and humans own the judgment. This lens is about how that company is organized. It has two parts. The first is the design: who does what, and where a person decides. The second is how to measure what the work is worth.
 
-Most of the org charts I see in startups were drawn for people. Each box is a role, each line says who reports to whom, and AI shows up as a tool inside the boxes. As agents take on a larger share of the execution, that drawing describes less and less of how the work actually moves.
+## I copied the org chart
 
-What I would try instead is to design people and agents as parts of the same system, with both at its core. An agent is not a tool sitting in someone's drawer, and a person is not a leftover waiting to be automated away. Both do work in the company. Both can be wrong. <mark class="book-mark">The company has to be designed for that pair, not for people first and AI second.</mark> Agents carry more and more of the execution; a person still decides, and a person still answers for the result.
+When I started building ENYA, I did what came naturally to someone who had run a company: I built a team. It was a team of agents. There was a marketing agent, a finance agent, a legal one, a researcher and a developer, each with a name and a job title. I had put an agent where each person would have been.
 
-The way I first approached it, as I describe in [Technology](/ai-native/technology/#how-i-got-here), and the way I still see it done, is to leave the old recipe alone and drop a new ingredient into it. You take the org chart you already have and put an agent in each box: a CFO agent, a CMO agent, a support agent where the support team used to sit. That copies the old structure, including the parts that were already awkward. I would rather build an agent around a goal or a task, such as handling invoices and payments, than around a human job title. An agent built around one goal is simpler to build, measure and improve. A new ingredient usually changes the recipe. That is the design question.
+It didn't work. Each agent knew only its own corner, so they had to pass work to each other, and I let them. That copied the org chart, marketing sending its budget to finance and finance clearing it with compliance, and it copied the broken telephone too. Information arrived late, summarized and sometimes wrong, exactly as it does between human departments.
+
+<figure class="book-illustration">
+  <picture>
+    <source srcset="/images/book/technology/broken-telephone.webp" type="image/webp" />
+    <img src="/images/book/technology/broken-telephone.jpg" width="1280" height="720" alt="Four small robots in a row hold tin-can telephones to their ears, joined by strings, below an org chart of empty boxes. Above them, a drawing is passed along: a house, then a barn, then a barn turning into a horse, then a horse. The last robot is smiling." loading="lazy" decoding="async" />
+  </picture>
+  <figcaption class="diagram-caption">Agents passing messages along the org chart did what people do. Each hand-off lost or bent a little of the message, until what arrived at the end was broken.</figcaption>
+</figure>
+
+I was using a new tool to copy an old model. An org chart is drawn for people. Each box is a role, because one person can't be the marketing expert and the finance expert at once, and each line says who reports to whom. An agent can be both. The reason for the boxes was gone, and I had kept the boxes.
+
+It is still the way I see it done most often. A company takes the org chart it already has and puts an agent in each box: a CFO agent, a CMO agent, a support agent where the support team used to sit. That keeps the old structure, including the parts that were already awkward. <mark class="book-mark">A new ingredient usually changes the recipe.</mark>
+
+## Start from the work, not the chart
+
+The first list I would make isn't a list of roles. It is a list of goals, and of the work each goal needs. Getting the invoices paid is a goal. So is knowing whom to meet in a city I'm visiting. For each piece of that work the question is who does it, an agent, a person or both, and where a person decides. The org chart, if the company still wants one, is drawn from that list.
+
+It also changes how I'd build an agent: around one goal or one task, such as handling invoices and payments, and not around a human job title. An agent built around one goal is simpler to build, measure and improve.
 
 <figure class="book-illustration">
   <picture>
@@ -40,9 +57,76 @@ The way I first approached it, as I describe in [Technology](/ai-native/technolo
   <figcaption class="diagram-caption">Left, an agent in every box of the old chart. Right, one agent built around a goal: getting the invoices paid.</figcaption>
 </figure>
 
-How roles, size, hiring and rhythm change in a company built this way is the next part of this lens, and it arrives in a later update. The shift underneath them, from doing the work to setting criteria and supervising it, is a question of judgment, and it gets a lens of its own.
+Here is part of that list for my own work.
 
-What's here now is the question that comes right after the design, and the one I have not been able to settle: if agents do more and more of the work, how do you measure what that work is worth, especially per person? This part ends with [questions about the measurement](#what-id-ask-a-founder).
+| Goal | What agents do | Where I decide |
+| --- | --- | --- |
+| Publish what I think | Capture my calls, email and conversations, look through them every day for something worth publishing, and draft it | I approve, cut or rewrite every piece |
+| Reply to the people who write to me | Draft the reply in my name | Nothing goes out until I've approved that specific reply |
+| Know the people and companies I deal with | One agent keeps a file on each person, organization and project, and a second agent checks its work every day | I correct what is wrong |
+| Meet the right people when I travel | Go through those files and propose whom to see | I choose |
+
+A fourth column, who answers for the result, would say the same thing in every row: I do, because I'm the only human in this company. In a company with more people, that is the column I'd fill in first.
+
+## What a person's job becomes
+
+The clearest example I have is the first row, my own writing. I don't sit down to write posts. My agents capture my calls, my email and my conversations with them, which is where I think out loud about what I've read and what I've seen. Every day, one of them goes through that material looking for anything worth publishing, and brings it to me as a draft. This book started that way.
+
+So most of a writer's work, finding the idea, shaping it and drafting it, happens without me. I sit at the two ends of the loop. At the start, the thinking is mine, and drafts in my name say only what I've said or done. At the end, I decide: I approve, cut or rewrite. I still rewrite a good share of what my agents draft, and every rewrite shows the system what good looks like to me, so it learns my criteria from it. I'd keep that last step even if the drafts were perfect. I get to do my job, and what's publishable arrives almost as a present.
+
+The loop publishes my thinking, not other people's business. A founder's numbers and plans stay in the fund's records, and before any real story goes out, the question is who publishing it exposes.
+
+It is also my own answer to the first of the [seven questions](/ai-native/definition/#seven-questions-only-the-inside-of-a-company-can-answer) in Definition: a kind of work people usually hire for or outsource, carried by a system, with a person standing behind what it produces.
+
+The loop is a few weeks old, and I'm not optimizing for likes or followers. What it produces so far is volume, and the second part of this lens shows how little volume proves. Whether it creates value is something I'll only know later, and I'll report it here.
+
+That is the shift I expect in most jobs in a company built this way. <mark class="book-mark">A person's job moves from doing the work to setting the criteria, making the calls, reviewing, and catching what the system misses.</mark> And a person answers for the result.
+
+## One person answers for each result
+
+Every result needs a name, decided before the work starts and not after something goes wrong. In my setup the rule is simple, because I'm the only human: nothing goes out in my name until I've approved that specific piece. With a team, the same rule has to be written for each workflow: who decides, who reviews, and who answers when the system is confidently wrong.
+
+## A job that didn't exist
+
+When people ask me for one concrete example of what changes in a company built this way, I don't point to a faster version of an old job. I point to a job that didn't exist.
+
+For a long time, the way a company was organized was close to standard: the same roles, the same responsibilities, the same hierarchy, much as everyone worked in the same spreadsheet and the same slides. When the design needed changing, you brought in consultants for a while and went back to work. Neither holds anymore. There is no standard model yet for a company of people and agents, and I'm not sure there will ever be one. With AI, a company can build its own tools and even its own software, almost for free and fitted to exactly how it works. I may be pushing that to an extreme, and it won't be true for every company, but I expect it to be true for AI-native ones. Building gets cheap; owning what you built doesn't. And all of it moves faster than any consulting engagement.
+
+So the design of the company stops being a project and becomes a job. Erez Naveh described one version of this on stage with me at Volcano Summit: when his organization at Meta ran a shared memory for the whole team, a named person had to review what went into it and guard it. Nobody had that job before.
+
+The role I'd add is broader. Its job is the design of how the company works: what it is trying to achieve, the workflows that get it there, who does each piece, a person or an agent, and with which tools. It mixes IT, AI research, coaching and organizational design, but it starts from the goals, not from the technology. The risk with a technical profile is building things because the technology is cool. The specialist parts can be outsourced or given to agents. What the person can't do without is an understanding of where the business is going, and enough of both sides, the people and the machines, to know which experiments are worth running. The founders still decide where the company is going. This person has to understand it well enough to design how the company gets there.
+
+I didn't set out to write one, but this book is in a way the manual for that role. And since the role starts with the founders, it's a manual for them first.
+
+I see the role growing in three steps.
+
+**The founders own it.** I wouldn't hire for it, or hand it to a consultant, at the start. The design of the company is too critical and too close to how the founders think. They should learn enough to do it themselves.
+
+**Agents help, and the founder decides.** This is the step I'm at. I was already doing this job, and it's a big part of why I'm writing this book. Last week I gave it an agent: a coach whose goal is to make me more effective. I named it Kurt Coach-ain. I like rock-and-roll names for my agents, and two of the others are Jimmy Landrix and Dad Grohl. In a company of people and agents, coaching me can't stop at me. It looks at the organization around me and at its structure, suggests changes, and keeps searching for ideas and tools that might fit how I work. The agent doesn't hold the role. I do, and the judgment stays mine. Giving it an agent made the role official: something I see and talk to every day, not an idea I get back to when I have time. It's a few days old, so I'll report on it as it runs.
+
+**A senior person owns it.** When the company grows, with more people, more systems and more agents, the role outgrows the founders' week. Then it becomes a job for a person, with or without agents of their own, who owns its judgment. It should be a senior person who reports to the founders, not a consultant or a support role. This person decides how AI-native the company stays as it scales, and that becomes its engine to grow faster than others.
+
+It is a different job from a COO's. A COO runs the company as it's designed. This person keeps redesigning it.
+
+How the role fits with everyone else is the part I can't write down yet, because I don't think it has been done. Everyone should still own their own workflows, and a person whose job is to keep redesigning them could become a bottleneck, or take that ownership away. If everything about the role could be written down, it would be an execution job. It's a judgment job, and it keeps changing because the company does. The tension is the reason the role exists: it is there to deal with it on purpose, before it turns into a problem.
+
+How to measure this role is at the end of this lens, after the measures it depends on.
+
+## From one person to a team
+
+Going from a team of one, which is me, to a team of several is its own design question, and there is no manual for it yet.
+
+On November 30 I talked with a small startup team that made the opposite choice to mine. Instead of giving each person their own agents, they put one agent in the middle, like an employee, and everyone talks to it. They built nothing custom to run the company: their engineering went into the product. The agent reads what comes in, summarizes it and sorts it into code, product and commercial before anyone looks at it. It is an organizational choice as much as a technical one, and [Technology](/ai-native/technology/#its-not-only-about-the-second-brain) compares their setup with mine.
+
+Size and rhythm are the parts I can say least about.
+
+**Size.** My rule for a founding team is older than AI. I call it the minimum viable team: the smallest group that covers the main areas of the business, with as little overlap as possible, so everybody has a real job. Agents change how many people that takes. They don't change the coverage, because execution can be handed to an agent and answering for the result can't. Overlap also means something new. Between people it used to be insurance. When agents act at once on whatever they are told, two people who both think they decide is a problem that shows up the same day. The question I ask a team is the sixth of the seven: what breaks first if volume goes 10x? I want the answer to be a point of judgment or trust, not "we'd hire in every function."
+
+**Rhythm.** In my setup I decide at fixed points, and the loop closes in days to weeks. The daily scan behind my writing is one rhythm. How a team sets its rhythm, so that what it learns this week changes what it does next week, is the question I'd most like to see answered by someone running one.
+
+## Measuring the work
+
+The question that comes right after the design is the one I have not been able to settle: if agents do more and more of the work, how do you measure what that work is worth, especially per person? The rest of this lens is about that question, and it ends with [questions about the measurement](#what-id-ask-a-founder).
 
 ## The question, as I heard it
 
@@ -60,7 +144,7 @@ The podcast didn't give me a new idea so much as bring back an old one I had nev
 
 I had been using a version of that example in workshops and talks, because it makes a point people feel right away. A token budget turns AI from an optional tool into a resource the company expects you to spend, the way it expects you to use the software it pays for. But whenever I told the story, the same question followed it, and I didn't have a good answer. If the company gives you that budget and you spend it, how does anyone know what the spending produced?
 
-The question of what the spending produced is the subject of this section. I'll take it in the order I worked through it, starting with the measures that are easiest to collect.
+I'll take that question in the order I worked through it, starting with the measures that are easiest to collect.
 
 ## The ladder
 
@@ -140,7 +224,7 @@ Both kinds of human value are hard to see in the numbers, for the same reason. A
 
 ## What still seems unsolved
 
-From everything I could find, five problems are still open. I list them because I don't want to pretend the proposal that follows solves them.
+From everything I could find, five problems are still open. The proposal that follows doesn't solve them.
 
 The first is credit. When a person working with several agents ships something, nobody has a defensible way to say how much of the result came from the person, how much from the agents and how much from the system they work in. Without that, any per-person number is partly a guess.
 
@@ -154,7 +238,7 @@ The fifth is time. Rebuilding a company around agents takes investment before it
 
 ## A first version, offered to be argued with
 
-Dave Blundin said even a coarse metric would be valuable, and I agree with him. A rough measure that people can argue about is more useful than a perfect one that doesn't exist. So here is a first version. I don't think it is right, and I would rather publish it and be corrected than wait.
+Dave Blundin said even a coarse metric would be valuable, and I agree with him. A rough measure that people can argue about is more useful than a perfect one that doesn't exist. So here is a first version. I'd rather publish it and be corrected than wait.
 
 The measure works at the level of a single workflow, such as closing the month's books, answering support tickets or shipping a product feature, rather than at the level of a person. For each workflow, over a set period, I would divide the value of the outcomes it delivered by everything it took to deliver them:
 
@@ -194,6 +278,20 @@ Other roles are not quantified by nature. Strategy, product direction, design, r
 
 Putting the two kinds of function side by side suggests a practical order. A company can apply workflow return first in the functions that already have the data and a baseline, learn from it what the measure gets wrong, and only then decide how far it can stretch into the work that resists counting. The shape stays the same everywhere: value delivered, set against everything it took to deliver it, with human judgment kept visible beside the number. What changes from one function to the next is how each part gets measured, and how much precision the company can honestly claim.
 
+## Speed and acceleration
+
+One role is left to measure: the job that didn't exist, the person who keeps redesigning the company. There is a simple way to tell that role apart from everyone else's work, and it comes from basic physics.
+
+Think of what a company delivers as distance travelled. Most of the measures on the ladder are measures of speed: how much a team, a workflow or a person delivers in a week, at what cost and at what quality. Workflow return is one too. That is the first level of measurement, and the people who run each workflow own it. Their job is to go fast.
+
+The design role is measured on something else: whether the company keeps getting faster. That is acceleration. A company with high speed and no acceleration is doing well today, and anyone who is accelerating will overtake it. <mark class="book-mark">A company that accelerates is getting better at getting better:</mark> each change to how it works makes the next one easier to find, test and keep.
+
+The ladder already has a rung for it. Rate of improvement, the sixth rung, asks how quickly a system increases its own capability, and that is acceleration for one workflow. The design role owns it for the whole company: which measures the company uses at the first level, whether they still measure the right things, and whether, taken together, they are rising faster than they were.
+
+For readers who like the notation: if f(t) is what the company has delivered by time t, the first-level measures track f′, its speed, and this role is measured on f″, its acceleration. So measuring the role is the same open question as the rest of this lens, one level up.
+
+I think this is where the advantage of an AI-native company really sits. Agents make speed cheaper every month, and anyone with a budget can buy more of it. Acceleration doesn't come with the tools. It comes from redesigning how the company works, again and again, with people deciding what to change and agents carrying the change out. It is what I meant at the start of this book: being AI-native isn't the moat, it's the fastest way to build one.
+
 <a id="what-id-ask-a-founder"></a>
 
 ## Questions about the measurement
@@ -206,10 +304,6 @@ The first is what the company spends on AI per person each month, and what that 
 
 The third question is about whether quality shows up as a number. Who signs for the result is a different question. It is the fourth of the [seven in Definition](/ai-native/definition/#seven-questions-only-the-inside-of-a-company-can-answer).
 
-## Written in the open
-
-I am writing this book in public, and the measurement question is a good example of why. I have laid out the measures I tried, why each one breaks, a first version of my own and the practical reasons it may not survive contact with a real company. I expect all of it to change.
+I expect all of this to change. When a reader changes my mind, I'll update this page, record the change and the date in the changelog, and credit the reader with their permission.
 
 [[cta:measure]]
-
-When a reader changes my mind, I'll update this page, record the change and the date in the changelog, and credit the reader with their permission.
