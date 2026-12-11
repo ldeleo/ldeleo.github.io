@@ -28,6 +28,7 @@ const { title, description, path, ogImage, lang = "en", author, datePublished, d
   Astro.props;
 const canonical = canonicalUrl(path);
 const image = ogImage ?? ogImageUrl();
+const jsonLdBlocks = jsonLd == null ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd];
 ---
 
 <!doctype html>
@@ -65,7 +66,11 @@ const image = ogImage ?? ogImageUrl();
         <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
       ))
     }
-    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {
+      jsonLdBlocks.map((block) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(block)} />
+      ))
+    }
 
     <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href={publicUrl("/favicon.svg")} />
