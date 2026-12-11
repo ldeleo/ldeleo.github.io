@@ -8,6 +8,15 @@ import { rehypeReading, rehypeTableWrap, remarkXref } from "./src/lib/remark-xre
 // A normal build (and a future merge to the site root) leaves this unset.
 const previewBase = process.env.PREVIEW_BASE === "/preview" ? "/preview" : undefined;
 
+/**
+ * Redirects and the unlisted EspacioTec catalogue stay out of the sitemap.
+ * @param {string} page
+ */
+function includeInSitemap(page) {
+  const path = new URL(page).pathname.replace(/\/$/, "") || "/";
+  return path !== "/book" && path !== "/writing" && path !== "/espaciotec/metricas";
+}
+
 export default defineConfig({
   site: "https://lorenzodeleo.com",
   base: previewBase,
@@ -20,7 +29,7 @@ export default defineConfig({
   },
   integrations: previewBase
     ? []
-    : [sitemap({ filter: (page) => !/\/(book|writing)\/$/.test(page) })],
+    : [sitemap({ filter: includeInSitemap })],
   markdown: {
     remarkPlugins: [remarkXref],
     rehypePlugins: [rehypeTableWrap, rehypeReading],

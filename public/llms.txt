@@ -1,0 +1,86 @@
+# Lorenzo de Leo
+
+> Managing Director of ENYA Ventures, a pre-seed fund being built to invest in AI-native founders across Spanish-speaking Latin America. He speaks and writes about AI-native companies. This file restates the public pages of https://lorenzodeleo.com and adds nothing beyond them.
+
+## Canonical pages
+
+- [Home](https://lorenzodeleo.com/): You can’t just add AI. Keynotes, workshops and firesides, and the thesis in his words.
+- [About](https://lorenzodeleo.com/about/): Short biography.
+- [Speaking](https://lorenzodeleo.com/speaking/): Sessions, organizer notes, stages, and the organizer FAQ.
+- [The AI-Native Company](https://lorenzodeleo.com/ai-native/): The living book.
+- [Contact](https://lorenzodeleo.com/contact/): Invite him to speak.
+
+## Who he is
+
+Lorenzo de Leo is Managing Director of ENYA Ventures, a pre-seed fund being built to invest in AI-native founders across Spanish-speaking Latin America. He is building ENYA Ventures as its only human, with a team of AI agents.
+
+He founded ENYA Ventures and is building it: an AI-native pre-seed fund for Latin America, run by one human with a team of agents.
+
+On the home page, in his words: "I’m Lorenzo de Leo. I’m building ENYA Ventures, a VC fund for AI-native founders, as its only human with a team of agents. I speak and write about what that changes."
+
+He started in pure mathematics, with a PhD from Universidad Complutense de Madrid. He taught in the math faculty at Universidad Complutense de Madrid from 2003 to 2007, alongside the doctorate. At ARQUIMEA, an aerospace spin-off of Universidad Carlos III, he led technology-transfer programs across space, robotics, defense, and health.
+
+He then spent a decade at Rokk3r, the Miami venture builder, the last seven years as Managing Partner. At Rokk3r, he co-built a portfolio of over 40 companies. There he created 10xU, its education platform for founders, with more than 30,000 learners in the region.
+
+He has designed and run accelerator programs for clients including the Algorand Foundation, Polygon, Moonbeam (Polkadot), Banco Davivienda and Bridge for Billions. He mentors founders in programs such as Techstars, the Founder Institute, Parallel18 and eMerge Americas, and he sits on the advisory board of the Volcano Innovation Summit.
+
+He speaks in English, Spanish and Italian. He is based in Miami and travels to Latin America, the US and Europe.
+
+He is writing The AI-Native Company, a living book, in public.
+
+## Thesis
+
+The home page states it in his words: "An AI-native company, as I use the words, is built as one hybrid system with humans and agents at its core: agents carry the execution, and humans own the judgment. They have different roles, but both are part of the same infrastructure: take either one out and the company stops working."
+
+He describes the mistake that led there, also on the home page: "I put an agent where each person would have been. I was using a new tool to copy an old model." Then: "When I gave every agent one shared memory instead of a desk of its own, something changed. What I learned is what I talk about now: you redesign the whole organization around a new ingredient."
+
+The headline on the home page is: You can’t just add AI.
+
+## The living book
+
+The AI-Native Company is a living book written in public, version 1.0: https://lorenzodeleo.com/ai-native/
+
+The book page describes it as one hybrid system with humans and agents at its core: agents carry the execution, and humans own the judgment. In his words there: "I write it from inside one: ENYA Ventures, the fund I’m building as its only human, with a team of agents." And: "The ground is still moving, so I keep adding to it and fixing it as I go."
+
+Published lenses. The lines below are each page’s own description:
+
+- [Introduction](https://lorenzodeleo.com/ai-native/introduction/): Why this book is about how a company is put together, not which tools it buys, the bet behind it, and why it is written in public as a living book.
+- [Definition](https://lorenzodeleo.com/ai-native/definition/): Three kinds of company, and the third is AI-native: one hybrid system with humans and agents at its core, where agents carry the execution and humans own the judgment. Seven questions for seeing it from the inside.
+- [Organization](https://lorenzodeleo.com/ai-native/organization/): How a company is organized when it is built for people and agents together: start from the work, not the org chart. Then how to measure what that work is worth.
+- [Technology](https://lorenzodeleo.com/ai-native/technology/): The memory of an AI-native company: where it lives, who can read and write it, and how agents connect to it. It starts with my own setup, a second brain, and ends with a team that shares its memory a different way.
+
+Judgment and Investing are listed on the book page as coming soon. They are not published as chapters. The Judgment line on that page: "When an agent does the work, who signs for the result? And what does a company deliberately choose not to automate?" The Investing line on that page: "The same design question, seen from Latin America and from the earliest stage of a company, when its construction is still being decided."
+
+## Speaking
+
+He speaks from what he runs. On the speaking page: "I was part of launching more than 40 startups in the US and Latin America, and I designed and ran multiple accelerator programs." And: "That lived experience is what I talk about."
+
+Three sessions:
+
+- Keynote, The new motor in the old factory. What electricity can teach us about AI. 30 to 60 minutes, in person or virtual, in English, Spanish or Italian. For leadership teams, family businesses, founders and investors. What he sees most often is AI added to the org chart a company already has. He made the same mistake first. This keynote is about the redesign.
+- Workshop, AI-Native Startups: From AI That Answers to AI That Works. 90 minutes, in person, in English or Spanish. Also available as an in-company workshop. For founders, operators, and investors. He opens the hood on the fund he is building as its only human, and shows what it takes to set something like it up.
+- Fireside or panel, Fertile ground: where the next AI-native companies come from. 30 to 45 minutes, in person or virtual, in English or Spanish. For investors, LPs, corporate venture teams and ecosystem builders. Why building cheap favors the founders constrained markets have trained, and why that makes Latin America fertile ground.
+
+Formats on the page: keynote, workshop, fireside or panel. Delivery: in person. The keynote and the fireside also work virtually. A speaker kit (bios, headshots and session descriptions) is available on request.
+
+Languages: English, Spanish and Italian.
+
+Recent stages listed on the speaking page:
+
+- Nov 2026, Grupo Bepensa, Mexico, virtual
+- Oct 2026, Mexico Tech Week, at ISDI, Mexico City
+- Oct 2026, BTG Pactual, Gran Foro, Bogotá
+- Oct 2026, Uniandinos, Bogotá
+- Sep 2026, Banco Davivienda, San Salvador and Tegucigalpa
+- Sep 2026, Volcano Innovation Summit, Antigua Guatemala
+
+Upcoming stages listed on the speaking page:
+
+- Feb 2027, Venture Week Miami, Miami. Public session: AI-Native Startups: From AI That Answers to AI That Works. https://luma.com/62jtm2ad
+- Jan 2027, Venture Summit Miami, Miami. Public session: AI-Native Startups: From AI That Answers to AI That Works. https://luma.com/d7vjc7c7
+
+Selected stages listed on the speaking page: SXSW, London Business School, Visa, Forbes México, YPO, Volcano Innovation Summit, FGV, Geneva Business School, Florida International University, University of Florida, Banco Davivienda, Startup Grind, BTG Pactual, OpenExO, TradeHub Summit, Mexico Tech Week, ISDI, Uniandinos, CAAAREM, ASEA, LIDE, Cámara de Comercio de Cali, D3 Bahamas, EspacioTec.
+
+## Inquiries
+
+Invite him to speak at https://lorenzodeleo.com/contact/. Tell him the event, the date and who’s coming, and he’ll take it from there. Or write to speaking@lorenzodeleo.com.

@@ -5,9 +5,33 @@ import StagesList from "@/components/site/StagesList.astro";
 import CtaBand from "@/components/site/CtaBand.astro";
 import { SELECTED_STAGES, TALKS } from "@/data/content";
 import { praiseById } from "@/data/praise";
-import { eventsJsonLd } from "@/lib/structured-data";
+import { eventsJsonLd, faqPageJsonLd, organizerFaq, personJsonLd } from "@/lib/structured-data";
 import { publicUrl } from "@/lib/public-url";
-import { CTA_FULL, CTA_HREF, PAGE_DESCRIPTIONS, PAGE_TITLES, SPEAKING_EMAIL } from "@/lib/constants";
+import { CTA_FULL, CTA_HREF, PAGE_DESCRIPTIONS, PAGE_TITLES, SITE_URL, SPEAKING_EMAIL } from "@/lib/constants";
+
+const faq = organizerFaq();
+const contactUrl = `${SITE_URL}/contact/`;
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+/** Link the contact URL and speaking address without changing the visible words. */
+function answerHtml(text: string): string {
+  return escapeHtml(text)
+    .replaceAll(
+      escapeHtml(contactUrl),
+      `<a class="lv-inline" href="${contactUrl}">${escapeHtml(contactUrl)}</a>`,
+    )
+    .replaceAll(
+      escapeHtml(SPEAKING_EMAIL),
+      `<a class="lv-inline" href="mailto:${SPEAKING_EMAIL}">${escapeHtml(SPEAKING_EMAIL)}</a>`,
+    );
+}
 
 const hostQuotes = [
   "btg-pactual",
@@ -23,7 +47,7 @@ const hostQuotes = [
   title={PAGE_TITLES.speaking}
   description={PAGE_DESCRIPTIONS.speaking}
   path="/speaking/"
-  jsonLd={eventsJsonLd()}
+  jsonLd={[personJsonLd(), ...eventsJsonLd(), faqPageJsonLd(faq)]}
 >
   <section class="ld-section ld-dark">
     <div class="ld-wrap ld-split">
@@ -126,6 +150,23 @@ const hostQuotes = [
         </div>
         <p class="ld-org__email">Or write to <a class="lv-inline" href={`mailto:${SPEAKING_EMAIL}?subject=${encodeURIComponent("Speaking inquiry")}`}>{SPEAKING_EMAIL}</a></p>
       </div>
+    </div>
+  </section>
+
+  <section id="organizer-faq" class="ld-section" aria-labelledby="faq-title">
+    <div class="ld-wrap">
+      <p class="ld-label">Questions</p>
+      <h2 id="faq-title" class="ld-display">What organizers ask.</h2>
+      <dl class="ld-faq">
+        {
+          faq.map((item) => (
+            <div>
+              <dt>{item.question}</dt>
+              <dd set:html={answerHtml(item.answer)} />
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </section>
 
@@ -269,6 +310,34 @@ const hostQuotes = [
       grid-template-columns: minmax(0, 1fr);
       row-gap: 2.5rem;
     }
+  }
+  .ld-faq {
+    margin: 4.5rem 0 0;
+    max-width: 72ch;
+  }
+  .ld-faq > div {
+    padding: 3.5rem 0;
+    border-top: var(--ld-rule-hair) solid var(--ld-line);
+  }
+  .ld-faq > div:last-child {
+    border-bottom: var(--ld-rule-hair) solid var(--ld-line);
+  }
+  .ld-faq dt {
+    margin: 0;
+    font-family: var(--ld-font);
+    font-stretch: var(--ld-stretch-statement);
+    font-weight: 800;
+    font-size: clamp(28px, 3.2vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .ld-faq dd {
+    margin: 1.6rem 0 0;
+    max-width: 62ch;
+    font-family: var(--ld-font);
+    font-size: 20px;
+    line-height: 1.55;
   }
   .ld-host-quotes {
     display: grid;
