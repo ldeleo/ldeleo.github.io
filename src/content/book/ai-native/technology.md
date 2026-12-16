@@ -65,7 +65,7 @@ I was designing my fund at the time, and my first setup was a team of agents wit
 
 So, still on that first platform, I started building a second brain: one memory that every agent reads and writes, instead of a memory per agent. It didn't work very well yet, and the agents weren't good enough for me to point at a practical result. But I could see where it was going. What I liked most was that the agents improved the memory as they worked, and each improvement made the next one easier. The value compounded, even when the agents themselves were mediocre.
 
-The platform was another story. It broke all the time, and I was spending more hours building and maintaining agents, changing their diapers almost daily, than the agents were saving me. So I moved to [Hermes](https://hermes-agent.nousresearch.com/), an open-source platform that was more stable. This is the moment I saw the real value of the second brain. I installed Hermes on the same machine, moved the brain out of the old platform's memory into a neutral folder on my hard drive, and pointed Hermes at that folder. It took a lot of wiring, and the brain was far less plug and play than it is today, but nothing I had built was lost. The second brain was portable, and I no longer depended on any one platform.
+The platform was another story. It broke all the time, and I was spending more hours building and maintaining agents, changing their diapers almost daily, than the agents were saving me. So I moved to [Hermes](https://hermesagent.com), an open-source platform that was more stable. This is the moment I saw the real value of the second brain. I installed Hermes on the same machine, moved the brain out of the old platform's memory into a neutral folder on my hard drive, and pointed Hermes at that folder. It took a lot of wiring, and the brain was far less plug and play than it is today, but nothing I had built was lost. The second brain was portable, and I no longer depended on any one platform.
 
 <figure class="book-illustration">
   <picture>
@@ -211,6 +211,14 @@ I do it the other way around. The raw transcript comes into the brain, and the a
 #### Links between files
 
 The files are linked. A person's dossier records whom they know and in what role, each event records who was involved, and an index rebuilt from those links connects everything. That network of links, some people call it a graph, is why agents started telling me things I hadn't asked about.
+
+<figure class="book-illustration">
+  <picture>
+    <source srcset="/images/book/technology/brain-graph.webp" type="image/webp" />
+    <img src="/images/book/technology/brain-graph.png" width="3200" height="1900" alt="A network graph of interconnected dossiers. Colored dots are linked into one web, and no names are shown." loading="lazy" decoding="async" />
+  </picture>
+  <figcaption class="diagram-caption">The links between dossiers. Names are hidden.</figcaption>
+</figure>
 
 A real example. In September a stranger messaged me on LinkedIn. My whole prompt to the agent was "create a dossier," meaning: research this person and add them to the brain. When it finished, with no request from me, it added a note: this person was connected to someone I know well, and did I want it to draft a message? It found a link in my network that I had missed, and it asked before acting. That small moment used almost every layer: the archive, the dossier, the links and the rule of checking first.
 
