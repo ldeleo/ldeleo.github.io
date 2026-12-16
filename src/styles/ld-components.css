@@ -87,6 +87,8 @@
 .ld-intro{max-width:40rem}
 .ld-intro p+p,.ld-sessions-lead p+p,.ld-story p+p{margin-top:0}
 .ld-intro,.ld-sessions-lead,.ld-chapter__rest .ld-paras{display:flex;flex-direction:column;gap:2.2rem}
+.ld-story{display:flex;flex-direction:column;gap:1.35rem;max-width:62ch}
+.ld-story p{margin:0}
 .ld-sessions-lead{max-width:46rem;margin-top:2.5rem}
 
 .ld-stages{list-style:none;margin:56px 0 0;padding:0}

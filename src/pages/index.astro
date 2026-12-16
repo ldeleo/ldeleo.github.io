@@ -6,6 +6,7 @@ import { publicUrl } from "@/lib/public-url";
 import { TALKS } from "@/data/content";
 import { praiseById } from "@/data/praise";
 import { personJsonLd } from "@/lib/structured-data";
+import { crossSiteAttrs } from "@/lib/site-link";
 import {
   CTA_BOOK,
   CTA_BOOK_HREF,
@@ -56,7 +57,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
         <p class="ld-lede">{IDENTITY_FIRST}</p>
         <div class="ld-actions">
           <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
-          <a class="ld-btn ld-btn--ghost" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
+          <a class="ld-btn ld-btn--ghost" href={CTA_BOOK_HREF} {...crossSiteAttrs(CTA_BOOK_HREF, Astro.url.pathname)}>{CTA_BOOK}</a>
         </div>
         <p class="ld-hero__credit">Volcano Innovation Summit, 2026</p>
       </div>
@@ -80,7 +81,7 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
         </div>
         <div class="ld-story">
           <p>I put an agent where each person would have been. I was using a new tool to copy an old model.</p>
-          <p>When I gave every agent one shared memory instead of a desk of its own, something changed. What I learned is what I talk about now: <em class="ld-em">you redesign the whole organization around a new ingredient.</em></p>
+          <p>When I stopped giving each agent its own desk and put them on one shared memory, the work started flowing across the whole system instead of getting stuck in handoffs. What I learned is what I talk about now: <span class="ld-em">you don’t plug AI into an old org chart, you redesign the organization around it.</span></p>
           <p>An AI-native company, as I use the words, is built as one hybrid system with humans and agents at its core: agents carry the execution, and humans own the judgment. They have different roles, but both are part of the same infrastructure: take either one out and the company stops working.</p>
           <p>That changes the work. Roles, workloads, skill sets and pace all change.</p>
           <ul class="ld-points">
@@ -191,14 +192,5 @@ const featuredWho = [featured.role, featured.org].filter(Boolean).join(", ");
   }
   .ld-points li + li {
     border-top: 1px solid rgba(255, 255, 255, 0.18);
-  }
-  .ld-story {
-    display: flex;
-    flex-direction: column;
-    gap: 1.35rem;
-    max-width: 62ch;
-  }
-  .ld-story p {
-    margin: 0;
   }
 </style>

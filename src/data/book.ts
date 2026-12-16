@@ -25,7 +25,7 @@ export type BookTopic = {
 export const BOOK_TOPICS: BookTopic[] = [
   {
     title: "Definition",
-    line: "Three kinds of company, the definition this book uses, and seven questions about how a company is built.",
+    line: "Three kinds of company, the definition this book uses, and seven questions to tell how AI-native a company really is.",
     href: "/ai-native/definition/",
   },
   {

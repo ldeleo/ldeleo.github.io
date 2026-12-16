@@ -7,6 +7,7 @@ import ShareSelection from "@/components/book/ShareSelection.astro";
 import TopicRail from "@/components/book/TopicRail.astro";
 import { SITE_URL } from "@/lib/constants";
 import { canonicalUrl } from "@/lib/meta";
+import { crossSiteAttrs } from "@/lib/site-link";
 import { formatTopicDateLong } from "@/lib/topic";
 
 const path = BOOK_HREF;
@@ -74,6 +75,7 @@ const jsonLd = {
         </p>
         <div class="topic-prose">
           <h2 id="the-lenses">Five lenses</h2>
+          <p>Five ways to look at an AI-native company, from what it is to how it runs.</p>
           <!-- v1.0 edition: Definition, Organization, and Technology are published. Judgment and Investing stay on this list as planned chapters. Building was dropped on Dec 10, 2026: the from-zero path lives in Technology and Organization, and the Introduction says plainly that moving an existing company is a job Lorenzo has not done. -->
           <ol class="book-topics">
             {
@@ -115,7 +117,7 @@ const jsonLd = {
           <h2 id="about-the-author">About the author</h2>
           <p>
             Lorenzo de Leo is {IDENTITY} This book is where he works out what an AI-native company looks like from the
-            inside. <a href={publicUrl("/about/")}>More about him</a>.
+            inside. <a href={publicUrl("/about/")} {...crossSiteAttrs("/about/", Astro.url.pathname)}>More about him</a>.
           </p>
           <nav class="topic-pager" aria-label="Chapters">
             <a class="pager-next" href="/ai-native/introduction/">
