@@ -1,6 +1,7 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import { CTA_BOOK, CTA_BOOK_HREF, CTA_FULL, CTA_HREF } from "@/lib/constants";
+import { crossSiteAttrs } from "@/lib/site-link";
 ---
 
 <SiteLayout
@@ -14,7 +15,7 @@ import { CTA_BOOK, CTA_BOOK_HREF, CTA_FULL, CTA_HREF } from "@/lib/constants";
       <h1 class="ld-display ld-xl">This page isn’t here.</h1>
       <p class="ld-lede">It doesn’t exist, or it has moved. These are the places most people are looking for.</p>
       <div class="ld-actions">
-        <a class="ld-btn" href={CTA_BOOK_HREF}>{CTA_BOOK}</a>
+        <a class="ld-btn" href={CTA_BOOK_HREF} {...crossSiteAttrs(CTA_BOOK_HREF, Astro.url.pathname)}>{CTA_BOOK}</a>
         <a class="ld-btn ld-btn--ghost" href="/speaking/">Speaking</a>
         <a class="ld-btn ld-btn--ghost" href={CTA_HREF}>{CTA_FULL}</a>
       </div>

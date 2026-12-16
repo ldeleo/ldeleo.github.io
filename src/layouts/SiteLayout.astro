@@ -28,6 +28,7 @@ const { title, description, path, ogImage, lang = "en", author, datePublished, d
   Astro.props;
 const canonical = canonicalUrl(path);
 const image = ogImage ?? ogImageUrl();
+const jsonLdBlocks = jsonLd == null ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd];
 ---
 
 <!doctype html>
@@ -65,7 +66,11 @@ const image = ogImage ?? ogImageUrl();
         <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
       ))
     }
-    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {
+      jsonLdBlocks.map((block) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(block)} />
+      ))
+    }
 
     <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href={publicUrl("/favicon.svg")} />
@@ -139,5 +144,14 @@ const image = ogImage ?? ogImageUrl();
         pens.forEach((pen) => penIo.observe(pen));
       }
     </script>
+    {
+      import.meta.env.BASE_URL === "/" && (
+        <Fragment
+          set:html={`<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d8516f2cf5514833b07b83b5e200a4f8"}'></script>
+<!-- End Cloudflare Web Analytics -->`}
+        />
+      )
+    }
   </body>
 </html>

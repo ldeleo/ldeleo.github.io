@@ -8,23 +8,26 @@ import {
   SUBSTACK_URL,
   X_URL,
 } from "@/lib/constants";
+import { crossSiteAttrs } from "@/lib/site-link";
+
+const here = Astro.url.pathname;
 ---
 
 <footer class="ld-footer">
   <div class="ld-wrap">
     <div class="ld-footer__id">
-      <a class="ld-mark" href="/">Lorenzo de Leo</a>
+      <a class="ld-mark" href="/" {...crossSiteAttrs("/", here)}>Lorenzo de Leo</a>
       <p class="ld-footer__line">{FOOTER_ROLE}</p>
       <p class="ld-footer__line">
-        Author of <a href="/ai-native/">The AI-Native Company</a>
+        Author of <a href="/ai-native/" {...crossSiteAttrs("/ai-native/", here)}>The AI-Native Company</a>
       </p>
     </div>
     <nav aria-label="Footer" class="ld-footer__cols">
       <div>
-        <a href="/speaking/">Speaking</a>
-        <a href="/about/">About</a>
-        <a href="/ai-native/">The Book</a>
-        <a href={CTA_HREF}>{CTA_FULL}</a>
+        <a href="/speaking/" {...crossSiteAttrs("/speaking/", here)}>Speaking</a>
+        <a href="/about/" {...crossSiteAttrs("/about/", here)}>About</a>
+        <a href="/ai-native/" {...crossSiteAttrs("/ai-native/", here)}>The Book</a>
+        <a href={CTA_HREF} {...crossSiteAttrs(CTA_HREF, here)}>{CTA_FULL}</a>
       </div>
       <div>
         <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>

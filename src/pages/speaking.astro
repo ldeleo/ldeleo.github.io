@@ -5,9 +5,33 @@ import StagesList from "@/components/site/StagesList.astro";
 import CtaBand from "@/components/site/CtaBand.astro";
 import { SELECTED_STAGES, TALKS } from "@/data/content";
 import { praiseById } from "@/data/praise";
-import { eventsJsonLd } from "@/lib/structured-data";
+import { eventsJsonLd, faqPageJsonLd, organizerFaq, personJsonLd } from "@/lib/structured-data";
 import { publicUrl } from "@/lib/public-url";
-import { CTA_FULL, CTA_HREF, PAGE_DESCRIPTIONS, PAGE_TITLES, SPEAKING_EMAIL } from "@/lib/constants";
+import { CTA_FULL, CTA_HREF, PAGE_DESCRIPTIONS, PAGE_TITLES, SITE_URL, SPEAKING_EMAIL } from "@/lib/constants";
+
+const faq = organizerFaq();
+const contactUrl = `${SITE_URL}/contact/`;
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+/** Link the contact URL and speaking address without changing the visible words. */
+function answerHtml(text: string): string {
+  return escapeHtml(text)
+    .replaceAll(
+      escapeHtml(contactUrl),
+      `<a class="lv-inline" href="${contactUrl}">${escapeHtml(contactUrl)}</a>`,
+    )
+    .replaceAll(
+      escapeHtml(SPEAKING_EMAIL),
+      `<a class="lv-inline" href="mailto:${SPEAKING_EMAIL}">${escapeHtml(SPEAKING_EMAIL)}</a>`,
+    );
+}
 
 const hostQuotes = [
   "btg-pactual",
@@ -23,32 +47,35 @@ const hostQuotes = [
   title={PAGE_TITLES.speaking}
   description={PAGE_DESCRIPTIONS.speaking}
   path="/speaking/"
-  jsonLd={eventsJsonLd()}
+  jsonLd={[personJsonLd(), ...eventsJsonLd(), faqPageJsonLd(faq)]}
 >
-  <section class="ld-section ld-dark">
-    <div class="ld-wrap ld-split">
-      <div>
-        <p class="ld-label">Speaking</p>
-        <h1 class="ld-statement ld-xl">I speak from what I run.</h1>
-      </div>
-      <div class="ld-intro">
-        <p class="ld-lede" style="margin-top: 0;">
-          I was part of launching more than 40 startups in the US and Latin America, and I designed and ran multiple accelerator programs.
-        </p>
-        <p>
-          For years I have been a builder working with other builders, and thinking about the structure and the infrastructure that make a company work.
-        </p>
-        <p>
-          Now AI sits at the level of infrastructure. It changes how organizations are built, so it is time to rethink the whole thing.
-        </p>
-        <p>
-          I am doing that with ENYA Ventures, the pre-seed fund I am building as its only human, with a team of agents.
-        </p>
-        <p>
-          That lived experience is what I talk about.
-        </p>
-        <div class="ld-actions">
-          <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
+  <section class="ld-section ld-dark" id="speaking-open">
+    <div class="ld-wrap">
+      <div class="ld-split">
+        <div>
+          <p class="ld-label">Speaking</p>
+          <h1 class="ld-statement">I speak from what I run.</h1>
+        </div>
+        <div class="ld-story">
+          <p>
+            I was part of launching more than 40 startups in the US and Latin America, and I designed and ran multiple accelerator programs.
+          </p>
+          <p>
+            For years I have been a builder working with other builders, and thinking about the structure and the infrastructure that make a company work.
+          </p>
+          <p>
+            Now AI sits at the level of infrastructure. It changes how organizations are built, so it is time to rethink the whole thing.
+          </p>
+          <p>
+            I am doing that with ENYA Ventures, the pre-seed fund I am building as its only human, with a team of agents.
+          </p>
+          <p>
+            That lived experience is what I talk about.
+          </p>
+          <div class="ld-actions ld-actions--under">
+            <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
+            <p class="ld-base-line">Based in Miami. English, Spanish and Italian.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -124,8 +151,24 @@ const hostQuotes = [
         <div class="ld-actions">
           <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
         </div>
-        <p class="ld-org__email">Or write to <a class="lv-inline" href={`mailto:${SPEAKING_EMAIL}?subject=${encodeURIComponent("Speaking inquiry")}`}>{SPEAKING_EMAIL}</a></p>
       </div>
+    </div>
+  </section>
+
+  <section id="organizer-faq" class="ld-section" aria-labelledby="faq-title">
+    <div class="ld-wrap">
+      <p class="ld-label">Questions</p>
+      <h2 id="faq-title" class="ld-display">What organizers ask.</h2>
+      <dl class="ld-faq">
+        {
+          faq.map((item) => (
+            <div>
+              <dt>{item.question}</dt>
+              <dd set:html={answerHtml(item.answer)} />
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </section>
 
@@ -173,16 +216,20 @@ const hostQuotes = [
     </div>
   </section>
 
-  <CtaBand />
+  <CtaBand showBase={false} />
 </SiteLayout>
 
 <style>
-  .ld-intro {
-    max-width: 60ch;
-    text-align: left;
+  .ld-actions--under {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
   }
-  .ld-intro p + p {
-    margin-top: 1.15em;
+  .ld-base-line {
+    margin: 0;
+    font-family: var(--ld-font);
+    font-size: 16px;
+    line-height: 1.45;
   }
   .ld-sessions-lead {
     max-width: 60ch;
@@ -260,15 +307,39 @@ const hostQuotes = [
     font-size: 20px;
     line-height: 1.5;
   }
-  .ld-org__ask .ld-org__email {
-    margin-top: 16px;
-    font-size: 17px;
-  }
   @media (max-width: 960px) {
     .ld-org {
       grid-template-columns: minmax(0, 1fr);
       row-gap: 2.5rem;
     }
+  }
+  .ld-faq {
+    margin: 4.5rem 0 0;
+    max-width: 72ch;
+  }
+  .ld-faq > div {
+    padding: 3.5rem 0;
+    border-top: var(--ld-rule-hair) solid var(--ld-line);
+  }
+  .ld-faq > div:last-child {
+    border-bottom: var(--ld-rule-hair) solid var(--ld-line);
+  }
+  .ld-faq dt {
+    margin: 0;
+    font-family: var(--ld-font);
+    font-stretch: var(--ld-stretch-statement);
+    font-weight: 800;
+    font-size: clamp(28px, 3.2vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .ld-faq dd {
+    margin: 1.6rem 0 0;
+    max-width: 62ch;
+    font-family: var(--ld-font);
+    font-size: 20px;
+    line-height: 1.55;
   }
   .ld-host-quotes {
     display: grid;
@@ -289,12 +360,6 @@ const hostQuotes = [
     margin: 0 0 1.5rem;
   }
   @media (min-width: 900px) {
-    .ld-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.75fr);
-      gap: 3rem 4rem;
-      align-items: start;
-    }
     .ld-note {
       margin-top: 5.5rem;
     }
