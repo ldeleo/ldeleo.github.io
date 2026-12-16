@@ -1,0 +1,36 @@
+---
+import { DATED_STAGES } from "@/data/content";
+
+type Props = {
+  /** Show at most this many rows (upcoming first). */
+  limit?: number;
+  /** Link upcoming dates to their public RSVP page. */
+  links?: boolean;
+};
+
+const { limit, links = false } = Astro.props;
+const rows = typeof limit === "number" ? DATED_STAGES.slice(0, limit) : DATED_STAGES;
+---
+
+<ol class="ld-stages">
+  {
+    rows.map((stage) => (
+      <li class:list={[stage.upcoming && "is-next"]}>
+        <time datetime={stage.iso}>{stage.date}</time>
+        <strong>{stage.host}</strong>
+        <em>
+          {stage.place}
+          {links && stage.url && (
+            <>
+              {" · "}
+              <a href={stage.url} target="_blank" rel="noopener noreferrer">
+                Public session, RSVP
+              </a>
+            </>
+          )}
+        </em>
+        {stage.upcoming ? <span class="ld-tag">Upcoming</span> : <span class="ld-stage-pad"></span>}
+      </li>
+    ))
+  }
+</ol>

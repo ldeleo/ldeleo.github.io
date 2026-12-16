@@ -1,0 +1,273 @@
+---
+import { getCollection, render } from "astro:content";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { SITE_URL } from "@/lib/constants";
+import { BOOK_HREF, BOOK_TITLE, BOOK_TOPICS, bookNeighbors } from "@/data/book";
+import { canonicalUrl } from "@/lib/meta";
+import { formatTopicDate, keepCompound, readingMinutes, topicHeadings, workingDefinition } from "@/lib/topic";
+import ShareSelection from "@/components/book/ShareSelection.astro";
+import TopicRail from "@/components/book/TopicRail.astro";
+
+export async function getStaticPaths() {
+  const topics = await getCollection("book");
+  return topics.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const headings = topicHeadings(entry.body ?? "");
+const minutes = readingMinutes(entry.body ?? "");
+const updated = formatTopicDate(entry.data.dateModified);
+const path = `/${entry.data.slug}/`;
+const canonical = canonicalUrl(path);
+const definition = workingDefinition(entry.body ?? "");
+const previewBase = import.meta.env.BASE_URL.replace(/\/$/, "");
+const shareUrl = `${SITE_URL}${previewBase}${path}`;
+const shareText = `${entry.data.title} · ${BOOK_TITLE}, by ${entry.data.author}`;
+const pageTitle = `${entry.data.title} · ${BOOK_TITLE}, ${entry.data.author}`;
+const { prev, next } = bookNeighbors(entry.data.slug);
+const titleWords = entry.data.title.trim().split(/\s+/).length;
+const titleClass = titleWords <= 6 ? "ld-display ld-xl" : "ld-statement";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      headline: entry.data.title,
+      description: entry.data.description,
+      datePublished: entry.data.datePublished,
+      dateModified: entry.data.dateModified,
+      inLanguage: entry.data.lang,
+      author: { "@type": "Person", name: entry.data.author },
+      about: { "@id": `${canonical}#term` },
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": `${canonical}#term`,
+      name: "AI-native company",
+      description: definition,
+      inDefinedTermSet: entry.data.book,
+    },
+  ],
+};
+---
+
+<SiteLayout
+  title={pageTitle}
+  description={entry.data.description}
+  path={path}
+  lang={entry.data.lang}
+  author={entry.data.author}
+  datePublished={entry.data.datePublished}
+  dateModified={entry.data.dateModified}
+  alternates={[
+    { hreflang: entry.data.lang, href: canonical },
+    { hreflang: "x-default", href: canonical },
+  ]}
+  jsonLd={jsonLd}
+  reading
+>
+  <section class="ld-pagehead">
+    <div class="ld-wrap">
+      <p class="ld-label">{keepCompound(entry.data.book)}</p>
+      <h1 class={titleClass}>{keepCompound(entry.data.title)}</h1>
+      <p class="ld-pagehead__meta">
+        <span>{entry.data.version}</span>
+        <span>Updated {updated}</span>
+        <span>{minutes} min read</span>
+      </p>
+    </div>
+  </section>
+  <div class="read-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span></span>
+  </div>
+  <div class="topic-shell">
+    <div class="topic-layout ld-reading">
+      <nav class="topic-toc topic-toc-desktop" aria-label="On this page">
+        <p class="topic-toc-label">On this page</p>
+        <ol>
+          {
+            headings.map((heading) => (
+              <li>
+                <a class={heading.level > 2 ? `toc-h${heading.level}` : undefined} href={`#${heading.id}`}>{keepCompound(heading.text)}</a>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="book-progress">
+          <p>Five lenses</p>
+          <ol>
+            <li>
+              <a href="/ai-native/introduction/">Intro</a>
+            </li>
+            {
+              BOOK_TOPICS.map((topic, index) => {
+                const href = topic.href ?? `/ai-native/#book-topic-${index}`;
+                const current = topic.href?.replace(/\/$/, "") === `/${entry.data.slug}`;
+                return (
+                  <li>
+                    <a href={href} aria-current={current ? "page" : undefined}>{topic.title}</a>
+                  </li>
+                );
+              })
+            }
+          </ol>
+        </div>
+      </nav>
+
+      <article>
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href={BOOK_HREF}>{BOOK_TITLE}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{entry.data.topic}</span>
+        </nav>
+        <p class="topic-kicker">
+          <span>{keepCompound(entry.data.book)} · {entry.data.topic} · {entry.data.version}</span>
+          <span class="topic-kicker-meta">
+            <span class="topic-kicker-date">Updated {updated}</span>
+            <span class="topic-kicker-time">{minutes} min read</span>
+          </span>
+        </p>
+        <details class="topic-toc topic-toc-mobile">
+          <summary>Contents</summary>
+          <ol>
+            {
+              headings.map((heading) => (
+                <li>
+                  <a class={heading.level > 2 ? `toc-h${heading.level}` : undefined} href={`#${heading.id}`}>{keepCompound(heading.text)}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </details>
+        <div class="topic-prose">
+          <Content />
+        </div>
+        <nav class="topic-pager" aria-label="Chapters">
+          {
+            prev.soon ? (
+              <span class="pager-soon" title="Coming soon">
+                <span class="pager-kicker">Previous</span>
+                <span class="pager-line">
+                  {prev.title}
+                  <span class="soon">Coming soon</span>
+                </span>
+              </span>
+            ) : (
+              <a href={prev.href}>
+                <span class="pager-kicker">Previous</span>
+                {prev.title}
+              </a>
+            )
+          }
+          {
+            next ? (
+              next.soon ? (
+                <span class="pager-soon pager-next" title="Coming soon">
+                  <span class="pager-kicker">Next</span>
+                  <span class="pager-line">
+                    {next.title}
+                    <span class="soon">Coming soon</span>
+                  </span>
+                </span>
+              ) : (
+                <a class="pager-next" href={next.href}>
+                  <span class="pager-kicker">Next</span>
+                  {next.title}
+                </a>
+              )
+            ) : (
+              <span></span>
+            )
+          }
+        </nav>
+        <footer class="topic-changelog">
+          <h2>Changelog</h2>
+          <ul>
+            {
+              entry.data.changelog.map((item) => (
+                <li>
+                  <strong>
+                    {item.version} · {formatTopicDate(item.date)}.
+                  </strong>{" "}
+                  {item.note}
+                </li>
+              ))
+            }
+          </ul>
+        </footer>
+        <a class="back-top" href="#main-content">Back to top</a>
+      </article>
+      <TopicRail shareText={shareText} shareUrl={shareUrl} />
+    </div>
+  </div>
+  <ShareSelection />
+  <script is:inline>
+    const bar = document.querySelector(".read-progress");
+    const fill = bar && bar.querySelector("span");
+    const back = document.querySelector(".back-top");
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const pct = max > 0 ? Math.round((doc.scrollTop / max) * 100) : 0;
+      if (fill) fill.style.width = pct + "%";
+      if (bar) bar.setAttribute("aria-valuenow", String(pct));
+      if (back) back.classList.toggle("is-on", doc.scrollTop > 700);
+    };
+    document.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    const links = [...document.querySelectorAll(".topic-toc a")];
+    const heads = [...document.querySelectorAll(".topic-prose h2")];
+    const markSection = () => {
+      if (!heads.length) return;
+      const line = 200;
+      let current = null;
+      for (const head of heads) {
+        if (head.getBoundingClientRect().top <= line) current = head;
+      }
+      for (const link of links) {
+        const on = current && link.getAttribute("href") === "#" + current.id;
+        link.classList.toggle("is-current", on);
+        if (on) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    };
+    document.addEventListener("scroll", markSection, { passive: true });
+    markSection();
+
+    const payloadFor = (text, url) => text + " " + url;
+    const intent = (kind, text, url) => {
+      const payload = encodeURIComponent(payloadFor(text, url));
+      return kind === "x"
+        ? "https://x.com/intent/post?text=" + payload
+        : "https://www.linkedin.com/feed/?shareActive=true&text=" + payload;
+    };
+    const pageUrl = () => location.origin + location.pathname;
+    for (const link of document.querySelectorAll("[data-share]")) {
+      const box = link.closest(".cta-box");
+      const url = pageUrl() + (box && box.id ? "#" + box.id : "");
+      const text = link.getAttribute("data-share-text") || document.title;
+      link.href = intent(link.getAttribute("data-share"), text, url);
+    }
+    const copy = document.querySelector("[data-copy]");
+    if (copy) {
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(pageUrl());
+          copy.textContent = "Copied";
+        } catch (error) {
+          copy.textContent = "Copy the URL";
+        }
+        setTimeout(() => {
+          copy.textContent = "Copy link";
+        }, 1600);
+      });
+    }
+
+  </script>
+</SiteLayout>

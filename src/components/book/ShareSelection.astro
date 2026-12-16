@@ -1,0 +1,81 @@
+---
+/** Select a passage in .topic-prose to share it, with a link to the nearest heading. */
+---
+
+<div class="share-pop" hidden>
+  <p class="share-pop-label">Share this passage</p>
+  <div class="cta-actions">
+    <a class="cta-btn" data-pop="x" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">Post on X<span class="new-tab"> (opens in a new tab)</span></a>
+    <a class="cta-btn" data-pop="linkedin" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener noreferrer">Post on LinkedIn<span class="new-tab"> (opens in a new tab)</span></a>
+  </div>
+</div>
+<script is:inline>
+  (() => {
+    const pop = document.querySelector(".share-pop");
+    const popX = pop && pop.querySelector("[data-pop='x']");
+    const popIn = pop && pop.querySelector("[data-pop='linkedin']");
+    if (!pop || !popX || !popIn) return;
+    const payloadFor = (text, url) => text + " " + url;
+    const intent = (kind, text, url) => {
+      const payload = encodeURIComponent(payloadFor(text, url));
+      return kind === "x"
+        ? "https://x.com/intent/post?text=" + payload
+        : "https://www.linkedin.com/feed/?shareActive=true&text=" + payload;
+    };
+    const pageUrl = () => location.origin + location.pathname;
+    let popTimer = 0;
+    const hidePop = () => {
+      pop.hidden = true;
+    };
+    const showPop = () => {
+      const selection = document.getSelection();
+      if (!selection || selection.isCollapsed) {
+        hidePop();
+        return;
+      }
+      const text = selection.toString().replace(/\s+/g, " ").trim();
+      if (text.length < 20 || text.length > 500) {
+        hidePop();
+        return;
+      }
+      const node = selection.anchorNode;
+      const prose = document.querySelector(".topic-prose");
+      if (!node || !prose || !prose.contains(node.nodeType === 1 ? node : node.parentElement)) {
+        hidePop();
+        return;
+      }
+      const range = selection.getRangeAt(0);
+      let section = prose.querySelector("h2, h3");
+      for (const head of prose.querySelectorAll("h2, h3")) {
+        if (head.compareDocumentPosition(range.startContainer) & Node.DOCUMENT_POSITION_FOLLOWING) section = head;
+      }
+      const url = pageUrl() + (section && section.id ? "#" + section.id : "");
+      const room = Math.max(40, 280 - url.length - 1);
+      const clip = (value) => (value.length <= room ? value : value.slice(0, room - 1).trimEnd() + "…");
+      popX.href = intent("x", clip("@LorenzodeLeo_ “" + text + "”"), url);
+      popIn.href = intent("linkedin", clip("“" + text + "” — Lorenzo de Leo"), url);
+      const rect = range.getBoundingClientRect();
+      pop.hidden = false;
+      const width = pop.offsetWidth;
+      const height = pop.offsetHeight;
+      const coarse = window.matchMedia("(pointer: coarse)").matches;
+      let top = coarse ? rect.bottom + 12 : rect.top - height - 10;
+      if (!coarse && top < 72) top = rect.bottom + 12;
+      if (coarse && top + height > window.innerHeight - 8) top = Math.max(72, rect.top - height - 10);
+      let left = rect.left + rect.width / 2 - width / 2;
+      left = Math.max(8, Math.min(left, window.innerWidth - width - 8));
+      pop.style.top = top + "px";
+      pop.style.left = left + "px";
+    };
+    document.addEventListener("selectionchange", () => {
+      window.clearTimeout(popTimer);
+      popTimer = window.setTimeout(showPop, 180);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") hidePop();
+    });
+    document.addEventListener("mousedown", (event) => {
+      if (!pop.hidden && !pop.contains(event.target)) hidePop();
+    });
+  })();
+</script>

@@ -1,0 +1,78 @@
+/* ============================================================================
+ * lorenzodeleo.com design tokens, v1.0 (locked 2026-12-03, Direction D)
+ *
+ * The single source for colour, type, spacing, rules and motion.
+ * Every value here is used by reference/index.html and described in DESIGN.md.
+ *
+ * Contrast, WCAG 2.x, measured:
+ *   ink on white 19.6:1 · muted on white 5.4:1 · muted on grey 4.7:1
+ *   muted-dark on ink 7.8:1 · coral on ink 6.4:1 · on-coral on coral 6.4:1
+ *   coral-text on white 5.3:1 · coral-text on grey 4.6:1
+ *   coral on white 3.1:1 and on grey 2.7:1: never use --ld-coral for text on light grounds.
+ * ========================================================================== */
+
+/* Font: free, self-hosted. In the Astro site:
+ *   npm i @fontsource-variable/archivo
+ *   @import "@fontsource-variable/archivo/wdth.css";         (weight 100-900 AND width 62-125%)
+ *   @import "@fontsource-variable/archivo/wdth-italic.css";  (italics, for the book)
+ * The plain index.css has no width axis, so the condensed display lines would silently fail. */
+
+:root {
+  /* Colour: four grounds and one accent */
+  --ld-ink:         #0b0b0c;  /* text on light; the black ground */
+  --ld-white:       #ffffff;  /* the main ground */
+  --ld-grey:        #efefed;  /* the quiet ground */
+  --ld-muted:       #6a6a6a;  /* secondary text on white or grey */
+  --ld-muted-dark:  #a3a3a3;  /* secondary text on black */
+  --ld-soft-dark:   #d6d6d6;  /* body copy on black */
+  --ld-line:        #dedede;  /* hairlines on light */
+  --ld-line-dark:   #2a2a2d;  /* hairlines on black */
+  --ld-coral:       #ff5a47;  /* fills, rules, the pen. Text only on black. */
+  --ld-coral-text:  #c8321f;  /* any coral TEXT on white or grey */
+  --ld-on-coral:    #160604;  /* text and pen strokes on a coral fill */
+
+  /* Type: one family */
+  --ld-font: "Archivo Variable", "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ld-stretch-display: 72%;   /* condensed, for caps display lines */
+  --ld-stretch-statement: 84%; /* semi-condensed, for long sentence-case headlines */
+  --ld-stretch-text: 100%;     /* everything people read */
+
+  --ld-size-hero:      clamp(54px, 8.4vw, 134px);  /* h1, caps */
+  --ld-size-display:   clamp(46px, 6.4vw, 100px);  /* section h2, caps, up to 6 words */
+  --ld-size-statement: clamp(40px, 5.6vw, 88px);   /* h2 of 7+ words, sentence case */
+  --ld-size-quote:     clamp(30px, 3.4vw, 54px);   /* featured quote */
+  --ld-size-kicker:    clamp(20px, 2.2vw, 30px);   /* the line above the hero h1 */
+  --ld-size-title:     clamp(23px, 2vw, 29px);     /* h3, card titles */
+  --ld-size-claim:     clamp(20px, 1.7vw, 25px);   /* numbered claims */
+  --ld-size-lede:      clamp(18px, 1.4vw, 21px);
+  --ld-size-body:      17px;
+  --ld-size-reading:   19px;                       /* book chapters */
+  --ld-size-small:     14px;
+  --ld-size-label:     15px;
+
+  --ld-leading-display: 0.9;
+  --ld-leading-statement: 0.98;
+  --ld-leading-body: 1.55;
+  --ld-leading-reading: 1.65;
+
+  /* Layout */
+  --ld-max:      1360px;                    /* content width */
+  --ld-gutter:   clamp(18px, 4vw, 56px);    /* side padding */
+  --ld-section:  clamp(80px, 10vw, 140px);  /* vertical padding of a section */
+  --ld-measure:  66ch;                      /* reading column */
+
+  /* Rules: the structure is drawn with lines, not boxes */
+  --ld-rule-heavy: 3px;  /* top of a card, column, quote or claim */
+  --ld-rule-label: 2px;  /* the line that runs after a section label */
+  --ld-rule-hair:  1px;  /* list rows */
+
+  /* Shape */
+  --ld-radius-pill: 999px;  /* buttons and tags only */
+  --ld-radius-none: 0;      /* photos, cards, sections: square */
+
+  /* Motion */
+  --ld-ease-pen:   cubic-bezier(.6, .1, .2, 1);
+  --ld-time-pen:   1.1s;   /* the pen draws itself once, when 60% visible */
+  --ld-time-hover: .2s;
+  --ld-time-drift: 22s;    /* the hero photo settles from 112% to 100% */
+}

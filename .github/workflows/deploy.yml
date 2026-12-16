@@ -25,8 +25,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      # Hidden redesign. Built from its own branch into dist/preview so the
-      # root site is the main build, unchanged. Do not check this branch out
+      # Root build is the live site. /preview is rebuilt from
+      # cursor/restructure-thesis-site-799e for later book releases:
+      # noindex, and no analytics beacon. Do not check that branch out
       # as the root of the job.
       - uses: actions/checkout@v4
         with:
