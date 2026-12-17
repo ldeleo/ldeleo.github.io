@@ -3,7 +3,7 @@ import { getCollection, render } from "astro:content";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import { SITE_URL } from "@/lib/constants";
 import { BOOK_HREF, BOOK_TITLE, BOOK_TOPICS, bookNeighbors } from "@/data/book";
-import { canonicalUrl } from "@/lib/meta";
+import { bookOgImageUrl, canonicalUrl } from "@/lib/meta";
 import { formatTopicDate, keepCompound, readingMinutes, topicHeadings, workingDefinition } from "@/lib/topic";
 import ShareSelection from "@/components/book/ShareSelection.astro";
 import TopicRail from "@/components/book/TopicRail.astro";
@@ -60,6 +60,7 @@ const jsonLd = {
   title={pageTitle}
   description={entry.data.description}
   path={path}
+  ogImage={entry.data.slug.startsWith("ai-native/") ? bookOgImageUrl() : undefined}
   lang={entry.data.lang}
   author={entry.data.author}
   datePublished={entry.data.datePublished}
