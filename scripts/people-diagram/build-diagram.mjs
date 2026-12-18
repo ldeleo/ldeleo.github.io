@@ -1,4 +1,4 @@
-// Offline generator: hand-drawn "One system, built around people" diagram.
+// Offline generator: hand-drawn "One system, anchored by criteria" diagram.
 // rough.js for wobbly ink, opentype.js to turn text into paths (no font at runtime).
 import fs from "node:fs";
 import { createRequire } from "node:module"; const require = createRequire(import.meta.url); const rough = require("roughjs/bundled/rough.cjs.js");
@@ -177,14 +177,14 @@ function build(L) {
     if (n.icon === "reviews") out.push(person(n.x + dx - 28 * kk, top, kk), magnifier(n.x + dx + 8 * kk, top - 12 * kk, kk));
   });
 
-  // centre: People
+  // centre: Criteria, with people smaller underneath
   out.push(`<circle cx="${cx}" cy="${cy}" r="${centerR - 3}" fill="${PAPER}"/><circle cx="${cx}" cy="${cy}" r="${centerR - 3}" fill="${SOFT}"/>`);
   out.push(toSvg(gen.circle(cx, cy, centerR * 2, { roughness: 1.4, seed: nextSeed(), bowing: 1.2, }), { stroke: RUST, sw: 3.2, fill: RUST }));
   const fk = centerR / 96;
   out.push(person(cx - 24 * fk, cy - 14 * fk, 1.5 * fk, RUST));
   out.push(espresso(cx + 34 * fk, cy - 18 * fk, 1.2 * fk));
-  out.push(text("People", cx, cy + 38 * fk + centerSize * 0.1, centerSize, INK));
-  out.push(text("criteria", cx, cy + 38 * fk + centerSize * 0.1 + centerSize * 0.6, centerSize * 0.6, INK));
+  out.push(text("Criteria", cx, cy + 38 * fk + centerSize * 0.1, centerSize, INK));
+  out.push(text("people", cx, cy + 38 * fk + centerSize * 0.1 + centerSize * 0.6, centerSize * 0.6, INK));
 
   return `<svg class="${L.cls}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="diagram-people-title" aria-describedby="diagram-people-desc" focusable="false">
     <defs>${GL.defs.join('')}</defs>

@@ -61,6 +61,7 @@ export function bookNeighbors(slug: string): { prev: BookLink; next?: BookLink }
   const norm = (value: string) => value.replace(/\/$/, "");
   const index = BOOK_TOPICS.findIndex((topic) => topic.href && norm(topic.href) === norm(`/${slug}`));
   const book: BookLink = { title: "The book", href: BOOK_HREF };
+  const introduction: BookLink = { title: "Introduction", href: "/ai-native/introduction/" };
   if (index < 0) {
     const first = BOOK_TOPICS.find((topic) => topic.href);
     return { prev: book, next: first?.href ? { title: first.title, href: first.href } : undefined };
@@ -71,7 +72,7 @@ export function bookNeighbors(slug: string): { prev: BookLink; next?: BookLink }
   const nextPublished = later.find((topic) => topic.href);
   const nextTopic = nextPublished ?? later[0];
   return {
-    prev: prevPublished ? toLink(prevPublished) : book,
+    prev: prevPublished ? toLink(prevPublished) : index === 0 ? introduction : book,
     next: nextTopic ? toLink(nextTopic) : undefined,
   };
 }

@@ -1,4 +1,4 @@
-Generator for the landing diagram ("One system, built around people").
+Generator for the landing diagram ("One system, anchored by criteria").
 
     npm i --no-save roughjs opentype.js
     node scripts/people-diagram/build-diagram.mjs <outdir>

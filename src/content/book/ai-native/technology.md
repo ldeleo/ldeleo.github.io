@@ -4,11 +4,11 @@ book: "The AI-Native Company"
 topic: "Technology"
 slug: "ai-native/technology"
 lang: "en"
-description: "The memory of an AI-native company: where it lives, who can read and write it, and how agents connect to it. It starts with my own setup, a second brain, and ends with a team that shares its memory a different way."
+description: "The memory and the piping of an AI-native company: where the memory lives, who can read and write it, and how agents connect to it. It starts with my own setup, a second brain, and ends with a team that shares its memory a different way."
 author: "Lorenzo de Leo"
 datePublished: "2026-12-01"
 dateModified: "2026-12-17"
-version: "v1.1"
+version: "v1.0"
 keyPoints:
   - "Every company needs a memory its people and its agents somehow share. A second brain is one form of it. One agent that the whole team talks to is another, and with more than one person it can be the easier path."
   - "One shared memory ends the broken telephone: I explain something once, and every agent, including one I connect next year, starts from it. The agents are the part I can swap."
@@ -16,17 +16,14 @@ keyPoints:
   - "Start from the goal, not the tool. The goal sets the criteria, and the criteria shape the second brain. Not everything has to connect to it."
   - "None of this is plug and play. Expect to invest a lot of time and some money early, and keep track of it: the investment should fall over time while the value rises."
 changelog:
-  - version: "v1.1"
-    date: "2026-12-17"
-    note: "A modular account of an agent, with the new shelf illustration, a note on Obsidian, how the graph works, the content-loop anecdote, clearer headings, and a new part on how a team second brain could work."
   - version: "v1.0"
-    date: "2026-12-09"
+    date: "2026-12-17"
     note: "First public edition. My own setup, a second brain, and how the agents connect to it. A short set of ideas for trying one. A team that runs with one shared agent and no second brain."
 ---
 
 # Technology
 
-In [Definition](/ai-native/definition/#my-working-definition) I described a company's infrastructure as three parts: its members, a memory they share, and the flows that move the work between them. [Organization](/ai-native/organization/) is about the members and the flows. This lens is about the memory.
+In [Definition](/ai-native/definition/#my-working-definition) I described a company's infrastructure as three parts: its members, a memory they share, and the flows that move the work between them. [Organization](/ai-native/organization/) is about the members and the flows. This lens is about the memory and the piping.
 
 Every organization has one. In a team of people it is a mix of shared folders and what people tell each other in messages and meetings. An AI-native company can keep that same shape, with an agent in the middle that everyone talks to. Or it can build one memory outside any agent, which every person and every agent reads and writes. That is called a second brain, and it is what I built. There may be other ways I haven't seen. What a company can't do without is the memory itself, in some form its people and its agents share.
 
@@ -75,7 +72,7 @@ The platform was another story. It broke all the time, and I was spending more h
 <figure class="book-illustration">
   <picture>
     <source srcset="/images/book/technology/folder-moved.webp" type="image/webp" />
-    <img src="/images/book/technology/folder-moved.webp" width="1280" height="720" alt="A small robot carries a thick folder of papers from an old computer on the left desk to a newer computer on the right. A moka pot sits on the right desk. The papers stay stacked." loading="lazy" decoding="async" />
+    <img src="/images/book/technology/folder-moved.jpg" width="1280" height="720" alt="A small robot carries a thick folder of papers from an old computer on the left desk to a newer computer on the right. A moka pot sits on the right desk. The papers stay stacked." loading="lazy" decoding="async" />
   </picture>
   <figcaption class="diagram-caption">The folder moved to the new desk. The papers inside it stayed intact.</figcaption>
 </figure>
@@ -155,9 +152,9 @@ On top of the four layers sits the protocol, and it matters as much as the files
 <figure class="book-illustration">
   <picture>
     <source srcset="/images/book/technology/step5-protocol.webp" type="image/webp" />
-    <img src="/images/book/technology/step5-protocol.jpg" width="1280" height="720" alt="The same townhouse, with agents at the door reading a plaque of house rules." loading="lazy" decoding="async" />
+    <img src="/images/book/technology/step5-protocol.jpg" width="1280" height="720" alt="The same townhouse, with people and an agent at the door reading a plaque of house rules." loading="lazy" decoding="async" />
   </picture>
-  <figcaption class="diagram-caption">The protocol. Every agent reads the house rules before it comes in.</figcaption>
+  <figcaption class="diagram-caption">The protocol. Every member, person or agent, reads the house rules before coming in.</figcaption>
 </figure>
 
 It does two jobs. It describes how the system is designed: what each layer is, where each kind of fact lives, which agents exist and what each may write. And it tells every agent how to behave inside it. A new agent reads a "read me first" manual before anything else. Some of the rules in mine:
@@ -177,7 +174,7 @@ I am the only human inside this system. Advisors and collaborators work with me 
 
 ### A closer look
 
-The layers are the skeleton. The details below are the ones I'm asked about most. The first five are choices behind the design, and the last three are about how it works day to day.
+The layers are the skeleton. The details below are the ones I think matter most. The first five are choices behind the design, and the last three are about how it works day to day.
 
 #### Start from the goal, not the tool
 

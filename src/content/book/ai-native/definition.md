@@ -7,7 +7,7 @@ lang: "en"
 description: "Three kinds of company, and the third is AI-native: one hybrid system with humans and agents at its core, where agents carry the execution and humans own the judgment. Seven questions for seeing it from the inside."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-13"
-dateModified: "2026-12-10"
+dateModified: "2026-12-17"
 version: "v1.0"
 keyPoints:
   - "There are three kinds of company: people do all the work, people use AI as a tool, or people and agents work as one system. Many of the startups I meet are the second kind."
@@ -16,7 +16,7 @@ keyPoints:
   - "How a company is built doesn’t show from the outside, so you have to ask. The useful answer is the last time something actually happened, not the company’s policy."
 changelog:
   - version: "v1.0"
-    date: "2026-12-09"
+    date: "2026-12-17"
     note: "First public edition. Three kinds of company. The working definition. Seven questions for looking at a company from the inside. Other people’s definitions, with the nine sources in an appendix."
 ---
 
@@ -52,7 +52,7 @@ Here is that third kind in one sentence, the definition I use:
 
 Put another way, AI sits at the level of infrastructure: it is part of how the company itself is built, not only part of the product or the service it sells.
 
-Infrastructure is a big word, so here is what I mean by it. A company's infrastructure has three parts: its members, a memory they share, and the flows that move the work between them. Every company has all three. In a traditional company the members are people, the memory is a mix of shared folders and what people tell each other, and the flows follow the org chart. In an AI-native company, people and agents are both members, and they work from the same memory. The next two lenses take the parts one at a time: [Organization](/ai-native/organization/) looks at the members and the flows, and [Technology](/ai-native/technology/) at the memory.
+Infrastructure is a big word, so here is what I mean by it. A company's infrastructure has three parts: its members, a memory they share, and the flows that move the work between them. Every company has all three. In a traditional company the members are people, the memory is a mix of shared folders and what people tell each other, and the flows follow the org chart. In an AI-native company, people and agents are both members, and they work from the same memory. The next two lenses take the parts one at a time: [Organization](/ai-native/organization/) looks at the members and the flows, and [Technology](/ai-native/technology/) at the memory and the piping.
 
 The picture is the one from the [Introduction](/ai-native/introduction/). The three parts of that infrastructure are on it: the members are the people and agents, the shared memory is the band around the loop, and the flows are the steps the loop runs. Here I read it against the sentence.
 
@@ -62,11 +62,9 @@ Each part of the sentence is doing a job. *One hybrid system* means people and a
 
 A loop that closes fast, where what the company learns from a customer, a mistake or a result flows back into what it does next in days rather than quarters, is what a hybrid system makes possible. I treat that speed as a result to look for rather than as part of the definition, and one of the [seven questions](#seven-questions-only-the-inside-of-a-company-can-answer) further down asks about it.
 
-The shared memory, which the picture labels shared context, can take more than one form. Mine is a set of files that every agent reads and writes. A team can also hold it in the working memory of one agent that everyone talks to, and the Technology lens compares the two.
+The shared memory, which the picture labels shared context, can take more than one form. Mine is a set of files that every agent reads and writes. A team can also hold it in the working memory of one agent that everyone talks to, and the [Technology](/ai-native/technology/) lens compares the two.
 
 <mark class="book-mark">AI-native is a degree, not a badge.</mark> Companies sit at different points along the way, and the direction a company is moving in matters as much as where it stands today.
-
-The definition pairs with a bet about competition, which I make in the [Introduction](/ai-native/introduction/#spine): AI-native isn't the moat, it's the fastest way to build one. A competitor can copy the design. What it can't copy is what the system has learned, its context and its criteria, and the design is what lets that build up.
 
 ## Words that sit next to it
 
@@ -104,13 +102,13 @@ I read nine sources closely. They fall into three groups, ordered from what an o
 
 All three views are useful, and I use each of them when I look at a company. My definition belongs to the third group. It is the one I want to take further, because it describes something the first two can't show on their own: whether the company itself is built differently. Each source, in its own words and with what I take from it, is in the [appendix](#appendix-the-nine-sources-one-by-one).
 
-## Three cases, seen through this lens
+## What you can see from the outside (and what you can't)
 
-None of these is a finished model of an AI-native company. Each one shows one part of the definition in the real world.
+Companies rarely publish how they actually run, so from the outside you never see a full AI-native setup. You only see pieces of the definition showing up in public: execution moving to agents, a hybrid loop outside software, or what breaks when the human role is cut too far.
 
-- **Anthropic (2026): AI moving into how the company produces what it sells.** Anthropic wasn't founded this way. The AI worked its way into how the company produces what it sells. As of May 2026, more than 80% of the code it merges was authored by Claude, up from the low single digits before Claude Code ([Anthropic](https://www.anthropic.com/institute/recursive-self-improvement); [VentureBeat](https://venturebeat.com/technology/anthropic-says-80-of-its-new-production-code-is-now-authored-by-claude-how-your-enterprise-can-keep-up)). By November 2026, over 90% of the changes merged into its core codebase were written by Claude, with human guidance ([Anthropic, November 9, 2026](https://www.anthropic.com/claude-fable-and-mythos-5-2)). The two figures are not measured the same way. Both are self-reported, and both cover code, not the whole company.
-- **Crosby (2025): a hybrid human-and-agent system in a non-software business.** Crosby is a law firm. It sells contract review, not an AI tool. Its own description is *"a hybrid AI law firm"* that combines *"the speed and intelligence of AI with the safety of lawyers-in-the-loop"* ([Crosby, June 2025](https://crosby.ai/blog/introducing-crosby-the-worlds-first-hybrid-law-firm)). Agents take the first pass, flag common issues and prepare redlines, while its attorneys focus on strategic decisions. It builds a knowledge base for each customer that becomes more bespoke over time ([Sequoia](https://sequoiacap.com/article/partnering-with-crosby-a-law-firm-at-the-speed-of-ai)). Lawyers and agents share the work and the context, and the lawyers own the judgment. It looks like the same kind of hybrid system, in a profession that runs on judgment.
-- **Klarna (2024 to 2025): automating without getting the human role right breaks quality.** In its first month, its AI assistant handled two-thirds of customer service chats ([Klarna, February 27, 2024](https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/)). Klarna later brought humans back for more of the work, and said AI had helped it shrink its workforce ([CNBC](https://www.cnbc.com/2025/05/14/klarna-ceo-says-ai-helped-company-shrink-workforce-by-40percent.html)). The CEO said cost had been *"a too predominant evaluation factor"* and quality suffered, and a spokesperson later said the remark referred to outsourced human agents ([Silicon Republic](https://www.siliconrepublic.com/machines/klarna-ai-hiring-humans-forrester)). Getting the human part right is part of the system, not a retreat from it.
+- **Anthropic: AI moving into how the company produces what it sells.** Anthropic wasn't founded this way. The AI worked its way into how the company produces what it sells. As of May 2026, more than 80% of the code it merges was authored by Claude, up from the low single digits before Claude Code ([Anthropic](https://www.anthropic.com/institute/recursive-self-improvement); [VentureBeat](https://venturebeat.com/technology/anthropic-says-80-of-its-new-production-code-is-now-authored-by-claude-how-your-enterprise-can-keep-up)). By November 2026, over 90% of the changes merged into its core codebase were written by Claude, with human guidance ([Anthropic, November 9, 2026](https://www.anthropic.com/claude-fable-and-mythos-5-2)). The two figures are not measured the same way. Both are self-reported, and both cover code, not the whole company.
+- **Crosby: a hybrid human-and-agent system in a non-software business.** Crosby is a law firm. It sells contract review, not an AI tool. Its own description is *"a hybrid AI law firm"* that combines *"the speed and intelligence of AI with the safety of lawyers-in-the-loop"* ([Crosby, June 2025](https://crosby.ai/blog/introducing-crosby-the-worlds-first-hybrid-law-firm)). Agents take the first pass, flag common issues and prepare redlines, while its attorneys focus on strategic decisions. It builds a knowledge base for each customer that becomes more bespoke over time ([Sequoia](https://sequoiacap.com/article/partnering-with-crosby-a-law-firm-at-the-speed-of-ai)). Lawyers and agents share the work and the context, and the lawyers own the judgment. It looks like the same kind of hybrid system, in a profession that runs on judgment.
+- **Klarna: automating without getting the human role right breaks quality.** In its first month, its AI assistant handled two-thirds of customer service chats ([Klarna, February 27, 2024](https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/)). Klarna later brought humans back for more of the work, and said AI had helped it shrink its workforce ([CNBC](https://www.cnbc.com/2025/05/14/klarna-ceo-says-ai-helped-company-shrink-workforce-by-40percent.html)). The CEO said cost had been *"a too predominant evaluation factor"* and quality suffered, and a spokesperson later said the remark referred to outsourced human agents ([Silicon Republic](https://www.siliconrepublic.com/machines/klarna-ai-hiring-humans-forrester)). Getting the human part right is part of the system, not a retreat from it.
 
 None of these cases is settled by what the company sells or when it was founded. What separates them is how the work is split between people and agents, and from the outside you can only see fragments of that. That is why you have to ask.
 
@@ -146,7 +144,9 @@ Two limits are worth stating. The questions don't tell you whether a company is 
 
 ## What stays when the label fades
 
-I expect the label to fade. What will be left is the design question: how do people and agents work as one hybrid system, and what does that system learn?
+I expect the label to fade, the same way "internet company" did. First "AI company" will stop saying anything useful, and then "AI-native" will follow it, because soon there will be no other way to build and run a company. What looks complex today, or like something only pioneers bother with, will become the default, and not building this way will mean starting behind.
+
+What stays after the label disappears is the harder question: whether a standard will emerge for how these companies are put together, both in the technology they run on and in how the organization is structured. We are a long way from any standard. That is why it is not too early to start exploring what actually works, which is what the next two lenses do: [Organization](/ai-native/organization/) looks at how the work and the roles change, and [Technology](/ai-native/technology/) looks at the shared memory and the piping underneath.
 
 ## Appendix: the nine sources, one by one
 

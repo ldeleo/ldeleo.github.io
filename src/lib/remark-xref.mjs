@@ -272,7 +272,7 @@ const CTA = {
   },
   starter: {
     id: "invite-starter",
-    text: "If you try any of this, post where you got stuck and tag me, and say which question I should add to the list.",
+    text: "If you try any of this, post where you got stuck and tag me, and say which idea I should add to the list.",
     x: "@LorenzodeLeo_ I tried starting a second brain. I got stuck on: …",
     linkedin: "Lorenzo de Leo, I tried starting a second brain. I got stuck on: …",
   },

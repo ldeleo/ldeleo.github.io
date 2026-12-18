@@ -8,7 +8,7 @@ description: "How a company is organized when it is built for people and agents 
 author: "Lorenzo de Leo"
 datePublished: "2026-11-16"
 dateModified: "2026-12-17"
-version: "v1.1"
+version: "v1.0"
 keyPoints:
   - "My first setup was an agent in every box of an org chart. It copied the old model, broken telephone included. Now I’d start from the goals and the work, then decide who does each piece."
   - "A person’s job moves from doing the work to setting the criteria, making the calls and reviewing. One named person answers for each result."
@@ -16,11 +16,8 @@ keyPoints:
   - "Nobody has a settled way to measure what the work of people and agents is worth. The measures that hold up best describe a workflow, not a person."
   - "Workflows are measured on speed. The company is measured on acceleration: whether it keeps getting faster."
 changelog:
-  - version: "v1.1"
-    date: "2026-12-17"
-    note: "Design is now its own half, with the roles set out, including a validator. Measurement uses a clearer heading hierarchy, notes the slow return, and adds the workflow-return fraction and a speed and acceleration visual."
   - version: "v1.0"
-    date: "2026-12-10"
+    date: "2026-12-17"
     note: "First public edition. How I’d design a company of people and agents: the work before the chart, what a person’s job becomes, and a job that didn’t exist. Then how to measure what the work is worth: where each common measure falls short, a first measure, and speed and acceleration."
 ---
 
@@ -39,9 +36,9 @@ It didn't work. Each agent knew only its own corner, so they had to pass work to
 <figure class="book-illustration">
   <picture>
     <source srcset="/images/book/technology/broken-telephone.webp" type="image/webp" />
-    <img src="/images/book/technology/broken-telephone.jpg" width="1280" height="720" alt="Four small robots in a row hold tin-can telephones to their ears, joined by strings, below an org chart of empty boxes. Above them, a drawing is passed along: a house, then a barn, then a barn turning into a horse, then a horse. The last robot is smiling." loading="lazy" decoding="async" />
+    <img src="/images/book/technology/broken-telephone.jpg" width="1280" height="720" alt="Four small robots in a row hold tin-can telephones joined by dashed strings: the first two hold their cans at chest level, the third talks into his can, and the fourth holds his can to his ear with a happy smile. Speech bubbles above them pass a drawing along: a house, then a barn, then a barn sprouting horse legs, head, and tail, then a horse." loading="lazy" decoding="async" />
   </picture>
-  <figcaption class="diagram-caption">Agents passing messages along the org chart did what people do. Each hand-off lost or bent a little of the message, until what arrived at the end was broken.</figcaption>
+  <figcaption class="diagram-caption">Agents passing messages from box to box did what people do. Each hand-off lost or bent a little of the message, until what arrived at the end was broken.</figcaption>
 </figure>
 
 I was using a new tool to copy an old model. An org chart is drawn for people. Each box is a role, because one person can't be the marketing expert and the finance expert at once, and each line says who reports to whom. An agent can be both. The reason for the boxes was gone, and I had kept the boxes.
@@ -87,7 +84,7 @@ A fourth column, who answers for the result, would say the same thing in every r
 
 ### What a person's job becomes
 
-Those last two columns, where I decide and who answers, are where my own job now sits, and the clearest example I have is the first row, my writing. I don't sit down to write posts. My agents capture my calls, my email and my conversations with them, which is where I think out loud about what I've read and what I've seen. Every day, Deborah, the agent that runs my publishing, goes through that material looking for anything worth publishing, and brings it to me as a draft. This book started that way.
+Those last two things, where I decide and who answers for the result, are where my own job now sits, and the clearest example I have is the first row, my writing. I don't sit down to write posts. My agents capture my calls, my email and my conversations with them, which is where I think out loud about what I've read and what I've seen. Every day, Deborah, the agent that runs my publishing, goes through that material looking for anything worth publishing, and brings it to me as a draft. This book started that way.
 
 So most of a writer's work, finding the idea, shaping it and drafting it, happens without me. I sit at the two ends of the loop. At the start, the thinking is mine, and drafts in my name say only what I've said or done. At the end, I decide: I approve, cut or rewrite. I still rewrite a good share of what Deborah drafts, and every rewrite shows the system what good looks like to me, so it learns my criteria from it. I'd keep that last step even if the drafts were perfect. I get to do my job, and what's publishable arrives almost as a present.
 
