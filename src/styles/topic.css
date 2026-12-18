@@ -127,7 +127,7 @@ body.is-reading .enya-header {
 }
 
 .topic-prose h2.spine-title {
-  margin: 2.4rem 0 1.15rem;
+  margin: 3.25rem 0 1.15rem;
   font-size: clamp(1.45rem, 2.4vw, 1.9rem);
   line-height: 1.28;
 }
@@ -615,8 +615,8 @@ body.is-reading .enya-header {
   align-content: start;
   margin-top: 0;
 }
-.book-landing .topic-prose > h2:first-of-type {
-  margin-top: 0;
+.book-landing .topic-prose > h2.spine-title {
+  margin-top: 3.25rem;
 }
 
 .rail-block {
@@ -1360,4 +1360,88 @@ body.is-reading {
 .book-progress a[aria-current="page"] {
   color: var(--ld-ink);
   font-weight: 700;
+}
+
+/* Stacked fraction (workflow return) and the three-step row
+   (speed and acceleration; individual brains, validator, team brain).
+   Both sit on the existing .formula card. */
+.formula-fraction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.formula-fraction .frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+}
+
+.formula-fraction .frac-num {
+  padding: 0 0.5rem 0.4rem;
+}
+
+.formula-fraction .frac-den {
+  padding: 0.4rem 0.5rem 0;
+  border-top: var(--ld-rule-label) solid currentColor;
+}
+
+.formula-fraction .frac-num,
+.formula-fraction .frac-den {
+  overflow-wrap: break-word;
+}
+
+.formula-levels {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.formula-levels .level {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  text-align: center;
+}
+
+.formula-levels .level-sym {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.formula-levels .level-name {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.formula-levels .level-desc {
+  font-size: var(--ld-size-small);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.formula-levels .level-arrow {
+  align-self: center;
+  flex: 0 0 auto;
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+@media (max-width: 640px) {
+  .formula-levels {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .formula-levels .level-arrow {
+    transform: rotate(90deg);
+  }
 }

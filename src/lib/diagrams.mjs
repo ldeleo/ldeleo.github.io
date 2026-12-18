@@ -30,28 +30,6 @@ const ink = "currentColor";
 const sans = "var(--font-sans)";
 const serif = "var(--font-serif)";
 
-function systemPicture(kind) {
-  const wide = kind === "wide";
-  const file = wide ? "system-wide" : "system-stack";
-  const width = wide ? 1280 : 864;
-  const height = wide ? 720 : 1152;
-  const alt = wide
-    ? "A hand-drawn loop. Agents prepare, a person decides, agents carry it out, and a person reviews. Below the loop, a notebook and a folder are labeled shared context."
-    : "The same diagram, stacked for a narrow screen: the loop of people and agents, then a notebook and a folder labeled shared context.";
-  return `<picture class="diagram-${kind}">
-  <source srcset="${asset(`/images/book/definition/${file}.webp`)}" type="image/webp" />
-  <img src="${asset(`/images/book/definition/${file}.jpg`)}" width="${width}" height="${height}" alt="${alt}" loading="lazy" decoding="async" />
-</picture>`;
-}
-
-function systemWide() {
-  return systemPicture("wide");
-}
-
-function systemStack() {
-  return systemPicture("stack");
-}
-
 function timelineWide(labelId, captionId) {
   return svg(
     "diagram-wide",
@@ -103,15 +81,6 @@ function timelineStack(labelId, captionId) {
 }
 
 const FIGURES = {
-  system: {
-    title: "One hybrid system",
-    description:
-      "People and agents work as one hybrid system, in a loop. Agents carry the execution; a person decides and a person reviews, because humans own the judgment. Under the loop, shared context is drawn as a notebook and a folder: whatever people and agents both read and write.",
-    caption:
-      "One hybrid system: people and agents share one loop. A person decides and a person reviews. Shared context is whatever they both read and write.",
-    wide: systemWide,
-    stack: systemStack,
-  },
   timeline: {
     title: "How the definition moved",
     description:
@@ -124,20 +93,20 @@ const FIGURES = {
 };
 
 /**
- * The landing diagram, "One system, built around people". It is drawn offline
+ * The landing diagram, "One system, anchored by criteria". It is drawn offline
  * (hand-drawn ink paths, text converted to outlines) so it renders the same
  * everywhere, with no web font and no script. Source and generator:
  * scripts/people-diagram/. Colors follow the reading theme with ink-pen fallbacks.
  */
 export function peopleDiagramHtml() {
   const id = "diagram-people";
-  const title = "One system, built around people";
+  const title = "One system, anchored by criteria";
   const description =
-    "A circle labeled People, with criteria underneath, sits at the center. Around it, one loop runs clockwise through four steps: agents prepare, a person decides, agents carry it out, a person reviews. A dashed band around the loop is labeled shared context.";
+    "Criteria sit in the middle, supplied by people. Agents prepare and carry the work out. A person decides and a person reviews. The dashed band is the shared context.";
   const caption =
-    "People sit in the middle and supply the criteria. Agents prepare and carry the work out. A person decides and a person reviews. The dashed band is the shared context.";
+    "Criteria sit in the middle, supplied by people. Agents prepare and carry the work out. A person decides and a person reviews. The dashed band is the shared context.";
   const alt =
-    "A hand-drawn circle. People and criteria sit in the center. Around them, clockwise: robots labeled agents prepare, people labeled a person decides, robots labeled agents carry it out, and people labeled a person reviews. A dashed ring is labeled shared context.";
+    "Criteria sit in the middle, supplied by people. Agents prepare and carry the work out. A person decides and a person reviews. The dashed band is the shared context.";
   const picture = (kind) => `<picture class="diagram-${kind}">
   <source srcset="${asset("/images/book/people-system.webp")}" type="image/webp" />
   <img src="${asset("/images/book/people-system.jpg")}" width="1280" height="720" alt="${alt}" loading="lazy" decoding="async" />
@@ -157,6 +126,5 @@ export function diagramHtml(name, caption) {
   const id = `diagram-${name}`;
   const wide = figure.wide(`${id}-title`, `${id}-desc`);
   const stack = figure.stack(`${id}-title`, `${id}-desc`);
-  const extra = name === "system" ? "diagram-system" : "";
-  return frame(id, figure.title, figure.description, caption || figure.caption, wide, stack, extra);
+  return frame(id, figure.title, figure.description, caption || figure.caption, wide, stack);
 }

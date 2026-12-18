@@ -74,7 +74,6 @@ const hostQuotes = [
           </p>
           <div class="ld-actions ld-actions--under">
             <a class="ld-btn" href={CTA_HREF}>{CTA_FULL}</a>
-            <p class="ld-base-line">Based in Miami. English, Spanish and Italian.</p>
           </div>
         </div>
       </div>
@@ -216,7 +215,7 @@ const hostQuotes = [
     </div>
   </section>
 
-  <CtaBand showBase={false} />
+  <CtaBand />
 </SiteLayout>
 
 <style>
@@ -224,12 +223,6 @@ const hostQuotes = [
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
-  }
-  .ld-base-line {
-    margin: 0;
-    font-family: var(--ld-font);
-    font-size: 16px;
-    line-height: 1.45;
   }
   .ld-sessions-lead {
     max-width: 60ch;

@@ -127,9 +127,9 @@
 .ld-cta{background:var(--ld-coral);color:var(--ld-on-coral);padding-block:clamp(96px,12vw,150px);border-top:0}
 .ld-cta .ld-statement{font-size:clamp(48px,6.4vw,92px);max-width:12ch;color:var(--ld-on-coral)}
 .ld-cta p{font-family:var(--ld-font);font-size:20px;line-height:1.55;max-width:42rem;margin-top:36px}
-.ld-cta .ld-actions{margin-top:40px}
+.ld-cta .ld-actions{margin-top:40px;flex-direction:column;align-items:flex-start;gap:14px}
 .ld-cta .ld-btn{background:var(--ld-ink);color:#fff}
-.ld-cta small{font-family:var(--ld-font);font-size:16px;color:var(--ld-on-coral)}
+.ld-cta small{display:block;margin:0;font-family:var(--ld-font);font-size:16px;line-height:1.45;color:var(--ld-on-coral)}
 
 .ld-chapter{display:grid;grid-template-columns:minmax(0,72ch) minmax(280px,560px);grid-template-areas:"lead ." "top fig" "rest fig";column-gap:clamp(40px,5vw,88px);row-gap:0;align-items:start;justify-content:space-between;padding-top:72px;margin-top:72px;border-top:1px solid var(--ld-line)}
 .ld-chapter:first-child{margin-top:96px}
