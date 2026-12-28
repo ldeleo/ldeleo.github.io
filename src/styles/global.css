@@ -40,6 +40,11 @@ body {
   background: rgba(255, 90, 71, 0.4);
 }
 
+.ld-cta ::selection {
+  background: var(--ld-ink);
+  color: #fff;
+}
+
 a {
   color: inherit;
   text-underline-offset: 0.18em;
