@@ -43,7 +43,9 @@ It didn't work. Each agent knew only its own corner, so they had to pass work to
 
 I was using a new tool to copy an old model. An org chart is drawn for people. Each box is a role, because one person can't be the marketing expert and the finance expert at once, and each line says who reports to whom. An agent can be both. The reason for the boxes was gone, and I had kept the boxes.
 
-It is still the way I see it done most often. A company takes the org chart it already has and puts an agent in each box: a CFO agent, a CMO agent, a support agent where the support team used to sit. Sometimes that means a person replaced by an agent, a human CFO swapped for an agent CFO. More often the people stay where they are, and each of them builds agentic assistants named after a role, or the company ends up with a mix of the two. Either way the shape of the company stays what it was, including the parts that were already awkward. The agents get added to the structure, and the structure itself never gets questioned. That is where most of what they make possible gets lost. A cook who is handed an ingredient that didn't exist before doesn't just stir it into yesterday's dish, because it changes what is worth cooking. <mark class="book-mark">A new ingredient usually changes the recipe.</mark>
+It is still the way I see it done most often. A company takes the org chart it already has and puts an agent in each box: a CFO agent, a CMO agent, a support agent where the support team used to sit. Sometimes that means a person replaced by an agent, a human CFO swapped for an agent CFO. More often the people stay where they are, and each of them builds agentic assistants named after a role, or the company ends up with a mix of the two. Either way the shape of the company stays what it was, including the parts that were already awkward.
+
+The agents get added to the structure, and the structure itself never gets questioned. That is where most of what they make possible gets lost. A cook who is handed an ingredient that didn't exist before doesn't just stir it into yesterday's dish, because it changes what is worth cooking. <mark class="book-mark">A new ingredient usually changes the recipe.</mark>
 
 Part of the reason the recipe stays the same is that the change is hard to see from the surface. From the outside, it's easy to look at a setup like mine and call it a fancier contact list, or to say "I already do that without AI," and at the surface both are true. The difference is underneath. When AI works at the level of infrastructure, it changes how the work flows and what the same resources can get done. An agent in each box of the old chart keeps the surface and leaves that part untouched.
 
@@ -69,7 +71,9 @@ Building around goals doesn't mean one agent for each goal. The match works in b
 
 A single goal can be carried by more than one agent. Keeping an accurate file on everyone I deal with is one goal, but writing a file and checking it are two different pieces of work. An agent that checks its own work has the same blind spots it had when it did the work, much as a person proofreading their own text reads what they meant to write. A second agent with the job of checking catches what the first one missed.
 
-It also works the other way: one agent can cover many projects of the same kind. I don't build a separate agent for each startup I look at. One agent that reviews all of them sees more cases, and each case teaches it something about the next one. That doesn't contradict having different agents for different kinds of work. Reviewing startups and paying invoices are different goals with different criteria, so they get different agents. Many startups are the same kind of work, so they share one. What decides how the agents are drawn is the goal and the kind of work, not the person and not the project.
+It also works the other way: one agent can cover many projects of the same kind. I don't build a separate agent for each startup I look at. One agent that reviews all of them sees more cases, and each case teaches it something about the next one. That doesn't contradict having different agents for different kinds of work. Reviewing startups and paying invoices are different goals with different criteria, so they get different agents. Many startups are the same kind of work, so they share one.
+
+What decides how the agents are drawn is the goal and the kind of work, not the person and not the project.
 
 Here is part of that list for my own work.
 
@@ -86,7 +90,9 @@ A fourth column, who answers for the result, would say the same thing in every r
 
 Those last two things, where I decide and who answers for the result, are where my own job now sits, and the clearest example I have is the first row, my writing. I don't sit down to write posts. My agents capture my calls, my email and my conversations with them, which is where I think out loud about what I've read and what I've seen. Every day, Deborah, the agent that runs my publishing, goes through that material looking for anything worth publishing, and brings it to me as a draft. This book started that way.
 
-So most of a writer's work, finding the idea, shaping it and drafting it, happens without me. I sit at the two ends of the loop. At the start, the thinking is mine, and drafts in my name say only what I've said or done. At the end, I decide: I approve, cut or rewrite. I still rewrite a good share of what Deborah drafts, and every rewrite shows the system what good looks like to me, so it learns my criteria from it. I'd keep that last step even if the drafts were perfect. I get to do my job, and what's publishable arrives almost as a present.
+So most of a writer's work, finding the idea, shaping it and drafting it, happens without me. I sit at the two ends of the loop. At the start, the thinking is mine, and drafts in my name say only what I've said or done. At the end, I decide: I approve, cut or rewrite. I still rewrite a good share of what Deborah drafts, and every rewrite shows the system what good looks like to me, so it learns my criteria from it.
+
+I'd keep that last step even if the drafts were perfect. Approving, cutting or rewriting is where I decide what is good enough to go out in my name, and that decision stays mine even when the draft needs no change. I get to do my job, and what's publishable arrives almost as a present.
 
 The loop publishes my thinking, not other people's business. A founder's numbers and plans stay in the fund's records, and before any real story goes out, the question is who publishing it exposes.
 
@@ -96,9 +102,11 @@ By the way, this publishing loop is only a few weeks old, and I'm not optimizing
 
 That is the shift I expect in most jobs in a company built this way. <mark class="book-mark">A person's job moves from doing the work to setting the criteria, making the calls, reviewing, and catching what the system misses.</mark>
 
-A natural question at this point is what people do with the time that frees up. When someone asked me that on stage, my answer was that if you give me six free hours, I'm going to work more. The reason is gratification. Doing something complex in a fraction of the time feels good, and the reward now comes sooner, so I want more of it. That's where the hours I get back go. More of that work is strategic now and less of it is repetitive, and more of my day goes to what actually matters. So AI isn't making me idle. It's making me more productive, and it's making the work more satisfying. We are far from a world run on AI, and I won't predict exactly how it turns out, but I can already see the signs: I don't see a lazy future, I see a more productive one.
+A natural question at this point is what people do with the time that frees up. When someone asked me that on stage, my answer was that if you give me six free hours, I'm going to work more. The reason is gratification. Doing something complex in a fraction of the time feels good, and the reward now comes sooner, so I want more of it. That's where the hours I get back go. More of that work is strategic now and less of it is repetitive, and more of my day goes to what actually matters. So AI isn't making me idle. It's making me more productive, and it's making the work more satisfying.
 
-What doesn't move to the agents, however much they take on, is answering for the result: every workflow still needs one named person who stands behind what it produces.
+We are far from a world run on AI, and I won't predict exactly how it turns out, but I can already see the signs: I don't see a lazy future, I see a more productive one.
+
+What doesn't move to the agents, however much they take on, is answering for the result. Every workflow still needs one named person who stands behind what it produces. In my writing, agents find the idea, shape it and draft it, and I approve, cut or rewrite before anything goes out. When something is published in my name, it is mine to answer for.
 
 ### New roles, and old roles with a new scope
 
@@ -106,11 +114,21 @@ If each job shifts this way, the roles around them shift too. Some are old roles
 
 Before the three roles I'd name, one clarification about what a role is. A role is not a headcount. At the start, one person can hold several of them, and in a small company that person is often a founder. Later the roles can move to co-founders, to new hires, to agents, or to a mix, and they don't have to move together.
 
-**The design role.** This is the job that didn't exist. For a long time, designing a company was a project. You drew the structure, maybe with consultants, put it in place and went back to work, and the design held for years because the tools underneath it barely moved. That no longer holds. As I said at the start of this lens, there is no standard way yet of working with AI, and I'm not sure there will ever be one. The tools and workflows keep moving, and with AI a company can build its own tools and even its own software, almost for free and fitted to exactly how it works. I may be pushing that to an extreme, and it won't be true for every company, but I expect it to be true for AI-native ones. Building gets cheap; owning what you built doesn't. And all of it moves faster than any consulting engagement.
+**The design role.** This is the job that didn't exist. For a long time, designing a company was a project. You drew the structure, maybe with consultants, put it in place and went back to work, and the design held for years because the tools underneath it barely moved. That no longer holds.
+
+There is no standard way yet of working with AI, and I'm not sure there will ever be one. The tools and workflows keep moving, and all of it moves faster than any consulting engagement.
+
+With AI, a company can build its own tools and even its own software, almost for free and fitted to exactly how it works. I may be pushing that to an extreme, and it won't be true for every company, but I expect it to be true for AI-native ones.
+
+**Building gets cheap; owning what you built doesn't.** Once a company has built its own tools, someone has to keep them working and change them as the tools and workflows around them move.
 
 So the design of the company stops being a project and becomes a job. That is less of a burden than it sounds. A project ends, and then the company lives with whatever was decided, even when the world around it has changed. A job keeps the design in step with the company. Nobody thinks of selling as a project the company finishes once, because the market keeps moving. How the company works now keeps moving too.
 
-The job is the design of how the company works: what it is trying to achieve, the workflows that get it there, who does each piece, a person or an agent, and with which tools. It mixes IT, AI research, coaching and organizational design, but it starts from the goals, not from the technology. The risk with a technical profile is building things because the technology is cool. The specialist parts can be outsourced or given to agents. What whoever holds the role can't do without is an understanding of where the business is going, and enough of both sides, the people and the machines, to know which experiments are worth running. Where the company is going is the founders' call. The role needs to understand that direction well enough to design how the company gets there, which is one reason it so often starts with a founder.
+The job is the design of how the company works: what it is trying to achieve, the workflows that get it there, who does each piece, a person or an agent, and with which tools. It mixes IT, AI research, coaching and organizational design, but it starts from the goals, not from the technology.
+
+The risk with a technical profile is building things because the technology is cool. The specialist parts can be outsourced or given to agents. What whoever holds the role can't do without is an understanding of where the business is going, and enough of both sides, the people and the machines, to know which experiments are worth running.
+
+The role so often starts with a founder because where the company is going is the founders' call. The role needs to understand that direction well enough to design how the company gets there.
 
 I didn't set out to write one, but this book is in a way the manual for that role. And since the role starts with the founders, it's a manual for them first.
 
@@ -118,13 +136,25 @@ I see the role growing in three steps.
 
 **The founders own it.** I wouldn't hire for it, or hand it to a consultant, at the start. The design of the company is too critical and too close to how the founders think. They should learn enough to do it themselves.
 
-**Agents help, and the founder decides.** This is the step I'm at. I was already doing this job, and it's a big part of why I'm writing this book. Then I gave it an agent: a coach whose goal is to make me more effective. I named it Kurt Coach-ain. (I like rock-and-roll inspired names for my agents, like Jimmy Landrix and Dad Grohl.) Once a company is hybrid, coaching only the human is weaker coaching. A coach has to work on three things: the person, the AI system the person works with, and how the two work together, because a lot of what can get better sits in how they fit. So the coaching can't stop at me. It looks at the organization around me and at its structure, suggests changes, and keeps searching for ideas and tools that might fit how I work. The coaching agent runs on the same infrastructure as my other agents. What makes it a coach is its criteria: the others are judged on the work they do, and it is judged on how the work gets done. The agent doesn't hold the role. I do, and the judgment stays mine. Giving it an agent made the role official: something I see and talk to every day, not an idea I get back to when I have time. It's still new, so I'll report on it as it runs.
+**Agents help, and the founder decides.** This is the step I'm at. I was already doing this job, and it's a big part of why I'm writing this book. Then I gave it an agent: a coach whose goal is to make me more effective. I named it Kurt Coach-ain. (I like rock-and-roll inspired names for my agents, like Jimmy Landrix and Dad Grohl.)
 
-**A senior person owns it.** When the company grows, with more people, more systems and more agents, the role outgrows the founders' week. Then it becomes a job for a senior person, a co-founder or a hire, with or without agents of their own, who owns its judgment. It should report to the founders and carry real weight, not sit with a consultant or in a support function. Whoever holds it decides how AI-native the company stays as it scales, and that becomes the company's engine to grow faster than others.
+Once a company is hybrid, coaching only the human is weaker coaching. A coach has to work on three things: the person, the AI system the person works with, and how the two work together, because a lot of what can get better sits in how they fit. So the coaching can't stop at me. It looks at the organization around me and at its structure, suggests changes, and keeps searching for ideas and tools that might fit how I work.
+
+What makes it a coach is its criteria. The coaching agent runs on the same infrastructure as my other agents. The others are judged on the work they do, and it is judged on how the work gets done.
+
+The agent doesn't hold the role. I do, and the judgment stays mine. It suggests changes, and I decide which ones to make.
+
+Giving it an agent made the role official: something I see and talk to every day, not an idea I get back to when I have time. It's still new, so I'll report on it as it runs.
+
+**A senior person owns it.** When the company grows, with more people, more systems and more agents, the role outgrows the founders' week. Then it becomes a job for a senior person, a co-founder or a hire, with or without agents of their own, who owns its judgment. It should report to the founders and carry real weight, not sit with a consultant or in a support function.
+
+Whoever holds it decides how AI-native the company stays as it scales, and that becomes the company's engine to grow faster than others. As the company grows, the way it works has to keep changing with it. The person who owns that redesign is what lets those changes keep happening, instead of leaving the company on a design that fitted an earlier size.
 
 It is a different job from a COO's. A COO runs the company as it's designed. This role keeps redesigning it.
 
-How the role fits with everyone else is the part I can't write down yet, because I don't think it has been done. Everyone should still own their own workflows, and a role whose job is to keep redesigning them could become a bottleneck, or take that ownership away. If everything about the role could be written down, it would be an execution job. It's a judgment job, and it keeps changing because the company does. The tension is the reason the role exists: it is there to deal with it on purpose, before it turns into a problem.
+How the role fits with everyone else is the part I can't write down yet, because I don't think it has been done. Everyone should still own their own workflows, and a role whose job is to keep redesigning them could become a bottleneck, or take that ownership away.
+
+If everything about the role could be written down, it would be an execution job. It's a judgment job, and it keeps changing because the company does. The tension is the reason the role exists: it is there to deal with it on purpose, before it turns into a problem.
 
 How to measure this role is at the [end of this lens](#speed-and-acceleration), after the measures it depends on.
 
@@ -132,7 +162,9 @@ How to measure this role is at the [end of this lens](#speed-and-acceleration), 
 
 I see signs that this shift is already reaching recruiting. Sarah Orlando and Meg Sahni of Radical Ventures wrote that founders in their portfolio are hiring an AI-native Chief of Staff as one of the first hires, someone who learns a function, automates most of it, and hires only for what's left ([Sarah Orlando and Meg Sahni, "Your Next Chief of Staff Should Manage Agents, Not Calendars," Dec 14, 2026](https://www.linkedin.com/pulse/your-next-chief-staff-should-manage-agents-calendars-sarah-orlando-7gmgc/)). I read it as a sign of where things are going, not as a template.
 
-**The validator.** The third role is also an old one with a new scope. Companies have long had someone who guards their standards, often under a title like head of governance. In a company where people and agents write into a shared system, that role gets a new job: reviewing what enters the shared system and guarding its standards, so that a mistake one agent writes down doesn't become a fact that every other person and agent repeats. Agents can do much of the checking. A person sets the standard and answers for what gets in. A role like this has mostly lived in large organizations. I think we may start seeing a version of it in much smaller startups than before, because as soon as a small team shares a system with its agents, it has the problem the role exists to solve. [Technology](/ai-native/technology/#two-setups-with-different-jobs) describes where the validator sits in a shared setup.
+**The validator.** The third role is also an old one with a new scope. Companies have long had someone who guards their standards, often under a title like head of governance. In a company where people and agents write into a shared system, that role gets a new job: reviewing what enters the shared system and guarding its standards, so that a mistake one agent writes down doesn't become a fact that every other person and agent repeats. Agents can do much of the checking. A person sets the standard and answers for what gets in.
+
+A role like this has mostly lived in large organizations. I think we may start seeing a version of it in much smaller startups than before, because as soon as a small team shares a system with its agents, it has the problem the role exists to solve. [Technology](/ai-native/technology/#two-setups-with-different-jobs) describes where the validator sits in a shared setup.
 
 ### From one person to a team
 
@@ -142,9 +174,19 @@ The first thing that changes is where the roles sit. I talked with a small start
 
 The two setups distribute the roles differently. Around one shared agent, the roles gather in one place. Someone has to own that agent: what it is allowed to do, what it passes to whom, and what it should never do without asking. That is close to the Chief of Staff's job, and the validator's work sits right next to it, because everything the team knows goes through the same agent. When each person has their own agents, the roles spread out. Each person sets the criteria for their own agents, and the hard part moves to the places where their work meets: what passes into the shared system, and how each person's agents learn what the others' agents already know. Neither is right in general. What matters is that the team knows which one it chose, and where its roles ended up because of that.
 
-The second thing that changes is what overlap costs. My rule for a founding team is older than AI. I call it <mark class="book-mark">the minimum viable team: the smallest group that covers the main areas of the business, with as little overlap as possible</mark>, so everybody has a real job. Agents change how many people that takes. They don't change the coverage, because execution can be handed to an agent and answering for the result can't. Overlap also means something new. Between people it used to be insurance: a second person who could cover the same ground. When two of them both thought they owned a decision, the clash surfaced slowly, in a meeting or an email thread, and got sorted out there. Agents don't wait for that meeting. They act at once on whatever they are told, so two people who both think they decide is a problem that shows up the same day. The question I ask a team is [the sixth of the seven](/ai-native/definition/#seven-questions-only-the-inside-of-a-company-can-answer): what breaks first if volume goes 10x? I want the answer to be a point of judgment or trust, not "we'd hire in every function."
+The second thing that changes is what overlap costs. My rule for a founding team is older than AI. I call it <mark class="book-mark">the minimum viable team: the smallest group that covers the main areas of the business, with as little overlap as possible</mark>, so everybody has a real job.
 
-The third thing that changes is how the team learns. Earlier I described the loop behind my writing, with Deborah: every rewrite shows the system what good looks like to me. Call that the criteria loop. It teaches the system what a good output is. A team needs a second loop, which I'd call the workflow loop. It doesn't look at the output. It changes how the work itself is organized: who does what, which step an agent owns, and what gets dropped. The two are different, because you can have sharp criteria inside a clunky workflow. Every draft can be excellent and still pass through three people who don't need to see it. The criteria loop would never notice. Only the workflow loop would, and in a hybrid team it is the loop that keeps refining how people and agents work together.
+Agents change how many people a minimum viable team needs. They don't change the coverage, because execution can be handed to an agent and answering for the result can't.
+
+Overlap also means something new. Between people it used to be insurance: a second person who could cover the same ground. When two of them both thought they owned a decision, the clash surfaced slowly, in a meeting or an email thread, and got sorted out there. Agents don't wait for that meeting. They act at once on whatever they are told, so two people who both think they decide is a problem that shows up the same day.
+
+The third thing that changes is how the team learns. A hybrid team needs two loops.
+
+The first is the criteria loop. Earlier I described the loop behind my writing, with Deborah: every rewrite shows the system what good looks like to me. It teaches the system what a good output is.
+
+The second is the workflow loop. It doesn't look at the output. It changes how the work itself is organized: who does what, which step an agent owns, and what gets dropped. In a hybrid team it is the loop that keeps refining how people and agents work together.
+
+You can have sharp criteria inside a clunky workflow. Every draft can be excellent and still pass through three people who don't need to see it. The criteria loop would never notice. Only the workflow loop would.
 
 The two loops run on similar mechanics: something gets tried, a person reviews it, and the system changes. That is why there is another reading. You can also think of them as two faces of one learning system, one looking at what the work produces and the other at how it is produced. Whether they are two loops or one is a question of framing more than of practice, and I'll leave it open. For running a team, I find it more useful to treat them as two, because they tend to have different owners: the criteria loop belongs to whoever owns a workflow, and the workflow loop is much of what the design role does.
 
@@ -216,7 +258,9 @@ The third rung counts what comes out: lines of code, pull requests, documents, t
 
 Volume, though, is not value, and the best research on software teams shows how the two come apart. Google's 2025 DORA report found that AI adoption is now associated with teams shipping more changes, but also with more instability in what they ship ([DORA 2025](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report)). More code reaches production, and more of it breaks. A measure that rewards volume rewards both halves of that finding equally.
 
-There is also a quieter problem with this rung, which is that people are poor judges of their own speed. In 2025, METR, a research group that evaluates AI systems, ran a randomized trial with experienced open-source developers. With AI tools, they took 19% longer to finish their tasks, even though they believed they had been faster ([METR, July 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)). When METR tried to repeat the study in 2026, it ran into an unexpected obstacle. Many developers now declined to take part, because the study asked them to do some tasks without AI and they no longer wanted to work that way. METR concluded that its new data was "an unreliable signal" ([METR, February 2026](https://metr.org/blog/2026-02-24-uplift-update/)). The baseline every before-and-after comparison depends on, people doing the work without AI, is disappearing.
+There is also a quieter problem with this rung, which is that people are poor judges of their own speed. In 2025, METR, a research group that evaluates AI systems, ran a randomized trial with experienced open-source developers. With AI tools, they took 19% longer to finish their tasks, even though they believed they had been faster ([METR, July 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)). When METR tried to repeat the study in 2026, it ran into an unexpected obstacle. Many developers now declined to take part, because the study asked them to do some tasks without AI and they no longer wanted to work that way. METR concluded that its new data was "an unreliable signal" ([METR, February 2026](https://metr.org/blog/2026-02-24-uplift-update/)).
+
+The baseline every before-and-after comparison depends on, people doing the work without AI, is disappearing. Without that before, a company can still count what came out, but it cannot show what the same work would have looked like without the tools.
 
 #### Cost per task
 
@@ -244,7 +288,9 @@ This rung fits a company built as a system that learns, the kind I describe in [
 
 The top rung is the one investors already read: revenue, or better, gross profit, divided by the number of people. It is real money, and it is reported. Anthropic says its revenue per employee over the previous twelve months exceeded $6.6 million as of September 30, 2026, up from $1.4 million a year earlier ([Anthropic S-1](https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm)). Bessemer found that the fastest-growing AI startups it studied averaged $1.13 million of annual recurring revenue per employee in their first year, four to five times a typical software benchmark ([Bessemer, State of AI 2025](https://www.bvp.com/atlas/the-state-of-ai-2025)).
 
-Bessemer's own data shows why this rung isn't enough. The same group of startups averaged only about 25% gross margins, so a company can look lean on headcount while giving away most of each dollar to pay for the models underneath. And even when the margin is healthy, revenue per employee is a number about the whole company. It can tell you a company is efficient, but not which people, decisions or systems made it so.
+Bessemer's own data shows why this rung isn't enough. The same group of startups averaged only about 25% gross margins, so a company can look lean on headcount while giving away most of each dollar to pay for the models underneath.
+
+Even when the margin is healthy, revenue per employee is a number about the whole company. It can tell you a company is efficient, but not which people, decisions or systems made it so.
 
 ### What the ladder shows
 
@@ -252,7 +298,11 @@ Climbing the ladder, I notice a pattern. The lower rungs are easy to measure and
 
 The gap between individuals and companies shows up in survey data too. In McKinsey's 2026 State of AI survey, 80% of respondents said AI had improved their own productivity, but only 37% said it had any effect on their company's operating profit, about the same share as a year earlier ([McKinsey, August 25, 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)). People feel faster, and the company doesn't see it in its results. Economists have seen this before. In 1987 Robert Solow wrote that "you can see the computer age everywhere but in the productivity statistics," and the gains from computers took years of reorganization to show up ([Federal Reserve, Vice Chair Jefferson, November 13, 2026](https://www.federalreserve.gov/newsevents/speech/jefferson20261113a.htm)).
 
-The deeper reason the ladder stops short is simple. When agents do more of the execution, a person's value moves to two other places. The first is deciding what should exist: what to build, what is worth doing and what criteria the work has to meet. I wrote about criteria at more length in ["When building gets cheap, judgment is the company"](https://lorenzodeleo.substack.com/p/when-building-gets-cheap-judgment), because once cost stops filtering the options, criteria have to do that job. The second is catching what the agents miss. Sequoia's Julien Bek drew the same line from a different direction: "Writing code is mostly intelligence. Knowing what to build next is judgement" ([Sequoia, March 2026](https://sequoiacap.com/article/services-the-new-software)). The question of who decides, by what criteria and who answers for the result is what the definition leaves with people.
+The deeper reason the ladder stops short is simple. When agents do more of the execution, a person's value moves to two other places.
+
+The first is deciding what should exist: what to build, what is worth doing and what criteria the work has to meet. I wrote about criteria at more length in ["When building gets cheap, judgment is the company"](https://lorenzodeleo.substack.com/p/when-building-gets-cheap-judgment), because once cost stops filtering the options, criteria have to do that job.
+
+The second is catching what the agents miss. Sequoia's Julien Bek drew the same line from a different direction: "Writing code is mostly intelligence. Knowing what to build next is judgement" ([Sequoia, March 2026](https://sequoiacap.com/article/services-the-new-software)). The question of who decides, by what criteria and who answers for the result is what the definition leaves with people.
 
 Both kinds of human value are hard to see in the numbers, for the same reason. A good decision often shows up as work that was never done, such as the feature nobody built or the project that was stopped early. A good catch shows up as a failure that never reached a customer. Most measures count things that happened, and judgment mostly shows up in things that didn't.
 
@@ -286,13 +336,21 @@ The measure works at the level of a single workflow, such as closing the month's
 
 This is ordinary unit economics, applied per workflow. What I add is counting every hour of supervision, and keeping two records of judgment beside the number.
 
-Each part needs a definition. "Value of accepted outcomes" means value measured where the customer or the business feels it: revenue earned, cost avoided or risk removed, minus anything that had to be redone or that failed after delivery. "All human hours" includes every hour of review, correction and supervision, not just the hours spent doing the work. "Loaded cost" means what an hour of a person's time really costs the company, including benefits and overhead, not just salary. "Actual AI spend" means what the company really paid for tokens and tools, not a list price. The number I would watch is not the ratio in any one month but whether it improves from one period to the next, which brings Salim's rate of improvement into the measure.
+Each part needs a definition. "Value of accepted outcomes" means value measured where the customer or the business feels it: revenue earned, cost avoided or risk removed, minus anything that had to be redone or that failed after delivery. "All human hours" includes every hour of review, correction and supervision, not just the hours spent doing the work. "Loaded cost" means what an hour of a person's time really costs the company, including benefits and overhead, not just salary. "Actual AI spend" means what the company really paid for tokens and tools, not a list price.
+
+The number I would watch is not the ratio in any one month but whether it improves from one period to the next, which brings Salim's rate of improvement into the measure. A single month can move for reasons that have nothing to do with the workflow getting better.
 
 Beside that ratio I would keep two simple records, with no score attached. The first is a short log of the decisions people made about the workflow: what they chose to build, change or stop, and how each decision looked three months later. The second is a count of problems caught before they reached a customer, set against problems that got through. Neither record produces a number for anyone's performance review. Their purpose is to make the two human contributions visible next to the workflow's results, so that a conversation about a person starts from their decisions and their catches, not from how many tokens they burned.
 
-The flaws are real, and I can already see several. Putting a value on outcomes is the hardest part, and in many workflows it will be an estimate dressed up as a number. A team can make the ratio look better by choosing easy workflows or by quietly narrowing what counts as an outcome. The measure can't see new work with no obvious value yet, such as an experiment that may matter next year. Early on, while a team is rebuilding a workflow, the ratio will probably get worse before it gets better. And by design it says nothing direct about any individual, which will frustrate anyone who wants a number per person.
+The flaws are real, and I can already see several.
 
-The flaw I am least sure about is the last one, that the measure says nothing directly about individuals. My instinct is that in an AI-native company, a person's contribution should be judged through the workflows they shape rather than by a figure of their own.
+- Putting a value on outcomes is the hardest part, and in many workflows it will be an estimate dressed up as a number.
+- A team can make the ratio look better by choosing easy workflows or by quietly narrowing what counts as an outcome.
+- The measure can't see new work with no obvious value yet, such as an experiment that may matter next year.
+- Early on, while a team is rebuilding a workflow, the ratio will probably get worse before it gets better.
+- By design it says nothing direct about any individual, which will frustrate anyone who wants a number per person.
+
+The flaw I am least sure about is the last one, that the measure says nothing directly about individuals. My instinct is that in an AI-native company, a person's contribution should be judged through the workflows they shape rather than by a figure of their own. The measure is built around a workflow, so the place to look at a person is the workflows they shape, the decisions they made and what they caught.
 
 ### Could anyone actually calculate it?
 
@@ -312,11 +370,15 @@ None of these problems makes the measure pointless, but it does change what the 
 
 Accepting that a measure can only be good enough, rather than exact, leads me away from looking for a universal formula. The measures have to depend on the goal of each function, and the sensible place to begin is where the work is already counted and where a record from before AI exists.
 
-Some functions have been measured for decades. A customer service team already logs tickets, resolution times, re-opened cases and customer satisfaction. A sales team already tracks pipeline, conversion rates, deal size and the cost of acquiring a customer. A collections team knows how much it recovered and what it spent to recover it. In these functions, the shape of workflow return almost fills itself in. The outcome is a resolved ticket, a closed deal or a recovered payment, and the human and AI costs can be attached to it without inventing a new measurement system. The history of the research supports this. The best-known study of AI in customer support measured issues resolved per hour, and it found that the number rose by about 14 to 15% on average, with much larger gains for newer and less experienced agents. Stanford's 2026 AI Index reports that result, and makes the general point: the gains so far are "largest in structured, measurable work where outputs are easy to monitor" ([Stanford HAI, 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report/economy)).
+Some functions have been measured for decades. A customer service team already logs tickets, resolution times, re-opened cases and customer satisfaction. A sales team already tracks pipeline, conversion rates, deal size and the cost of acquiring a customer. A collections team knows how much it recovered and what it spent to recover it. In these functions, the shape of workflow return almost fills itself in. The outcome is a resolved ticket, a closed deal or a recovered payment, and the human and AI costs can be attached to it without inventing a new measurement system.
+
+The history of the research supports this. The best-known study of AI in customer support measured issues resolved per hour, and it found that the number rose by about 14 to 15% on average, with much larger gains for newer and less experienced agents. Stanford's 2026 AI Index reports that result, and makes the general point: the gains so far are "largest in structured, measurable work where outputs are easy to monitor" ([Stanford HAI, 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report/economy)).
 
 Other roles are not quantified by nature. Strategy, product direction, design, research and much of what managers do have no ticket count and no clean record of what the work looked like before AI. Forcing a ratio onto them would produce exactly the kind of estimate dressed up as a number that I warned about. For those roles I would accept a rougher, more qualitative judgment, built mostly from the two records above. The question becomes which decisions a person made, how they held up and what they caught, reviewed by people who understand the work, rather than a figure calculated by a dashboard.
 
-Putting the two kinds of function side by side suggests a practical order. A company can apply workflow return first in the functions that already have the data and a baseline, learn from it what the measure gets wrong, and only then decide how far it can stretch into the work that resists counting. The shape stays the same everywhere: value delivered, set against everything it took to deliver it, with human judgment kept visible beside the number. What changes from one function to the next is how each part gets measured, and how much precision the company can honestly claim.
+Putting the two kinds of function side by side suggests a practical order. A company can apply workflow return first in the functions that already have the data and a baseline, learn from it what the measure gets wrong, and only then decide how far it can stretch into the work that resists counting.
+
+The shape stays the same everywhere: value delivered, set against everything it took to deliver it, with human judgment kept visible beside the number. What changes from one function to the next is how each part gets measured, and how much precision the company can honestly claim.
 
 ### Speed and acceleration
 
@@ -358,11 +420,15 @@ I think this is where the advantage of an AI-native company really sits. Agents 
 
 The four questions below are not a second version of the [seven in Definition](/ai-native/definition/#seven-questions-only-the-inside-of-a-company-can-answer). Those ask how the company is built. These ask whether anyone running the company, or anyone looking at it, can see what the work of people and agents is worth.
 
-A company's numbers rarely show how its work is done.
+A company's numbers rarely show how its work is done. Two companies can spend the same amount on AI, while only one of them has changed its workflows around it.
 
-The first is what the company spends on AI per person each month, and what that spending produced last quarter. Most people can answer the first half. Far fewer can answer the second, and how they handle that gap is the interesting part. The second is which workflow has been rebuilt around agents from start to finish, and what a finished outcome in that workflow costs now compared with before. The third is how they know the agents' work is right: who checks it, and how many mistakes got through last month. The fourth is what a top performer there does today that a top performer would not have done two years ago.
+The first is what the company spends on AI per person each month, and what that spending produced last quarter. Most people can answer the first half. Far fewer can answer the second, and how they handle that gap is the interesting part.
 
-The third question is about whether quality shows up as a number. Who signs for the result is a different question. It is the fourth of the [seven in Definition](/ai-native/definition/#seven-questions-only-the-inside-of-a-company-can-answer).
+The second is which workflow has been rebuilt around agents from start to finish, and what a finished outcome in that workflow costs now compared with before.
+
+The third is how they know the agents' work is right: who checks it, and how many mistakes got through last month. This question is about whether quality shows up as a number. Who signs for the result is a different question. It is the fourth of the [seven in Definition](/ai-native/definition/#seven-questions-only-the-inside-of-a-company-can-answer).
+
+The fourth is what a top performer there does today that a top performer would not have done two years ago.
 
 I expect all of this to change. When a reader changes my mind, I'll update this page, record the change and the date in the changelog, and credit the reader with their permission.
 

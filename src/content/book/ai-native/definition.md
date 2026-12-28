@@ -32,7 +32,9 @@ The first is the traditional company, where people do all the work. Take somethi
 
 The second is the AI-enabled company (some say AI-enhanced), where people use AI as a tool. The same person asks an assistant to draft the update, and it takes a fraction of the time. That is a real improvement, and it is where many of the startups I meet are today. But the structure has not changed: the person still collects the numbers, remembers the context and sends the result, and the assistant often starts each task knowing only what it was just told.
 
-The third is the hybrid company, which is what this book calls AI-native. People and agents work as one system. Agents draw on the company's shared knowledge as the month closes, so the draft arrives with the numbers, the context and the open questions already in place. A person decides what the update should say and what it should leave out, agents send it, and a person reviews how it landed. What the company learned goes back into its shared knowledge, so next month starts from a better place. The person's job is no longer the old one done faster: it has become setting the criteria and making the calls.
+The third is the hybrid company, which is what this book calls AI-native. People and agents work as one system. Agents draw on the company's shared knowledge as the month closes, so the draft arrives with the numbers, the context and the open questions already in place. A person decides what the update should say and what it should leave out, agents send it, and a person reviews how it landed. What the company learned goes back into its shared knowledge, so next month starts from a better place.
+
+The person's job is no longer the old one done faster: it has become setting the criteria and making the calls. The person still has to decide what a good update looks like, so that the agents know what to prepare before the month closes.
 
 <figure class="book-illustration">
   <picture>
@@ -92,7 +94,7 @@ It helps to separate "AI-native" from the phrases that sit next to it. They ofte
 | AI-first | A direction | The company has decided AI will sit at the center | Whether it has arrived |
 | Agentic | A capability | The system takes actions, not only answers | Whether people and agents work from the same context, and where a person decides |
 | AI from day one | A start date | The company used AI from its first day | What it built differently because of that |
-| AI-native | How the company is built | Humans and agents at the core of one hybrid system: agents carry the execution, humans own the judgment | How far along it is: a degree, not a badge |
+| AI-native | How the company is built | Humans and agents at the core of one hybrid system: agents carry the execution, humans own the judgment | How far along it is |
 
 The first four phrases each describe something real, but none of them says how the company is built. That is the gap the definition fills.
 
@@ -134,7 +136,11 @@ Then:
 4. **Which decisions have a model in the loop, which never do, and who signs for the result?** The answer I listen for is what they decided not to automate, and who answers when the system is confidently wrong.
 5. **What does a new person's first month look like?** In an AI-native company you're onboarded into the system, not into someone's memory.
 6. **What breaks first if volume goes 10x tomorrow?** I want a specific bottleneck, usually a point of judgment or trust. "We'd hire in every function" tells me the structure hasn't changed.
-7. **If your models switched off for a month, what would stop? And if you changed provider next week, what would you lose?** If only a feature stops, AI sits on top of the company. If changing provider would cost everything, the intelligence is borrowed.
+7. **If your models switched off for a month, what would stop? And if you changed provider next week, what would you lose?**
+
+   If only a feature stops, AI sits on top of the company. The company can keep doing the work, and the model was an addition rather than the way the company is built.
+
+   If changing provider would cost everything, the intelligence is borrowed. What the company can do then depends on that provider, not on a system of its own.
 
 **You don't have to be born AI-native.**
 
@@ -148,13 +154,17 @@ The questions don't tell you whether a company is a good business: a company can
 
 [[cta:questions]]
 
-**One setup, seen from the inside.** I hold my own setup to the same questions, because it is the one I can see from the inside. In my setup the memory sits in one place every agent reads, I decide at fixed points, and the loop closes in days to weeks. How that setup is put together is in [Technology]. What travels is the method: a shared context, clear points where a person decides, and loops that close. An implementation built for one person will not map onto a clinic or a logistics company.
+**One setup, seen from the inside.** I hold my own setup to the same questions, because it is the one I can see from the inside. In my setup the memory sits in one place every agent reads, I decide at fixed points, and the loop closes in days to weeks. How that setup is put together is in [Technology].
+
+What travels is the method: a shared context, clear points where a person decides, and loops that close. An implementation built for one person will not map onto a clinic or a logistics company. The method can travel even when the setup cannot.
 
 [[cta:cases]]
 
 ## What stays when the label fades
 
-I expect the label to fade, the same way "internet company" did. First "AI company" will stop saying anything useful, and then "AI-native" will follow it, because soon there will be no other way to build and run a company. What looks complex today, or like something only pioneers bother with, will become the default, and not building this way will mean starting behind.
+I expect the label to fade, the same way "internet company" did. First "AI company" will stop saying anything useful, and then "AI-native" will follow it, because soon there will be no other way to build and run a company.
+
+What looks complex today, or like something only pioneers bother with, will become the default, and not building this way will mean starting behind. Once this way of building is ordinary, the companies that started earlier will already have the context and the habits that a late start has to build from scratch.
 
 What stays after the label disappears is the harder question: whether a standard will emerge for how these companies are put together, both in the technology they run on and in how the organization is structured. We are a long way from any standard. That is why it is not too early to start exploring what actually works, which is what the next two lenses do: [Organization](/ai-native/organization/) looks at how the work and the roles change, and [Technology](/ai-native/technology/) looks at the shared memory and the piping underneath.
 
