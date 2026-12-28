@@ -38,7 +38,6 @@ body {
 
 ::selection {
   background: rgba(255, 90, 71, 0.4);
-  color: var(--ld-ink);
 }
 
 a {
