@@ -7,7 +7,7 @@ lang: "en"
 description: "How a company is organized when it is built for people and agents together: start from the work, not the org chart. Then how to measure what that work is worth."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-16"
-dateModified: "2026-12-17"
+dateModified: "2026-12-28"
 version: "v1.0"
 keyPoints:
   - "My first setup was an agent in every box of an org chart. It copied the old model, broken telephone included. Now I’d start from the goals and the work, then decide who does each piece."
@@ -17,7 +17,7 @@ keyPoints:
   - "Workflows are measured on speed. The company is measured on acceleration: whether it keeps getting faster."
 changelog:
   - version: "v1.0"
-    date: "2026-12-17"
+    date: "2026-12-28"
     note: "First public edition. How I’d design a company of people and agents: the work before the chart, what a person’s job becomes, and a job that didn’t exist. Then how to measure what the work is worth: where each common measure falls short, a first measure, and speed and acceleration."
 ---
 

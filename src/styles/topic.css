@@ -19,8 +19,8 @@ body.is-reading main {
 }
 
 body.is-reading ::selection {
-  background: #efefed;
-  color: #0b0b0c;
+  background: rgba(255, 90, 71, 0.4);
+  color: var(--ld-ink);
 }
 
 body.is-reading :focus-visible {

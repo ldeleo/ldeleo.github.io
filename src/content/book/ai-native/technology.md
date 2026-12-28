@@ -7,7 +7,7 @@ lang: "en"
 description: "The memory and the piping of an AI-native company: where the memory lives, who can read and write it, and how agents connect to it. It starts with my own setup, a second brain, and ends with a team that shares its memory a different way."
 author: "Lorenzo de Leo"
 datePublished: "2026-12-01"
-dateModified: "2026-12-17"
+dateModified: "2026-12-28"
 version: "v1.0"
 keyPoints:
   - "Every company needs a memory its people and its agents somehow share. A second brain is one form of it. One agent that the whole team talks to is another, and with more than one person it can be the easier path."
@@ -17,7 +17,7 @@ keyPoints:
   - "None of this is plug and play. Expect to invest a lot of time and some money early, and keep track of it: the investment should fall over time while the value rises."
 changelog:
   - version: "v1.0"
-    date: "2026-12-17"
+    date: "2026-12-28"
     note: "First public edition. My own setup, a second brain, and how the agents connect to it. A short set of ideas for trying one. A team that runs with one shared agent and no second brain."
 ---
 

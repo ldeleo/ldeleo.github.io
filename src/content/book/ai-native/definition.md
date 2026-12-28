@@ -7,7 +7,7 @@ lang: "en"
 description: "Three kinds of company, and the third is AI-native: one hybrid system with humans and agents at its core, where agents carry the execution and humans own the judgment. Seven questions for seeing it from the inside."
 author: "Lorenzo de Leo"
 datePublished: "2026-11-13"
-dateModified: "2026-12-17"
+dateModified: "2026-12-28"
 version: "v1.0"
 keyPoints:
   - "There are three kinds of company: people do all the work, people use AI as a tool, or people and agents work as one system. Many of the startups I meet are the second kind."
@@ -16,7 +16,7 @@ keyPoints:
   - "How a company is built doesn’t show from the outside, so you have to ask. The useful answer is the last time something actually happened, not the company’s policy."
 changelog:
   - version: "v1.0"
-    date: "2026-12-17"
+    date: "2026-12-28"
     note: "First public edition. Three kinds of company. The working definition. Seven questions for looking at a company from the inside. Other people’s definitions, with the nine sources in an appendix."
 ---
 
