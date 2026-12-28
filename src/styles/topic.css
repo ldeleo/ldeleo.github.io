@@ -1360,6 +1360,37 @@ body.is-reading {
   color: var(--ld-ink);
   font-weight: 700;
 }
+.book-progress a:hover {
+  color: var(--ld-ink);
+}
+.book-progress-start {
+  margin: 0 0 0.85rem;
+}
+.book-progress-start a {
+  display: block;
+  padding: 3px 0;
+  font-family: var(--ld-font);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ld-muted);
+  text-decoration: none;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.book-progress-soon {
+  display: block;
+  padding: 3px 0;
+  font-family: var(--ld-font);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ld-muted);
+  cursor: default;
+}
+.book-progress .soon {
+  margin-left: 0.35rem;
+}
 
 /* Stacked fraction (workflow return) and the three-step row
    (speed and acceleration; individual brains, validator, team brain).

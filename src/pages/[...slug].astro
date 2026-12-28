@@ -2,11 +2,12 @@
 import { getCollection, render } from "astro:content";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import { SITE_URL } from "@/lib/constants";
-import { BOOK_HREF, BOOK_TITLE, BOOK_TOPICS, bookNeighbors } from "@/data/book";
+import { BOOK_HREF, BOOK_TITLE, bookNeighbors } from "@/data/book";
 import { bookOgImageUrl, canonicalUrl } from "@/lib/meta";
 import { formatTopicDate, keepCompound, readingMinutes, topicHeadings, workingDefinition } from "@/lib/topic";
 import ShareSelection from "@/components/book/ShareSelection.astro";
 import TopicRail from "@/components/book/TopicRail.astro";
+import BookProgress from "@/components/book/BookProgress.astro";
 
 export async function getStaticPaths() {
   const topics = await getCollection("book");
@@ -99,25 +100,7 @@ const jsonLd = {
             ))
           }
         </ol>
-        <div class="book-progress">
-          <p>Five lenses</p>
-          <ol>
-            <li>
-              <a href="/ai-native/introduction/">Intro</a>
-            </li>
-            {
-              BOOK_TOPICS.map((topic, index) => {
-                const href = topic.href ?? `/ai-native/#book-topic-${index}`;
-                const current = topic.href?.replace(/\/$/, "") === `/${entry.data.slug}`;
-                return (
-                  <li>
-                    <a href={href} aria-current={current ? "page" : undefined}>{topic.title}</a>
-                  </li>
-                );
-              })
-            }
-          </ol>
-        </div>
+        <BookProgress currentSlug={entry.data.slug} />
       </nav>
 
       <article>
@@ -144,6 +127,7 @@ const jsonLd = {
               ))
             }
           </ol>
+          <BookProgress currentSlug={entry.data.slug} />
         </details>
         <div class="topic-prose">
           <Content />

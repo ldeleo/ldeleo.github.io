@@ -1,0 +1,40 @@
+---
+import { BOOK_TOPICS } from "@/data/book";
+
+type Props = {
+  currentSlug?: string;
+};
+
+const { currentSlug = "" } = Astro.props;
+const current = currentSlug.replace(/\/$/, "");
+const introductionCurrent = current === "ai-native/introduction";
+---
+
+<nav class="book-progress" aria-label="Book chapters">
+  <div class="book-progress-start">
+    <a href="/ai-native/introduction/" aria-current={introductionCurrent ? "page" : undefined}>Introduction</a>
+  </div>
+  <p>Five lenses</p>
+  <ol>
+    {
+      BOOK_TOPICS.map((topic) => {
+        const published = Boolean(topic.href);
+        const isCurrent = published && topic.href?.replace(/\/$/, "") === `/${current}`;
+        return (
+          <li>
+            {published ? (
+              <a href={topic.href} aria-current={isCurrent ? "page" : undefined}>
+                {topic.title}
+              </a>
+            ) : (
+              <span class="book-progress-soon">
+                {topic.title}
+                <span class="soon">Coming soon</span>
+              </span>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>
