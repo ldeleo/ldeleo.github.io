@@ -25,7 +25,7 @@ changelog:
 
 In [Definition](/ai-native/definition/#my-working-definition) I set out what I mean by an AI-native company: one hybrid system with humans and agents at its core, where agents carry the execution and humans own the judgment. This lens is about how that company is organized. It has two parts. The first is the design: who does what, where a person decides, and which roles a company like this needs. The second is how to measure what the work is worth.
 
-<p class="part-divider" id="design">Design</p>
+<p class="part-divider" id="design">Part 1 · Design</p>
 
 ## I copied the org chart
 
@@ -160,7 +160,7 @@ How the role fits with everyone else is the part I can't write down yet, because
 
 If everything about the role could be written down, it would be an execution job. It's a judgment job, and it keeps changing because the company does. The tension is the reason the role exists: it is there to deal with it on purpose, before it turns into a problem.
 
-How to measure this role is at the [end of this lens](#speed-and-acceleration), after the measures it depends on.
+How this role is measured is in [Speed and acceleration](#speed-and-acceleration), at the start of the second part.
 
 ### An AI-native Chief of Staff
 
@@ -200,13 +200,49 @@ The two loops run on similar mechanics: something gets tried, a person reviews i
 
 In my setup the criteria loop closes in days to weeks, and the daily scan behind my writing sets its rhythm. How a team sets the rhythm of its workflow loop, so that what it learns this week changes how it works next week, is the question I'd most like to see answered by someone running one.
 
-<p class="part-divider" id="measuring-the-work">Measuring the work</p>
+<p class="part-divider" id="measuring-the-work">Part 2 · Measuring the work</p>
 
 The question that comes right after the design is the one I have not been able to settle: if agents do more and more of the work, how do you measure what that work is worth, especially per person? The rest of this lens is about that question, and it ends with [questions about the measurement](#what-id-ask-a-founder).
 
+## Speed and acceleration
+
+Think of what a company delivers as distance travelled. What the company has delivered by time t is f(t). Speed, f′(t), is how much a workflow delivers in a week, at what cost and at what quality. Acceleration, f″(t), is whether the company keeps getting faster.
+
+A company with high speed and no acceleration is doing well today, and anyone who is accelerating will overtake it. <mark class="book-mark">A company that accelerates is getting better at getting better:</mark> each change to how it works makes the next one easier to find, test and keep.
+
+Traditional startups can accelerate too, through better hires, playbooks and learning. Changing how a human-only company works means retraining people and rewriting habits, so that acceleration is slow and tends to flatten into a cruising speed.
+
+In an AI-native company, workflows and shared memory can be redesigned in days, and every improvement compounds across the people and agents using them.
+
+The first consequence is how the design role is measured. Whoever owns the design of the system owns acceleration for the whole company: choosing which workflow measures the company tracks, checking whether they still measure the right things, and seeing whether, taken together, they are rising faster than they were.
+
+<div class="formula formula-levels" role="group" aria-label="Three levels: f of t is what the company has delivered by time t. Its first derivative, f prime, is speed: how fast each workflow delivers, owned by whoever runs it. Its second derivative, f double prime, is whether the company keeps getting faster, owned by the design role.">
+  <div class="level">
+    <span class="level-sym">f(t)</span>
+    <span class="level-name">Output</span>
+    <span class="level-desc">what the company has delivered by time t</span>
+  </div>
+  <span class="level-arrow" aria-hidden="true">→</span>
+  <div class="level">
+    <span class="level-sym">f′(t)</span>
+    <span class="level-name">Speed</span>
+    <span class="level-desc">how fast each workflow delivers, owned by whoever runs it</span>
+  </div>
+  <span class="level-arrow" aria-hidden="true">→</span>
+  <div class="level">
+    <span class="level-sym">f″(t)</span>
+    <span class="level-name">Acceleration</span>
+    <span class="level-desc">whether the company keeps getting faster; owned by the design role</span>
+  </div>
+</div>
+
+The second consequence is that acceleration is a cleaner signal of how AI-native a company really is than any snapshot of speed. Anyone with a budget can buy speed with more tools or tokens. Sustained acceleration over time is much harder to fake.
+
+It is what I meant at the start of this book: being AI-native isn't the moat, it's the fastest way to build one.
+
 ## The question, as I heard it
 
-The question came back to me while I was listening to a podcast. On episode #308 of *Moonshots*, released on November 4, 2026, the hosts were talking about benchmarks: standardized tests that show whether an AI system is getting better at something people care about. Peter Diamandis suggested that a company could build a benchmark of its own, for the efficiency of its employees or for how fast its product improves. Salim Ismail answered that he and his team were already trying to track one: "economic value produced per unit of human involvement" ([Moonshots #308, around 37:05](https://www.youtube.com/watch?v=x09f_BuJsoY)).
+So how do you actually measure speed and acceleration? The question came back to me while I was listening to a podcast. On episode #308 of *Moonshots*, released on November 4, 2026, the hosts were talking about benchmarks: standardized tests that show whether an AI system is getting better at something people care about. Peter Diamandis suggested that a company could build a benchmark of its own, for the efficiency of its employees or for how fast its product improves. Salim Ismail answered that he and his team were already trying to track one: "economic value produced per unit of human involvement" ([Moonshots #308, around 37:05](https://www.youtube.com/watch?v=x09f_BuJsoY)).
 
 Dave Blundin picked the thread up a few seconds later and named the harder half of the problem. "The flip side of that is your token utilization," he said. "Like how efficient are your people in using AI? And that's a hairy one, but it's incredibly urgent. And even a coarse metric there would be extremely valuable to the world right now" ([around 37:40](https://www.youtube.com/watch?v=x09f_BuJsoY)). A token, for readers who haven't met the word, is the unit AI models are billed in, roughly a piece of a word. Counting tokens tells you how much AI a person used.
 
@@ -288,7 +324,7 @@ Quality measures have two weaknesses. They lag, because a defect may surface mon
 
 ### Rate of improvement
 
-The sixth rung measures change rather than level. Later in the same *Moonshots* episode, Salim described the question he asks the companies he works with: "How quickly does your system increase its own capability?" He went further, suggesting the benchmark should be "how quickly and how can you measure rate of improvement of your processes" rather than the process itself ([Moonshots #308, around 56:03](https://www.youtube.com/watch?v=x09f_BuJsoY)).
+The sixth rung measures change rather than level. This rung is acceleration for a single workflow. Later in the same *Moonshots* episode, Salim described the question he asks the companies he works with: "How quickly does your system increase its own capability?" He went further, suggesting the benchmark should be "how quickly and how can you measure rate of improvement of your processes" rather than the process itself ([Moonshots #308, around 56:03](https://www.youtube.com/watch?v=x09f_BuJsoY)).
 
 This rung fits a company built as a system that learns, the kind I describe in [Definition](/ai-native/definition/). A workflow where people and agents share one context should get better each time it runs, and a measure of that improvement rewards building the system rather than just using the tools. The weakness is that there is no common unit. One team's "rate of improvement" can't be compared with another's, which makes this rung easy to tell stories with and hard to check.
 
@@ -388,41 +424,7 @@ Putting the two kinds of function side by side suggests a practical order. A com
 
 The shape stays the same everywhere: value delivered, set against everything it took to deliver it, with human judgment kept visible beside the number. What changes from one function to the next is how each part gets measured, and how much precision the company can honestly claim.
 
-## Speed and acceleration
-
-Think of what a company delivers as distance travelled. What the company has delivered by time t is f(t). The first-level workflow measures track speed, f′(t): how much a workflow delivers in a week, at what cost and at what quality. Acceleration, f″(t), is whether the company keeps getting faster.
-
-A company with high speed and no acceleration is doing well today, and anyone who is accelerating will overtake it. <mark class="book-mark">A company that accelerates is getting better at getting better:</mark> each change to how it works makes the next one easier to find, test and keep.
-
-Traditional startups can accelerate too, through better hires, playbooks and learning. Changing how a human-only company works means retraining people and rewriting habits, so that acceleration is slow and tends to flatten into a cruising speed.
-
-In an AI-native company, workflows and shared memory can be redesigned in days, and every improvement compounds across the people and agents using them.
-
-The first consequence is how the design role is measured. Rate of improvement, the sixth rung, asks how quickly a system increases its own capability, and that is acceleration for one workflow. The design role owns it for the whole company: which measures the company uses at the first level, whether they still measure the right things, and whether, taken together, they are rising faster than they were.
-
-<div class="formula formula-levels" role="group" aria-label="Three levels: f of t is what the company has delivered by time t. Its first derivative, f prime, is speed, tracked by the first-level workflow measures. Its second derivative, f double prime, is whether the company keeps getting faster, owned by the design role.">
-  <div class="level">
-    <span class="level-sym">f(t)</span>
-    <span class="level-name">Output</span>
-    <span class="level-desc">what the company has delivered by time t</span>
-  </div>
-  <span class="level-arrow" aria-hidden="true">→</span>
-  <div class="level">
-    <span class="level-sym">f′(t)</span>
-    <span class="level-name">Speed</span>
-    <span class="level-desc">the first-level measures, owned by whoever runs each workflow</span>
-  </div>
-  <span class="level-arrow" aria-hidden="true">→</span>
-  <div class="level">
-    <span class="level-sym">f″(t)</span>
-    <span class="level-name">Acceleration</span>
-    <span class="level-desc">whether the company keeps getting faster; owned by the design role</span>
-  </div>
-</div>
-
-The second consequence is that acceleration is a cleaner signal of how AI-native a company really is than any snapshot of speed. Anyone with a budget can buy speed with more tools or tokens. Sustained acceleration over time is much harder to fake.
-
-It is what I meant at the start of this book: being AI-native isn't the moat, it's the fastest way to build one.
+Read against the opening of this part, workflow return is a reading of speed, f′(t), and whether that return keeps rising is acceleration, f″(t).
 
 <a id="what-id-ask-a-founder"></a>
 

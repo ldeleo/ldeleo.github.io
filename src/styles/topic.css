@@ -486,6 +486,15 @@ body.is-reading .enya-header {
   display: none;
 }
 
+.topic-toc a.toc-part {
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--read-ink);
+}
+
 .topic-toc-desktop a.toc-h3,
 .topic-toc-mobile a.toc-h3 {
   padding-left: 1.2rem;
@@ -1286,16 +1295,16 @@ body.is-reading {
   padding-top: 18px;
 }
 .topic-prose .part-divider {
-  margin: 3.4rem 0 0.4rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--ld-line);
+  margin: 3.8rem 0 0.55rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ld-coral);
   font-family: var(--ld-font);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 800;
   letter-spacing: 0.08em;
   line-height: 1.4;
   text-transform: uppercase;
-  color: var(--ld-muted);
+  color: var(--ld-ink);
   scroll-margin-top: 5.75rem;
 }
 .topic-prose mark,

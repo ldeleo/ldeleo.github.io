@@ -95,7 +95,7 @@ const jsonLd = {
           {
             headings.map((heading) => (
               <li>
-                <a class={heading.level > 2 ? `toc-h${heading.level}` : undefined} href={`#${heading.id}`}>{keepCompound(heading.text)}</a>
+                <a class={heading.level === 1 ? "toc-part" : heading.level > 2 ? `toc-h${heading.level}` : undefined} href={`#${heading.id}`}>{keepCompound(heading.text)}</a>
               </li>
             ))
           }
@@ -122,7 +122,7 @@ const jsonLd = {
             {
               headings.map((heading) => (
                 <li>
-                  <a class={heading.level > 2 ? `toc-h${heading.level}` : undefined} href={`#${heading.id}`}>{keepCompound(heading.text)}</a>
+                  <a class={heading.level === 1 ? "toc-part" : heading.level > 2 ? `toc-h${heading.level}` : undefined} href={`#${heading.id}`}>{keepCompound(heading.text)}</a>
                 </li>
               ))
             }

@@ -178,20 +178,19 @@ A second agent checks her work every day, because the agents I have used are poo
 
 The risk of a shared memory is noise. If several agents write freely, the memory fills with it, and then you stop using it.
 
-
-### A closer look
+## A closer look
 
 The layers are the skeleton. The details below are the ones I think matter most. The first five are choices behind the design, and the last three are about how it works day to day.
 
-#### Start from the goal, not the tool
+### Start from the goal, not the tool
 
 I did not design the files by listing fields. I started from my goal, which is ENYA, the fund I'm building, and asked what I wanted to be able to ask. For example: which investor would make a good co-investor for a given startup? The agent and I worked backward to what a file needed to hold to answer that. The goal set the criteria, and the criteria shaped the second brain. That order matters more than any tool choice.
 
-#### It doesn't need to be perfect
+### It doesn't need to be perfect
 
 It was incomplete at first, and it still is. When I told an agent I was spending a week in Guatemala and asked whom I should meet, it had no idea who I knew there, because I had never asked the files to record where people are. I added a location field, had an agent go back through the history to fill it in, and changed the protocol at the same time so every agent knew. That is the part I like about this kind of system. It doesn't need to be perfect on day one. Because the files are plain text, adding something later is usually simple, even retroactively. The important thing is to start.
 
-#### Work and personal in one brain
+### Work and personal in one brain
 
 At the beginning I was strict: the brain was for ENYA only. I wanted focus, I wanted it simple, and I didn't want personal data mixed into fund data. Months later I use it for personal things too, such as household logistics and shared calendars.
 
@@ -199,7 +198,7 @@ That still serves the goal. When the system makes the rest of my life run with l
 
 Two things made it possible. First, it happened gradually. I added personal material only once the system had proved itself robust enough. Second, the separation is built into the structure rather than left to good intentions. Personal material is marked as personal when it comes in, and work files aren't allowed to link into that area.
 
-#### Not everything belongs in it
+### Not everything belongs in it
 
 The same goal also decides what stays out. Instinct, Foe and Muse, three personal assistants I've been trying, are not connected to the brain. I wanted to test them first, I haven't tried connecting them, and I don't know whether it's even possible.
 
@@ -211,19 +210,19 @@ Second, and more important, not everything has to be connected to the second bra
 
 When I tried them, Instinct and Foe were somewhat ahead of Grok Bot on a few specific capabilities, and Grok Bot has been catching up fast. If you don't need the very latest feature, the tools seem to converge over time, which is one more reason the infrastructure matters more than any one tool.
 
-#### No labels
+### No labels
 
 A contact database is part of what this is. The event log is also where projects live: what was promised, by whom, by when, and whether it happened. My agents use it to tell me what is slipping, which makes the same files work as a project tracker.
 
 So, is this a (glorified) CRM? A project management tool? I've stopped caring about the label. Words like contact manager or project tool were invented to describe products, so people knew what they were buying. This system is more liquid than that. The same files take whatever shape the question needs, and they change shape as my needs change.
 
-#### Why I keep the raw transcripts, not the summaries
+### Why I keep the raw transcripts, not the summaries
 
 Meeting notes are the easiest example I know of why processing everything in one place beats letting agents visit each source on its own. Note-takers such as Granola or Read AI summarize a call from that call alone. The agent writing the summary doesn't know earlier conversations with the same person, the emails about the same project, or what the organization said last month. The summary is only as good as that one conversation.
 
 I do it the other way around. The raw transcript comes into the brain, and the agent that processes it can see the whole history: every other call and message with that person, the project, the organization and anything else the conversation touched. When I have recordings of the same call from more than one tool, they are compared and merged into one version. The result has been much better than any summary built from the call alone, because the agent already knows the history that conversation belongs to.
 
-#### Links between files
+### Links between files
 
 The links between files add up to a network, which some people call a graph. A person's dossier records whom they know and in what role, each event records who was involved, and an index rebuilt from those links connects everything. That network is why agents started telling me things I hadn't asked about.
 
@@ -239,7 +238,7 @@ People often ask me whether this is Obsidian. I don't use Obsidian, though the i
 
 Here is how the graph earns its place day to day. When a new LinkedIn message, email or call arrives and I ask an assistant to create a dossier, part of that work is researching the person, organization or project, and part is checking the graph for connections to people or projects already in the brain. That is how it surfaces links I would have missed. When a link suggests doing something, such as drafting a message to someone I know, it asks me before acting.
 
-#### What stays on my machine and what goes to the cloud
+### What stays on my machine and what goes to the cloud
 
 The raw archive is stored on a machine I own, on an encrypted disk. It holds every message exactly as it arrived, so keeping it at home is a privacy and security choice. That doesn't mean nothing leaves the machine: when an agent works on something, the parts it needs go to the model provider to be processed, as with any AI tool. The search index that agents use to find things quickly is also local, and it can be rebuilt from the files at any time.
 
@@ -259,9 +258,15 @@ The agents are close to commodities, and I mean close. A later test confirmed th
 
 Each platform is still good at different things, one easier to talk to by voice, another better for building, and a new agent needs a little coaching on tone. So I keep a few and let the value pile up in one place.
 
-## My stack as of December 2026
+## One agent or many?
 
-The names will date. Which agents you use matters much less than whether they share a memory. The story above is the order in which I found them; the table is who does what now.
+My answer has moved. Grok Bot makes it very easy to create new agents, which reopened the question, because if it's built that way there might be a reason. Where I landed: for what I do, one main agent that coordinates the work, with specialized helpers it launches and manages itself, is technically enough. The newest models already split a hard task into smaller pieces and hand them to helper agents on their own. I still use a few agents I talk to directly, fewer than before, and the reason is human rather than technical. I like to keep my ideas and conversations in separate places, and separate agents give my head some order.
+
+The bigger shift is how I'd design an agent today: around one goal or one task, not a human job title, for the reasons in [Organization](/ai-native/organization/#start-from-the-work-not-the-chart).
+
+### My stack as of December 2026
+
+The names will date. Which agents you use matters much less than whether they share a memory. Earlier in this chapter I described the order in which I found them; the table is who does what now.
 
 | Agent | What it does for me | Connected to the second brain? |
 |---|---|---|
@@ -272,12 +277,6 @@ The names will date. Which agents you use matters much less than whether they sh
 | Instinct | A personal assistant I'm trying out. | No |
 | Foe | A personal assistant I'm trying out, mostly for purchases and travel. | No |
 | Muse | An out-of-the-box personal agent I'm trying out. | No |
-
-## One agent or many?
-
-My answer has moved. Grok Bot makes it very easy to create new agents, which reopened the question, because if it's built that way there might be a reason. Where I landed: for what I do, one main agent that coordinates the work, with specialized helpers it launches and manages itself, is technically enough. The newest models already split a hard task into smaller pieces and hand them to helper agents on their own. I still use a few agents I talk to directly, fewer than before, and the reason is human rather than technical. I like to keep my ideas and conversations in separate places, and separate agents give my head some order.
-
-The bigger shift is how I'd design an agent today: around one goal or one task, not a human job title, for the reasons in [Organization](/ai-native/organization/#start-from-the-work-not-the-chart).
 
 ## What it costs
 
@@ -314,40 +313,6 @@ A last idea. Don't expect the value on the first day. For me it showed up after 
 
 [[cta:starter]]
 
-## It's not only about the second brain
-
-A second brain is how I share memory. A company can also do it another way.
-
-A company can share its memory through one agent that everyone talks to. I talked with a small startup team, the one I mention in [Organization](/ai-native/organization/#from-one-person-to-a-team), about how they use AI to run the company day to day. They have no second brain. They have one agent, and they treat it as a member of the team. It is connected to the company's shared inbox and its group chats, and it isn't connected to anyone's personal email. People talk to it the way they would talk to a colleague: they send it requests, and it either does the work or passes it to specialist agents behind the scenes. A person only ever talks to the one agent. When an invoice arrives in the shared inbox, for example, the agent recognizes it and queues it for payment, and when a client conversation ends it turns the thread into notes for whoever has to act.
-
-I suspect this is the direction products are taking. I haven't tried a setup like theirs. Grok Bot, for example, has introduced shared team agents that a whole team works with from the same context ([Grok, "Team Bots," Sep 28, 2026](https://grok.com/news/team-bots)).
-
-Memory can also be partly shared. The team shares whatever passes through its agent, while each person's own email stays outside it. Each person decides what to bring to the agent, and what stays in their own email stays with them.
-
-They told me why it looks like this. They first tried separate agents that each remembered their own conversations, and that broke when someone needed to know what all of them had been doing. A common memory that every agent reads and writes would have fixed it, but it cost more effort and computing than they wanted for day-to-day operations. So they put one agent in front and let it route the work. I recognized the problem. It was the one I ran into with my team of named agents, <mark class="book-mark">and my answer and theirs went in opposite directions.</mark>
-
-Seen as infrastructure, their setup has the shape of a traditional team. In a team of people, someone in the middle often holds the context, and everyone else goes through that person. Here an agent sits in that seat. It can do far more than a person could from there, and its memory is far larger, but the architecture is the one companies have always had. Mine is a different architecture: the memory sits outside every agent, and any agent can come to it.
-
-I asked myself whether this counts as AI-native, and by the definition in this book it does. People and agents work as one hybrid system, with both at its core: the agent is treated as a member of the team, not as a tool on the side. The agent changes what people spend their day on, who sees which request and what a good outcome looks like, which are the same shifts a second brain produces.
-
-The container is not the point. A second brain and a shared team agent are different containers for the same need: a memory the people and the agents can share. Memory still matters, and the second of the seven questions in [Definition](/ai-native/definition/) still holds: where does the company's memory live, and who can read and write it? Their answer is that it lives in one agent and in the channels that agent sits in. Mine is that it lives in a repository many agents connect to. Both are answers.
-
-### Two setups with different jobs
-
-The two are built for different purposes, so ranking them misses the point.
-
-One difference matters more than it looks: I work alone. A second brain with one human is much simpler than one shared by several people, because the questions of who may read and write what barely come up. <mark class="book-mark">With more than one person involved, I think the single team agent is the easier path.</mark>
-
-The single team agent takes routine work off a small team's hands and runs it through one place. It is quick to set up, and its limits are easy to see: it knows what it has been sent and nothing else. That makes permissions and confidentiality simpler, because the way to limit what it knows is to limit what you send it.
-
-The single agent pays for that simplicity in other ways. Its context is whatever has come through the door, its history lives inside one agent and depends on it, and several agents struggle to share what they have learned, as this team found.
-
-A second brain does a different job. It makes everything the company knows, including decisions and the reasons for them, available to any person or agent, and it lets that knowledge build up over time. That is what lets a new person be onboarded into the system and many agents work from the same facts.
-
-The costs are real, as I said in [What it costs](#what-it-costs): someone has to design who can read and write what, and what must be checked before anything enters the memory. It is more machinery than a small team may need at the start.
-
-The two don't exclude each other. A team agent could read from and write to a second brain behind it, and a second brain could be fed by an agent that people already talk to.
-
 ## How a team second brain could work
 
 I work alone, so what follows is a sketch I haven't run.
@@ -381,7 +346,41 @@ The second job is **consistency**: avoiding competing versions of the same fact,
 
 Erez Naveh described one version of this when we shared a stage at Volcano Summit: his organization at Meta ran a shared memory for the whole team, and a named person had to review what went into it and guard it. The validator as a role in the company is part of [Organization](/ai-native/organization/#new-roles-and-old-roles-with-a-new-scope).
 
-Others reach similar ideas from different directions. Anthropic's engineers advise teams to find "the simplest solution possible, and only increasing complexity when needed," and they describe a setup in which one central model breaks a task down, hands the pieces to other models and puts the results together ([Anthropic, "Building effective agents," Dec 19, 2024](https://www.anthropic.com/engineering/building-effective-agents)). That is close to what happens behind the team's one agent. Microsoft's 2025 Work Trend Index pictures agents joining teams as "digital colleagues, taking on specific tasks at human direction" ([Microsoft, Work Trend Index, Apr 23, 2025](https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born)). It is written about large companies, but the idea of an agent as a colleague is the same one.
+Others reach similar ideas from different directions. Anthropic's engineers advise teams to find "the simplest solution possible, and only increasing complexity when needed," and they describe a setup in which one central model breaks a task down, hands the pieces to other models and puts the results together ([Anthropic, "Building effective agents," Dec 19, 2024](https://www.anthropic.com/engineering/building-effective-agents)). That is close to what happens when one model routes the work for a team. Microsoft's 2025 Work Trend Index pictures agents joining teams as "digital colleagues, taking on specific tasks at human direction" ([Microsoft, Work Trend Index, Apr 23, 2025](https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born)). It is written about large companies, but the idea of an agent as a colleague is the same one.
+
+## It's not only about the second brain
+
+The sketch above is one way a team could share a second brain. A company can also share its memory another way.
+
+A company can share its memory through one agent that everyone talks to. I talked with a small startup team, the one I mention in [Organization](/ai-native/organization/#from-one-person-to-a-team), about how they use AI to run the company day to day. They have no second brain. They have one agent, and they treat it as a member of the team. It is connected to the company's shared inbox and its group chats, and it isn't connected to anyone's personal email. People talk to it the way they would talk to a colleague: they send it requests, and it either does the work or passes it to specialist agents behind the scenes. A person only ever talks to the one agent. When an invoice arrives in the shared inbox, for example, the agent recognizes it and queues it for payment, and when a client conversation ends it turns the thread into notes for whoever has to act.
+
+I suspect this is the direction products are taking. I haven't tried a setup like theirs. Grok Bot, for example, has introduced shared team agents that a whole team works with from the same context ([Grok, "Team Bots," Sep 28, 2026](https://grok.com/news/team-bots)).
+
+Memory can also be partly shared. The team shares whatever passes through its agent, while each person's own email stays outside it. Each person decides what to bring to the agent, and what stays in their own email stays with them.
+
+They told me why it looks like this. They first tried separate agents that each remembered their own conversations, and that broke when someone needed to know what all of them had been doing. A common memory that every agent reads and writes would have fixed it, but it cost more effort and computing than they wanted for day-to-day operations. So they put one agent in front and let it route the work. I recognized the problem. It was the one I ran into with my team of named agents, <mark class="book-mark">and my answer and theirs went in opposite directions.</mark>
+
+Seen as infrastructure, their setup has the shape of a traditional team. In a team of people, someone in the middle often holds the context, and everyone else goes through that person. Here an agent sits in that seat. It can do far more than a person could from there, and its memory is far larger, but the architecture is the one companies have always had. Mine is a different architecture: the memory sits outside every agent, and any agent can come to it.
+
+I asked myself whether this counts as AI-native, and by the definition in this book it does. People and agents work as one hybrid system, with both at its core: the agent is treated as a member of the team, not as a tool on the side. The agent changes what people spend their day on, who sees which request and what a good outcome looks like, which are the same shifts a second brain produces.
+
+The container is not the point. A second brain and a shared team agent are different containers for the same need: a memory the people and the agents can share. Memory still matters, and the second of the seven questions in [Definition](/ai-native/definition/) still holds: where does the company's memory live, and who can read and write it? Their answer is that it lives in one agent and in the channels that agent sits in. Mine is that it lives in a repository many agents connect to. Both are answers.
+
+### Two setups with different jobs
+
+The two are built for different purposes, so ranking them misses the point.
+
+One difference matters more than it looks: I work alone. A second brain with one human is much simpler than one shared by several people, because the questions of who may read and write what barely come up. <mark class="book-mark">With more than one person involved, I think the single team agent is the easier path.</mark>
+
+The single team agent takes routine work off a small team's hands and runs it through one place. It is quick to set up, and its limits are easy to see: it knows what it has been sent and nothing else. That makes permissions and confidentiality simpler, because the way to limit what it knows is to limit what you send it.
+
+The single agent pays for that simplicity in other ways. Its context is whatever has come through the door, its history lives inside one agent and depends on it, and several agents struggle to share what they have learned, as this team found.
+
+A second brain does a different job. It makes everything the company knows, including decisions and the reasons for them, available to any person or agent, and it lets that knowledge build up over time. That is what lets a new person be onboarded into the system and many agents work from the same facts.
+
+The costs are real, as I said in [What it costs](#what-it-costs): someone has to design who can read and write what, and what must be checked before anything enters the memory. It is more machinery than a small team may need at the start.
+
+The two don't exclude each other. A team agent could read from and write to a second brain behind it, and a second brain could be fed by an agent that people already talk to.
 
 Two questions stay open for me. Where does a single team agent start to strain, for example with more people or more sensitive information? And when does a second brain start to pay for its extra work? How people's roles change around a team agent, and who answers when it acts in the team's name, are part of [Organization](/ai-native/organization/#from-one-person-to-a-team).
 

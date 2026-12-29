@@ -20,6 +20,11 @@ export function topicHeadings(markdown: string): { text: string; id: string; lev
   const seen = new Map<string, number>();
   const headings: { text: string; id: string; level: number }[] = [];
   for (const line of markdown.split("\n")) {
+    const part = /^<p class="part-divider" id="([^"]+)">(.+?)<\/p>$/.exec(line);
+    if (part) {
+      headings.push({ text: part[2], id: part[1], level: 1 });
+      continue;
+    }
     const match = /^(#{2,4})\s+(.+?)\s*$/.exec(line);
     if (!match) continue;
     const text = match[2].replace(/\\/g, "");
