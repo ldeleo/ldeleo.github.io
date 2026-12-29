@@ -46,10 +46,10 @@ The book page describes it as one hybrid system with humans and agents at its co
 
 Published lenses. The lines below are each page’s own description:
 
-- [Introduction](https://lorenzodeleo.com/ai-native/introduction/): Why this book is about how a company is put together, not which tools it buys, the bet behind it, and why it is written in public as a living book.
-- [Definition](https://lorenzodeleo.com/ai-native/definition/): Three kinds of company, and the third is AI-native: one hybrid system with humans and agents at its core, where agents carry the execution and humans own the judgment. Seven questions for seeing it from the inside.
-- [Organization](https://lorenzodeleo.com/ai-native/organization/): How a company is organized when it is built for people and agents together: start from the work, not the org chart. Then how to measure what that work is worth.
-- [Technology](https://lorenzodeleo.com/ai-native/technology/): The memory of an AI-native company: where it lives, who can read and write it, and how agents connect to it. It starts with my own setup, a second brain, and ends with a team that shares its memory a different way.
+- [Introduction](https://lorenzodeleo.com/ai-native/introduction/): Why Lorenzo is writing this living book in public, the working definition, and why being AI-native is the fastest way to build a moat.
+- [Definition](https://lorenzodeleo.com/ai-native/definition/): Three kinds of company (traditional, AI-enabled, AI-native), the working definition, seven questions for seeing a company from the inside, and nine outside definitions.
+- [Organization](https://lorenzodeleo.com/ai-native/organization/): Two parts: designing work around shared memory instead of copying a human org chart (including the design role, AI-native Chief of Staff, and validator), and measuring the work through speed, acceleration, a seven-rung ladder, and workflow return.
+- [Technology](https://lorenzodeleo.com/ai-native/technology/): How Lorenzo's shared second brain is built (layers, protocol, keeper, stack as of December 2026), one agent or many, team second brain sketches, and why it is not only about the second brain.
 
 Judgment and Investing are listed on the book page as coming soon. They are not published as chapters. The Judgment line on that page: "When an agent does the work, who signs for the result? And what does a company deliberately choose not to automate?" The Investing line on that page: "The same design question, seen from Latin America and from the earliest stage of a company, when its construction is still being decided."
 
