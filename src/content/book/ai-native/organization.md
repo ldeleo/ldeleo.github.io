@@ -214,8 +214,6 @@ Traditional startups can accelerate too, through better hires, playbooks and lea
 
 In an AI-native company, workflows and shared memory can be redesigned in days, and every improvement compounds across the people and agents using them.
 
-The first consequence is how the design role is measured. Whoever owns the design of the system owns acceleration for the whole company: choosing which workflow measures the company tracks, checking whether they still measure the right things, and seeing whether, taken together, they are rising faster than they were.
-
 <div class="formula formula-levels" role="group" aria-label="Three levels: f of t is what the company has delivered by time t. Its first derivative, f prime, is speed: how fast each workflow delivers, owned by whoever runs it. Its second derivative, f double prime, is whether the company keeps getting faster, owned by the design role.">
   <div class="level">
     <span class="level-sym">f(t)</span>
@@ -236,9 +234,11 @@ The first consequence is how the design role is measured. Whoever owns the desig
   </div>
 </div>
 
-The second consequence is that acceleration is a cleaner signal of how AI-native a company really is than any snapshot of speed. Anyone with a budget can buy speed with more tools or tokens. Sustained acceleration over time is much harder to fake.
+The first consequence is that acceleration is a cleaner signal of how AI-native a company really is than any snapshot of speed. Anyone with a budget can buy speed with more tools or tokens. Sustained acceleration over time is much harder to fake.
 
 It is what I meant at the start of this book: being AI-native isn't the moat, it's the fastest way to build one.
+
+The second consequence is how the design role is measured. Whoever owns the design of the system owns acceleration for the whole company: choosing which workflow measures the company tracks, checking whether they still measure the right things, and seeing whether, taken together, they are rising faster than they were.
 
 ## The question, as I heard it
 
