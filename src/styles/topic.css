@@ -19,8 +19,7 @@ body.is-reading main {
 }
 
 body.is-reading ::selection {
-  background: #efefed;
-  color: #0b0b0c;
+  background: rgba(255, 90, 71, 0.4);
 }
 
 body.is-reading :focus-visible {
@@ -487,14 +486,36 @@ body.is-reading .enya-header {
   display: none;
 }
 
+.topic-toc a.toc-part {
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--read-ink);
+}
+
 .topic-toc-desktop a.toc-h3,
 .topic-toc-mobile a.toc-h3 {
-  padding-left: 0.65rem;
+  padding-left: 1.2rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--read-muted);
 }
 
 .topic-toc-desktop a.toc-h4,
 .topic-toc-mobile a.toc-h4 {
-  padding-left: 1.15rem;
+  padding-left: 1.85rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--read-muted);
+}
+
+.topic-toc a.toc-h3.is-current,
+.topic-toc a.toc-h4.is-current,
+.topic-toc a.toc-h3:hover,
+.topic-toc a.toc-h4:hover {
+  color: var(--read-ink);
 }
 
 .crumbs {
@@ -1273,6 +1294,19 @@ body.is-reading {
   border-top: var(--ld-rule-heavy) solid var(--ld-ink);
   padding-top: 18px;
 }
+.topic-prose .part-divider {
+  margin: 3.8rem 0 0.55rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ld-coral);
+  font-family: var(--ld-font);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--ld-ink);
+  scroll-margin-top: 5.75rem;
+}
 .topic-prose mark,
 .book-mark {
   background: none;
@@ -1360,6 +1394,37 @@ body.is-reading {
 .book-progress a[aria-current="page"] {
   color: var(--ld-ink);
   font-weight: 700;
+}
+.book-progress a:hover {
+  color: var(--ld-ink);
+}
+.book-progress-start {
+  margin: 0 0 0.85rem;
+}
+.book-progress-start a {
+  display: block;
+  padding: 3px 0;
+  font-family: var(--ld-font);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ld-muted);
+  text-decoration: none;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.book-progress-soon {
+  display: block;
+  padding: 3px 0;
+  font-family: var(--ld-font);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ld-muted);
+  cursor: default;
+}
+.book-progress .soon {
+  margin-left: 0.35rem;
 }
 
 /* Stacked fraction (workflow return) and the three-step row

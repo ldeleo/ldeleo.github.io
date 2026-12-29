@@ -37,8 +37,12 @@ body {
 }
 
 ::selection {
-  background: #efefed;
-  color: var(--color-ink);
+  background: rgba(255, 90, 71, 0.4);
+}
+
+.ld-cta ::selection {
+  background: var(--ld-ink);
+  color: #fff;
 }
 
 a {
