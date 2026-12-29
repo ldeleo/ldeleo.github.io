@@ -178,7 +178,6 @@ A second agent checks her work every day, because the agents I have used are poo
 
 The risk of a shared memory is noise. If several agents write freely, the memory fills with it, and then you stop using it.
 
-I am the only human inside this system. Advisors and collaborators work with me outside it, with no access to the brain or the agents.
 
 ### A closer look
 
@@ -260,7 +259,7 @@ The agents are close to commodities, and I mean close. A later test confirmed th
 
 Each platform is still good at different things, one easier to talk to by voice, another better for building, and a new agent needs a little coaching on tone. So I keep a few and let the value pile up in one place.
 
-### My stack as of December 2026
+## My stack as of December 2026
 
 The names will date. Which agents you use matters much less than whether they share a memory. The story above is the order in which I found them; the table is who does what now.
 
@@ -274,7 +273,7 @@ The names will date. Which agents you use matters much less than whether they sh
 | Foe | A personal assistant I'm trying out, mostly for purchases and travel. | No |
 | Muse | An out-of-the-box personal agent I'm trying out. | No |
 
-### One agent or many?
+## One agent or many?
 
 My answer has moved. Grok Bot makes it very easy to create new agents, which reopened the question, because if it's built that way there might be a reason. Where I landed: for what I do, one main agent that coordinates the work, with specialized helpers it launches and manages itself, is technically enough. The newest models already split a hard task into smaller pieces and hand them to helper agents on their own. I still use a few agents I talk to directly, fewer than before, and the reason is human rather than technical. I like to keep my ideas and conversations in separate places, and separate agents give my head some order.
 
@@ -349,7 +348,7 @@ The costs are real, as I said in [What it costs](#what-it-costs): someone has to
 
 The two don't exclude each other. A team agent could read from and write to a second brain behind it, and a second brain could be fed by an agent that people already talk to.
 
-### How a team second brain could work
+## How a team second brain could work
 
 I work alone, so what follows is a sketch I haven't run.
 

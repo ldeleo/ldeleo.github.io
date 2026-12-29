@@ -14,7 +14,7 @@ keyPoints:
   - "A person’s job moves from doing the work to setting the criteria, making the calls and reviewing. One named person answers for each result."
   - "The design of the company stops being a project and becomes a job. The founders own it first."
   - "Nobody has a settled way to measure what the work of people and agents is worth. The measures that hold up best describe a workflow, not a person."
-  - "Workflows are measured on speed. The company is measured on acceleration: whether it keeps getting faster."
+  - "Acceleration is whether the company keeps getting faster. Speed can be bought. Sustained acceleration is the cleaner signal of how AI-native a company really is."
 changelog:
   - version: "v1.0"
     date: "2026-12-28"
@@ -25,9 +25,9 @@ changelog:
 
 In [Definition](/ai-native/definition/#my-working-definition) I set out what I mean by an AI-native company: one hybrid system with humans and agents at its core, where agents carry the execution and humans own the judgment. This lens is about how that company is organized. It has two parts. The first is the design: who does what, where a person decides, and which roles a company like this needs. The second is how to measure what the work is worth.
 
-## Design
+<p class="part-divider" id="design">Design</p>
 
-### I copied the org chart
+## I copied the org chart
 
 When I started building ENYA, I did what came naturally to someone who had run a company: I built a team. But this time, it was a team of agents. There was a marketing agent, a finance agent, a legal one, a researcher and a developer, each with a name and a job title. I had put an agent where each person would have been.
 
@@ -41,9 +41,11 @@ It didn't work. Each agent knew only its own corner, so they had to pass work to
   <figcaption class="diagram-caption">Agents passing messages from box to box did what people do. Each hand-off lost or bent a little of the message, until what arrived at the end was broken.</figcaption>
 </figure>
 
-I was using a new tool to copy an old model. An org chart is drawn for people. Each box is a role, because one person can't be the marketing expert and the finance expert at once, and each line says who reports to whom. An agent can be both. The reason for the boxes was gone, and I had kept the boxes.
-
 It is still the way I see it done most often. A company takes the org chart it already has and puts an agent in each box: a CFO agent, a CMO agent, a support agent where the support team used to sit. Sometimes that means a person replaced by an agent, a human CFO swapped for an agent CFO. More often the people stay where they are, and each of them builds agentic assistants named after a role, or the company ends up with a mix of the two. Either way the shape of the company stays what it was, including the parts that were already awkward.
+
+I was using a new tool to copy an old model. An org chart is drawn for people. Each box is a role, because one person can't be the marketing expert and the finance expert at once: each takes years of study, experience and full-time focus. So companies split the work into separate boxes and draw lines to say who reports to whom.
+
+An agent doesn't have that limit. The same system can read a financial model, draft a campaign and check a contract, pulling from the same shared context without passing a summary across a department wall. The reason for the boxes was gone, and I had kept the boxes.
 
 The agents get added to the structure, and the structure itself never gets questioned. That is where most of what they make possible gets lost. A cook who is handed an ingredient that didn't exist before doesn't just stir it into yesterday's dish, because it changes what is worth cooking. <mark class="book-mark">A new ingredient usually changes the recipe.</mark>
 
@@ -53,7 +55,7 @@ The other part of the reason is that nobody has handed companies a standard to f
 
 So a founder or a company has two options. They can wait for the Excel or the Google Docs of the AI era to show up. Or they can get their hands dirty now, take what value they can from the partial solutions available today, and define their own workflow instead of expecting someone else to define it. I've been taking the second. You learn a lot along the way, and it's also fun. That is also why this lens doesn't offer a recipe. What I can offer are the criteria and the ways of thinking I use to write my own, starting with where to begin.
 
-### Start from the work, not the chart
+## Start from the work, not the chart
 
 The first list I would make isn't a list of roles. It is a list of goals, and of the work each goal needs. Getting the invoices paid is a goal. So is knowing whom to meet in a city I'm visiting. For each piece of that work the question is who does it, an agent, a person or both, and where a person decides. The org chart, if the company still wants one, is drawn from that list.
 
@@ -86,9 +88,9 @@ Here is part of that list for my own work.
 
 A fourth column, who answers for the result, would say the same thing in every row: I do, because I'm the only human in this company. In a company with more people, that is the column I'd fill in first.
 
-### What a person's job becomes
+## What a person's job becomes
 
-Those last two things, where I decide and who answers for the result, are where my own job now sits, and the clearest example I have is the first row, my writing. I don't sit down to write posts. My agents capture my calls, my email and my conversations with them, which is where I think out loud about what I've read and what I've seen. Every day, Deborah, the agent that runs my publishing, goes through that material looking for anything worth publishing, and brings it to me as a draft. This book started that way.
+Those last two things, where I decide and who answers for the result, are where my own job now sits, and the clearest example I have is the first row, my writing. I don't sit down to write posts. My agents [capture my calls, my email and my conversations](/ai-native/technology/#the-layers) with them, which is where I think out loud about what I've read and what I've seen. Every day, Deborah, the agent that runs my publishing, goes through that material looking for anything worth publishing, and brings it to me as a draft. This book started that way.
 
 So most of a writer's work, finding the idea, shaping it and drafting it, happens without me. I sit at the two ends of the loop. At the start, the thinking is mine, and drafts in my name say only what I've said or done. At the end, I decide: I approve, cut or rewrite. I still rewrite a good share of what Deborah drafts, and every rewrite shows the system what good looks like to me, so it learns my criteria from it.
 
@@ -102,19 +104,21 @@ By the way, this publishing loop is only a few weeks old, and I'm not optimizing
 
 That is the shift I expect in most jobs in a company built this way. <mark class="book-mark">A person's job moves from doing the work to setting the criteria, making the calls, reviewing, and catching what the system misses.</mark>
 
-A natural question at this point is what people do with the time that frees up. When someone asked me that on stage, my answer was that if you give me six free hours, I'm going to work more. The reason is gratification. Doing something complex in a fraction of the time feels good, and the reward now comes sooner, so I want more of it. That's where the hours I get back go. More of that work is strategic now and less of it is repetitive, and more of my day goes to what actually matters. So AI isn't making me idle. It's making me more productive, and it's making the work more satisfying.
+A natural question at this point is what people do with the time that frees up. When someone asked me that, my answer was that if you give me six free hours, I'm going to work more. The reason is gratification. Doing something complex in a fraction of the time feels good, and the reward now comes sooner, so I want more of it. That's where the hours I get back go. More of that work is strategic now and less of it is repetitive, and more of my day goes to what actually matters. So AI isn't making me idle. It's making me more productive, and it's making the work more satisfying.
 
 We are far from a world run on AI, and I won't predict exactly how it turns out, but I can already see the signs: I don't see a lazy future, I see a more productive one.
 
 What doesn't move to the agents, however much they take on, is answering for the result. Every workflow still needs one named person who stands behind what it produces. In my writing, agents find the idea, shape it and draft it, and I approve, cut or rewrite before anything goes out. When something is published in my name, it is mine to answer for.
 
-### New roles, and old roles with a new scope
+## New roles, and old roles with a new scope
 
 If each job shifts this way, the roles around them shift too. Some are old roles whose scope changes, and at least one is new. When people ask me for one concrete example of what changes in a company built this way, I don't point to a faster version of an old job. I point to a job that didn't exist.
 
 Before the three roles I'd name, one clarification about what a role is. A role is not a headcount. At the start, one person can hold several of them, and in a small company that person is often a founder. Later the roles can move to co-founders, to new hires, to agents, or to a mix, and they don't have to move together.
 
-**The design role.** This is the job that didn't exist. For a long time, designing a company was a project. You drew the structure, maybe with consultants, put it in place and went back to work, and the design held for years because the tools underneath it barely moved. That no longer holds.
+### The design role
+
+This is the job that didn't exist. For a long time, designing a company was a project. You drew the structure, maybe with consultants, put it in place and went back to work, and the design held for years because the tools underneath it barely moved. That no longer holds.
 
 There is no standard way yet of working with AI, and I'm not sure there will ever be one. The tools and workflows keep moving, and all of it moves faster than any consulting engagement.
 
@@ -158,15 +162,19 @@ If everything about the role could be written down, it would be an execution job
 
 How to measure this role is at the [end of this lens](#speed-and-acceleration), after the measures it depends on.
 
-**An AI-native Chief of Staff.** The second role is an old one with a wider scope. A Chief of Staff used to be close to the founder's calendar: meetings, follow-ups, the work between functions. In a company of people and agents, the job widens to coordinating all of it: the people, the agents, the workflows that connect them, and the priorities that decide what each of them works on this week. The design role decides how the company should work. The Chief of Staff keeps it working that way, day to day. The two overlap, and at the start one person can hold both, but they are not one role. One redesigns the machine; the other keeps it running and notices where it catches.
+### An AI-native Chief of Staff
+
+The second role is an old one with a wider scope. A Chief of Staff used to be close to the founder's calendar: meetings, follow-ups, the work between functions. In a company of people and agents, the job widens to coordinating all of it: the people, the agents, the workflows that connect them, and the priorities that decide what each of them works on this week. The design role decides how the company should work. The Chief of Staff keeps it working that way, day to day. The two overlap, and at the start one person can hold both, but they are not one role. One redesigns the machine; the other keeps it running and notices where it catches.
 
 I see signs that this shift is already reaching recruiting. Sarah Orlando and Meg Sahni of Radical Ventures wrote that founders in their portfolio are hiring an AI-native Chief of Staff as one of the first hires, someone who learns a function, automates most of it, and hires only for what's left ([Sarah Orlando and Meg Sahni, "Your Next Chief of Staff Should Manage Agents, Not Calendars," Dec 14, 2026](https://www.linkedin.com/pulse/your-next-chief-staff-should-manage-agents-calendars-sarah-orlando-7gmgc/)). I read it as a sign of where things are going, not as a template.
 
-**The validator.** The third role is also an old one with a new scope. Companies have long had someone who guards their standards, often under a title like head of governance. In a company where people and agents write into a shared system, that role gets a new job: reviewing what enters the shared system and guarding its standards, so that a mistake one agent writes down doesn't become a fact that every other person and agent repeats. Agents can do much of the checking. A person sets the standard and answers for what gets in.
+### The validator
+
+The third role is also an old one with a new scope. Companies have long had someone who guards their standards, often under a title like head of governance. In a company where people and agents write into a shared system, that role gets a new job: reviewing what enters the shared system and guarding its standards, so that a mistake one agent writes down doesn't become a fact that every other person and agent repeats. Agents can do much of the checking. A person sets the standard and answers for what gets in.
 
 A role like this has mostly lived in large organizations. I think we may start seeing a version of it in much smaller startups than before, because as soon as a small team shares a system with its agents, it has the problem the role exists to solve. [Technology](/ai-native/technology/#two-setups-with-different-jobs) describes where the validator sits in a shared setup.
 
-### From one person to a team
+## From one person to a team
 
 In my company today, I hold all three of those roles, because I'm the only human in it. Going from a team of one to a team of several is where they start to separate, and it is its own design question. There is no manual for it yet. What I can say is what changes because agents are part of the team.
 
@@ -192,11 +200,11 @@ The two loops run on similar mechanics: something gets tried, a person reviews i
 
 In my setup the criteria loop closes in days to weeks, and the daily scan behind my writing sets its rhythm. How a team sets the rhythm of its workflow loop, so that what it learns this week changes how it works next week, is the question I'd most like to see answered by someone running one.
 
-## Measuring the work
+<p class="part-divider" id="measuring-the-work">Measuring the work</p>
 
 The question that comes right after the design is the one I have not been able to settle: if agents do more and more of the work, how do you measure what that work is worth, especially per person? The rest of this lens is about that question, and it ends with [questions about the measurement](#what-id-ask-a-founder).
 
-### The question, as I heard it
+## The question, as I heard it
 
 The question came back to me while I was listening to a podcast. On episode #308 of *Moonshots*, released on November 4, 2026, the hosts were talking about benchmarks: standardized tests that show whether an AI system is getting better at something people care about. Peter Diamandis suggested that a company could build a benchmark of its own, for the efficiency of its employees or for how fast its product improves. Salim Ismail answered that he and his team were already trying to track one: "economic value produced per unit of human involvement" ([Moonshots #308, around 37:05](https://www.youtube.com/watch?v=x09f_BuJsoY)).
 
@@ -206,7 +214,7 @@ Later in the same episode, the hosts turned to a striking line in Anthropic's IP
 
 The wording of Anthropic's sentence matters, so here is what it says and what it doesn't. Anthropic is not saying it spent more cash on AI than on its people. It is saying that the AI its employees used, priced at what a customer would pay for the same usage, was worth more each month than its cash personnel costs. The comparison is a value, not a bill, and it leaves out stock compensation. Even so, it is the first time I have seen a company set AI consumption and payroll side by side in a public filing, as two inputs into the same work.
 
-### What a token budget leaves open
+## What a token budget leaves open
 
 The podcast didn't give me a new idea so much as bring back an old one I had never finished. In March 2026, Jensen Huang described a thought experiment on the *All-In* podcast. He imagined an Nvidia engineer paid $500,000 a year and said: "If that $500,000 engineer did not consume at least $250,000 worth of tokens, I am going to be deeply alarmed" ([Business Insider, March 20, 2026](https://www.businessinsider.com/jensen-huang-500k-engineers-250k-ai-tokens-nvidia-compute-2026-3)). He compared an engineer who doesn't use AI to a chip designer who refuses design software and works with paper and pencil.
 
@@ -214,7 +222,7 @@ I had been using a version of that example in workshops and talks, because it ma
 
 I'll take that question in the order I worked through it, starting with the measures that are easiest to collect.
 
-### The ladder
+## The ladder
 
 The possible measures sit as rungs on a ladder. The lowest rungs measure what goes into the work and are easy to count. The higher rungs measure what comes out of it and are much harder to count. Every rung tells you something true, and every rung breaks in a specific way. The way it breaks is what makes the next rung necessary.
 
@@ -226,7 +234,7 @@ The possible measures sit as rungs on a ladder. The lowest rungs measure what go
   <figcaption class="diagram-caption">From tokens spent at the bottom to revenue per employee at the top. The lower rungs count inputs. The higher rungs count what the work is worth.</figcaption>
 </figure>
 
-#### Tokens spent
+### Tokens spent
 
 The first rung is the one in Huang's example: how much AI each person consumes. It is cheap to measure and hard to argue with, and it does catch one real problem, which is people who don't use the tools at all. The difference between companies here is enormous. In Ramp's data on more than 85,000 US businesses, the top 1% of companies paying for AI spent a median of about $10,000 per employee per month on it in October 2026, versus about $16 ([Ramp AI Index](https://ramp.com/data/ai-index)). At most companies, AI is still a small line item rather than the way the work gets done.
 
@@ -246,13 +254,13 @@ The lesson isn't that Huang was wrong. A floor on spending makes sense in the sa
   <figcaption class="diagram-caption">A token count is like a gas bill. It shows how much went in, not how many rolls came out.</figcaption>
 </figure>
 
-#### Adoption
+### Adoption
 
 The second rung asks a softer question: are people using AI as part of how they work? Shopify made this famous in April 2025, when Tobi Lütke told employees that "reflexive AI usage is now a baseline expectation" and added AI questions to performance and peer reviews ([Inc., April 2025](https://www.inc.com/ben-sherry/shopify-ceo-to-employees-use-ai-now/91173063)).
 
 What Lütke said eighteen months later is the most useful part of that story. Asked about the review question on the *Sources* podcast in October 2026, he said the answers "didn't matter." The point of the question was to "give a company a reputation to live up to," and he wasn't sure it was still on the form ([Search Engine Journal, October 31, 2026](https://www.searchenginejournal.com/shopify-ceo-ai-peer-review-ratings/595379/)). I read that as an honest admission that adoption works as a cultural signal rather than a measure. It tells everyone what the company expects, but it can't tell you whether the work got better.
 
-#### Output volume
+### Output volume
 
 The third rung counts what comes out: lines of code, pull requests, documents, tickets closed. Here the numbers become dramatic. In its amended S-1, Anthropic reports that over 90% of the contributions to its codebase in September 2026 were written by Claude. It also reports that the average daily volume of code contributed per engineer was over 45 times the 2024 average ([Anthropic S-1/A](https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm)).
 
@@ -262,7 +270,7 @@ There is also a quieter problem with this rung, which is that people are poor ju
 
 The baseline every before-and-after comparison depends on, people doing the work without AI, is disappearing. Without that before, a company can still count what came out, but it cannot show what the same work would have looked like without the tools.
 
-#### Cost per task
+### Cost per task
 
 The fourth rung tries to fix the problems with volume by asking what a finished piece of work costs, including the AI, and comparing that with what it cost when people did it by hand. Engineering-measurement firms have started to formalize this. DX's framework, for example, tracks the "human-equivalent hours" of work agents complete. It sets the net time saved against the money spent on AI, and it computes an "agent hourly rate" ([DX AI Measurement Framework](https://getdx.com/blog/ai-measurement-framework-guide/)).
 
@@ -270,7 +278,7 @@ Cost per task gets one important thing right, which is that supervision has a co
 
 The rung breaks when AI produces work that has no earlier cost to compare against. When Anthropic surveyed its own engineers in 2025, they reported that 27% of their AI-assisted work consisted of tasks that "wouldn't have been done otherwise" ([Anthropic, December 2025](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic)). Those are dashboards, experiments and tools that nobody would have paid a person to build. Cost per task can't see that work at all, because there was never a human version to compare it with.
 
-#### Quality
+### Quality
 
 The fifth rung measures whether the work is right. In software, that means how often changes fail, how often they are reverted or rewritten, and how much review they need. Outside software, it means error rates, complaints and rework. This is the first rung that starts to measure the thing I care most about, which is catching what the agents miss.
 
@@ -278,13 +286,13 @@ The research shows why catching matters so much. In a well-known field experimen
 
 Quality measures have two weaknesses. They lag, because a defect may surface months after the work shipped. And they are hard to attribute, because an error that never happened can't be traced to the person who prevented it.
 
-#### Rate of improvement
+### Rate of improvement
 
 The sixth rung measures change rather than level. Later in the same *Moonshots* episode, Salim described the question he asks the companies he works with: "How quickly does your system increase its own capability?" He went further, suggesting the benchmark should be "how quickly and how can you measure rate of improvement of your processes" rather than the process itself ([Moonshots #308, around 56:03](https://www.youtube.com/watch?v=x09f_BuJsoY)).
 
 This rung fits a company built as a system that learns, the kind I describe in [Definition](/ai-native/definition/). A workflow where people and agents share one context should get better each time it runs, and a measure of that improvement rewards building the system rather than just using the tools. The weakness is that there is no common unit. One team's "rate of improvement" can't be compared with another's, which makes this rung easy to tell stories with and hard to check.
 
-#### Revenue per employee
+### Revenue per employee
 
 The top rung is the one investors already read: revenue, or better, gross profit, divided by the number of people. It is real money, and it is reported. Anthropic says its revenue per employee over the previous twelve months exceeded $6.6 million as of September 30, 2026, up from $1.4 million a year earlier ([Anthropic S-1](https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm)). Bessemer found that the fastest-growing AI startups it studied averaged $1.13 million of annual recurring revenue per employee in their first year, four to five times a typical software benchmark ([Bessemer, State of AI 2025](https://www.bvp.com/atlas/the-state-of-ai-2025)).
 
@@ -292,7 +300,7 @@ Bessemer's own data shows why this rung isn't enough. The same group of startups
 
 Even when the margin is healthy, revenue per employee is a number about the whole company. It can tell you a company is efficient, but not which people, decisions or systems made it so.
 
-### What the ladder shows
+## What the ladder shows
 
 Climbing the ladder, I notice a pattern. The lower rungs are easy to measure and easy to game, and the higher rungs are meaningful but too broad to say anything about a person. In between, the measures that work best describe a workflow, not an individual.
 
@@ -306,7 +314,7 @@ The second is catching what the agents miss. Sequoia's Julien Bek drew the same 
 
 Both kinds of human value are hard to see in the numbers, for the same reason. A good decision often shows up as work that was never done, such as the feature nobody built or the project that was stopped early. A good catch shows up as a failure that never reached a customer. Most measures count things that happened, and judgment mostly shows up in things that didn't.
 
-### What still seems unsolved
+## What still seems unsolved
 
 From everything I could find, five problems are still open. The proposal that follows doesn't solve them.
 
@@ -320,7 +328,7 @@ The fourth is cost. The bottom half of any return calculation keeps moving, beca
 
 The fifth is time. AI is sometimes a quick win, and sometimes the first investment is bigger than the first return. That was my case. My first months with agents and a second brain went more into building the system than my agents saved me in time. Now it is the opposite, and on top of that I learned a lot along the way. A measure read every quarter would have scored those first months as a loss. It can punish exactly the work that makes a company AI-native.
 
-### A first version, offered to be argued with
+## A first version, offered to be argued with
 
 Dave Blundin said even a coarse metric would be valuable, and I agree with him. A rough measure that people can argue about is more useful than a perfect one that doesn't exist. So here is a first version. I'd rather publish it and be corrected than wait.
 
@@ -352,7 +360,7 @@ The flaws are real, and I can already see several.
 
 The flaw I am least sure about is the last one, that the measure says nothing directly about individuals. My instinct is that in an AI-native company, a person's contribution should be judged through the workflows they shape rather than by a figure of their own. The measure is built around a workflow, so the place to look at a person is the workflows they shape, the decisions they made and what they caught.
 
-### Could anyone actually calculate it?
+## Could anyone actually calculate it?
 
 Writing a formula down is the easy part. The harder question, and I think it applies to every metric in this section and not only to mine, is whether a company could calculate it accurately, at a cost it would accept, without changing the work it is trying to measure. A measure can be logically sound and still be useless if nobody can produce it.
 
@@ -366,7 +374,7 @@ Finally, measuring changes the work. People who know their hours are being count
 
 None of these problems makes the measure pointless, but it does change what the goal should be. <mark class="book-mark">The goal shouldn't be one precise number for the whole company. It should be a measure that is good enough to show direction, cheap enough to keep running and hard enough to game that people don't bother.</mark>
 
-### Start where the work is already measured
+## Start where the work is already measured
 
 Accepting that a measure can only be good enough, rather than exact, leads me away from looking for a universal formula. The measures have to depend on the goal of each function, and the sensible place to begin is where the work is already counted and where a record from before AI exists.
 
@@ -380,19 +388,19 @@ Putting the two kinds of function side by side suggests a practical order. A com
 
 The shape stays the same everywhere: value delivered, set against everything it took to deliver it, with human judgment kept visible beside the number. What changes from one function to the next is how each part gets measured, and how much precision the company can honestly claim.
 
-### Speed and acceleration
+## Speed and acceleration
 
-One role is left to measure: the job that didn't exist, the person who keeps redesigning the company. There is a simple way to tell that role apart from everyone else's work, and it comes from basic physics.
+Think of what a company delivers as distance travelled. What the company has delivered by time t is f(t). The first-level workflow measures track speed, f′(t): how much a workflow delivers in a week, at what cost and at what quality. Acceleration, f″(t), is whether the company keeps getting faster.
 
-Think of what a company delivers as distance travelled. Most of the measures on the ladder are measures of speed: how much a team, a workflow or a person delivers in a week, at what cost and at what quality. Workflow return is one too. That is the first level of measurement, and the people who run each workflow own it. Their job is to go fast.
+A company with high speed and no acceleration is doing well today, and anyone who is accelerating will overtake it. <mark class="book-mark">A company that accelerates is getting better at getting better:</mark> each change to how it works makes the next one easier to find, test and keep.
 
-The design role is measured on something else: whether the company keeps getting faster. That is acceleration. A company with high speed and no acceleration is doing well today, and anyone who is accelerating will overtake it. <mark class="book-mark">A company that accelerates is getting better at getting better:</mark> each change to how it works makes the next one easier to find, test and keep.
+Traditional startups can accelerate too, through better hires, playbooks and learning. Changing how a human-only company works means retraining people and rewriting habits, so that acceleration is slow and tends to flatten into a cruising speed.
 
-The ladder already has a rung for it. Rate of improvement, the sixth rung, asks how quickly a system increases its own capability, and that is acceleration for one workflow. The design role owns it for the whole company: which measures the company uses at the first level, whether they still measure the right things, and whether, taken together, they are rising faster than they were.
+In an AI-native company, workflows and shared memory can be redesigned in days, and every improvement compounds across the people and agents using them.
 
-For readers who like the notation: if f(t) is what the company has delivered by time t, the first-level measures track f′, its speed, and this role is measured on f″, its acceleration. So measuring the role is the same open question as the rest of this lens, one level up.
+The first consequence is how the design role is measured. Rate of improvement, the sixth rung, asks how quickly a system increases its own capability, and that is acceleration for one workflow. The design role owns it for the whole company: which measures the company uses at the first level, whether they still measure the right things, and whether, taken together, they are rising faster than they were.
 
-<div class="formula formula-levels" role="group" aria-label="Three levels: f of t is what the company has delivered by time t. Its first derivative, f prime, is speed, tracked by the first-level workflow measures. Its second derivative, f double prime, is acceleration, which the design role is measured on.">
+<div class="formula formula-levels" role="group" aria-label="Three levels: f of t is what the company has delivered by time t. Its first derivative, f prime, is speed, tracked by the first-level workflow measures. Its second derivative, f double prime, is whether the company keeps getting faster, owned by the design role.">
   <div class="level">
     <span class="level-sym">f(t)</span>
     <span class="level-name">Output</span>
@@ -408,15 +416,17 @@ For readers who like the notation: if f(t) is what the company has delivered by 
   <div class="level">
     <span class="level-sym">f″(t)</span>
     <span class="level-name">Acceleration</span>
-    <span class="level-desc">what the design role is measured on</span>
+    <span class="level-desc">whether the company keeps getting faster; owned by the design role</span>
   </div>
 </div>
 
-I think this is where the advantage of an AI-native company really sits. Agents make speed cheaper every month, and anyone with a budget can buy more of it. Acceleration doesn't come with the tools. It comes from redesigning how the company works, again and again, with people deciding what to change and agents carrying the change out. It is what I meant at the start of this book: being AI-native isn't the moat, it's the fastest way to build one.
+The second consequence is that acceleration is a cleaner signal of how AI-native a company really is than any snapshot of speed. Anyone with a budget can buy speed with more tools or tokens. Sustained acceleration over time is much harder to fake.
+
+It is what I meant at the start of this book: being AI-native isn't the moat, it's the fastest way to build one.
 
 <a id="what-id-ask-a-founder"></a>
 
-### Questions about the measurement
+## Questions about the measurement
 
 The four questions below are not a second version of the [seven in Definition](/ai-native/definition/#seven-questions-only-the-inside-of-a-company-can-answer). Those ask how the company is built. These ask whether anyone running the company, or anyone looking at it, can see what the work of people and agents is worth.
 

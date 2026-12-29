@@ -488,12 +488,25 @@ body.is-reading .enya-header {
 
 .topic-toc-desktop a.toc-h3,
 .topic-toc-mobile a.toc-h3 {
-  padding-left: 0.65rem;
+  padding-left: 1.2rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--read-muted);
 }
 
 .topic-toc-desktop a.toc-h4,
 .topic-toc-mobile a.toc-h4 {
-  padding-left: 1.15rem;
+  padding-left: 1.85rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--read-muted);
+}
+
+.topic-toc a.toc-h3.is-current,
+.topic-toc a.toc-h4.is-current,
+.topic-toc a.toc-h3:hover,
+.topic-toc a.toc-h4:hover {
+  color: var(--read-ink);
 }
 
 .crumbs {
@@ -1271,6 +1284,19 @@ body.is-reading {
   letter-spacing: -0.025em;
   border-top: var(--ld-rule-heavy) solid var(--ld-ink);
   padding-top: 18px;
+}
+.topic-prose .part-divider {
+  margin: 3.4rem 0 0.4rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--ld-line);
+  font-family: var(--ld-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--ld-muted);
+  scroll-margin-top: 5.75rem;
 }
 .topic-prose mark,
 .book-mark {
